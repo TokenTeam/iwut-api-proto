@@ -3,6 +3,7 @@ syntax = "proto3";
 package app_center.v1.application_version;
 
 import "google/api/annotations.proto";
+import "auth_center/v1/script_scope/script_scope.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/application_version;applicationversion";
@@ -50,6 +51,24 @@ service ApplicationVersion {
   }
 }
 
+message ApplicationScopeDeclarations {
+  repeated ApplicationScopeDeclaration required = 1;
+  repeated ApplicationScopeDeclaration optional = 2;
+}
+
+message ApplicationScopeDeclaration {
+  oneof declaration {
+    string scope_name = 1;
+    ApplicationScriptScopeDeclaration script = 2;
+  }
+}
+
+message ApplicationScriptScopeDeclaration {
+  string scope_name = 1;
+  auth_center.v1.script_scope.ResourceRef resource_ref = 2;
+  string version_id = 3;
+}
+
 message CreateApplicationVersionRequest {
   // HTTP obtains application_id from the resource path. Native gRPC callers
   // carry the same value in this field.
@@ -59,10 +78,10 @@ message CreateApplicationVersionRequest {
   int32 rpc_api_min_version = 4;
   int32 rpc_api_max_version_exclusive = 5;
   repeated string required_capabilities = 6;
-  repeated string required_scopes = 7;
-  repeated string optional_scopes = 8;
+  reserved 7, 8, 10;
+  reserved "required_scopes", "optional_scopes", "script_references";
   OAuthRedirectConfiguration oauth_redirects = 9;
-  ScriptReferences script_references = 10;
+  ApplicationScopeDeclarations scopes = 11;
 }
 
 message CreateApplicationVersionResponse {
@@ -101,10 +120,10 @@ message DraftApplicationVersionReplacement {
   int32 rpc_api_min_version = 3;
   int32 rpc_api_max_version_exclusive = 4;
   repeated string required_capabilities = 5;
-  repeated string required_scopes = 6;
-  repeated string optional_scopes = 7;
+  reserved 6, 7, 9;
+  reserved "required_scopes", "optional_scopes", "script_references";
   OAuthRedirectConfiguration oauth_redirects = 8;
-  ScriptReferences script_references = 9;
+  ApplicationScopeDeclarations scopes = 10;
 }
 
 message UpdateApplicationVersionResponse {
