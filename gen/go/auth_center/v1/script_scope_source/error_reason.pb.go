@@ -34,21 +34,23 @@ const (
 	ErrorReason_ERROR_REASON_SCRIPT_SCOPE_SOURCE_DEPENDENCY_REQUIRED ErrorReason = 7
 	ErrorReason_ERROR_REASON_SCRIPT_SCOPE_SOURCE_OPERATION_NOT_FOUND ErrorReason = 8
 	ErrorReason_ERROR_REASON_SCRIPT_SCOPE_SOURCE_UNAVAILABLE         ErrorReason = 9
+	ErrorReason_ERROR_REASON_SCRIPT_SCOPE_SOURCE_RATE_LIMITED        ErrorReason = 10
 )
 
 // Enum value maps for ErrorReason.
 var (
 	ErrorReason_name = map[int32]string{
-		0: "ERROR_REASON_UNSPECIFIED",
-		1: "ERROR_REASON_SERVICE_IDENTITY_REQUIRED",
-		2: "ERROR_REASON_INVALID_SERVICE_IDENTITY",
-		3: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_FORBIDDEN",
-		4: "ERROR_REASON_INVALID_SCRIPT_SCOPE_SOURCE_REQUEST",
-		5: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_CONFLICT",
-		6: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_REVISION_EXHAUSTED",
-		7: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_DEPENDENCY_REQUIRED",
-		8: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_OPERATION_NOT_FOUND",
-		9: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_UNAVAILABLE",
+		0:  "ERROR_REASON_UNSPECIFIED",
+		1:  "ERROR_REASON_SERVICE_IDENTITY_REQUIRED",
+		2:  "ERROR_REASON_INVALID_SERVICE_IDENTITY",
+		3:  "ERROR_REASON_SCRIPT_SCOPE_SOURCE_FORBIDDEN",
+		4:  "ERROR_REASON_INVALID_SCRIPT_SCOPE_SOURCE_REQUEST",
+		5:  "ERROR_REASON_SCRIPT_SCOPE_SOURCE_CONFLICT",
+		6:  "ERROR_REASON_SCRIPT_SCOPE_SOURCE_REVISION_EXHAUSTED",
+		7:  "ERROR_REASON_SCRIPT_SCOPE_SOURCE_DEPENDENCY_REQUIRED",
+		8:  "ERROR_REASON_SCRIPT_SCOPE_SOURCE_OPERATION_NOT_FOUND",
+		9:  "ERROR_REASON_SCRIPT_SCOPE_SOURCE_UNAVAILABLE",
+		10: "ERROR_REASON_SCRIPT_SCOPE_SOURCE_RATE_LIMITED",
 	}
 	ErrorReason_value = map[string]int32{
 		"ERROR_REASON_UNSPECIFIED":                             0,
@@ -61,6 +63,7 @@ var (
 		"ERROR_REASON_SCRIPT_SCOPE_SOURCE_DEPENDENCY_REQUIRED": 7,
 		"ERROR_REASON_SCRIPT_SCOPE_SOURCE_OPERATION_NOT_FOUND": 8,
 		"ERROR_REASON_SCRIPT_SCOPE_SOURCE_UNAVAILABLE":         9,
+		"ERROR_REASON_SCRIPT_SCOPE_SOURCE_RATE_LIMITED":        10,
 	}
 )
 
@@ -95,7 +98,7 @@ var File_auth_center_v1_script_scope_source_error_reason_proto protoreflect.File
 
 const file_auth_center_v1_script_scope_source_error_reason_proto_rawDesc = "" +
 	"\n" +
-	"5auth_center/v1/script_scope_source/error_reason.proto\x12\"auth_center.v1.script_scope_source*\xf6\x03\n" +
+	"5auth_center/v1/script_scope_source/error_reason.proto\x12\"auth_center.v1.script_scope_source*\xa9\x04\n" +
 	"\vErrorReason\x12\x1c\n" +
 	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12*\n" +
 	"&ERROR_REASON_SERVICE_IDENTITY_REQUIRED\x10\x01\x12)\n" +
@@ -106,7 +109,9 @@ const file_auth_center_v1_script_scope_source_error_reason_proto_rawDesc = "" +
 	"3ERROR_REASON_SCRIPT_SCOPE_SOURCE_REVISION_EXHAUSTED\x10\x06\x128\n" +
 	"4ERROR_REASON_SCRIPT_SCOPE_SOURCE_DEPENDENCY_REQUIRED\x10\a\x128\n" +
 	"4ERROR_REASON_SCRIPT_SCOPE_SOURCE_OPERATION_NOT_FOUND\x10\b\x120\n" +
-	",ERROR_REASON_SCRIPT_SCOPE_SOURCE_UNAVAILABLE\x10\tBaZ_github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope_source;scriptscopesourceb\x06proto3"
+	",ERROR_REASON_SCRIPT_SCOPE_SOURCE_UNAVAILABLE\x10\t\x121\n" +
+	"-ERROR_REASON_SCRIPT_SCOPE_SOURCE_RATE_LIMITED\x10\n" +
+	"BaZ_github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope_source;scriptscopesourceb\x06proto3"
 
 var (
 	file_auth_center_v1_script_scope_source_error_reason_proto_rawDescOnce sync.Once
