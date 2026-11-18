@@ -2,11 +2,14 @@ syntax = "proto3";
 package auth_center.v1.oauth_delegation;
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_delegation;oauthdelegation";
 import "google/protobuf/timestamp.proto";
+import "auth_center/v1/script_scope/script_scope.proto";
 
 // Native internal gRPC only. Requires service identity and a separate opaque
 // access-token metadata carrier; callers cannot choose audiences or scopes.
 service OAuthDelegationService {
   rpc IssueDelegationContext(IssueDelegationContextRequest) returns (IssueDelegationContextResponse);
+  // App-only, fixed-purpose content proof. Target fields are selectors, never evidence.
+  rpc IssueScriptExecutionContext(IssueScriptExecutionContextRequest) returns (IssueScriptExecutionContextResponse);
 }
 message IssueDelegationContextRequest {
   string route_id = 1;
@@ -16,6 +19,17 @@ message IssueDelegationContextRequest {
   string target_path = 5;
 }
 message IssueDelegationContextResponse {
+  string delegation_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message IssueScriptExecutionContextRequest {
+  string scope_name = 1;
+  auth_center.v1.script_scope.ResourceRef resource_ref = 2;
+  string version_id = 3;
+  string application_version_id = 4;
+}
+message IssueScriptExecutionContextResponse {
   string delegation_token = 1;
   google.protobuf.Timestamp expires_at = 2;
 }

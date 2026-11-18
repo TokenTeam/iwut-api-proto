@@ -19,21 +19,121 @@ var _ = binding.EncodeURL
 
 const _ = http.SupportPackageIsVersion1
 
+const OperationScopeManagementServiceChangeManagedScope = "/auth_center.v1.scope_management.ScopeManagementService/ChangeManagedScope"
 const OperationScopeManagementServiceChangeScopeCatalog = "/auth_center.v1.scope_management.ScopeManagementService/ChangeScopeCatalog"
+const OperationScopeManagementServiceGetManagedScope = "/auth_center.v1.scope_management.ScopeManagementService/GetManagedScope"
 const OperationScopeManagementServiceGetManagedScopeCatalog = "/auth_center.v1.scope_management.ScopeManagementService/GetManagedScopeCatalog"
+const OperationScopeManagementServiceGetManagedScopeOperation = "/auth_center.v1.scope_management.ScopeManagementService/GetManagedScopeOperation"
 const OperationScopeManagementServiceGetScopeCatalogOperation = "/auth_center.v1.scope_management.ScopeManagementService/GetScopeCatalogOperation"
+const OperationScopeManagementServiceListManagedScopes = "/auth_center.v1.scope_management.ScopeManagementService/ListManagedScopes"
 
 type ScopeManagementServiceHTTPServer interface {
+	ChangeManagedScope(context.Context, *ChangeManagedScopeRequest) (*ScopeCatalogOperation, error)
 	ChangeScopeCatalog(context.Context, *ChangeScopeCatalogRequest) (*ScopeCatalogOperation, error)
+	GetManagedScope(context.Context, *GetManagedScopeRequest) (*ManagedScopeItem, error)
 	GetManagedScopeCatalog(context.Context, *GetManagedScopeCatalogRequest) (*ManagedScopeCatalog, error)
+	GetManagedScopeOperation(context.Context, *GetScopeCatalogOperationRequest) (*ScopeCatalogOperation, error)
 	GetScopeCatalogOperation(context.Context, *GetScopeCatalogOperationRequest) (*ScopeCatalogOperation, error)
+	ListManagedScopes(context.Context, *ListManagedScopesRequest) (*ListManagedScopesResponse, error)
 }
 
 func RegisterScopeManagementServiceHTTPServer(s *http.Server, srv ScopeManagementServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/v1/scope-catalog/items:get", _ScopeManagementService_GetManagedScope0_HTTP_Handler(srv))
+	r.POST("/v1/scope-catalog/items:list", _ScopeManagementService_ListManagedScopes0_HTTP_Handler(srv))
+	r.POST("/v1/scope-catalog/items:change", _ScopeManagementService_ChangeManagedScope0_HTTP_Handler(srv))
+	r.POST("/v1/scope-catalog/items/operations:get", _ScopeManagementService_GetManagedScopeOperation0_HTTP_Handler(srv))
 	r.POST("/v1/scope-catalog:get", _ScopeManagementService_GetManagedScopeCatalog0_HTTP_Handler(srv))
 	r.POST("/v1/scope-catalog:change", _ScopeManagementService_ChangeScopeCatalog0_HTTP_Handler(srv))
 	r.POST("/v1/scope-catalog/operations:get", _ScopeManagementService_GetScopeCatalogOperation0_HTTP_Handler(srv))
+}
+
+func _ScopeManagementService_GetManagedScope0_HTTP_Handler(srv ScopeManagementServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetManagedScopeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationScopeManagementServiceGetManagedScope)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManagedScope(ctx, req.(*GetManagedScopeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ManagedScopeItem)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ScopeManagementService_ListManagedScopes0_HTTP_Handler(srv ScopeManagementServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListManagedScopesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationScopeManagementServiceListManagedScopes)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManagedScopes(ctx, req.(*ListManagedScopesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListManagedScopesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ScopeManagementService_ChangeManagedScope0_HTTP_Handler(srv ScopeManagementServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ChangeManagedScopeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationScopeManagementServiceChangeManagedScope)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ChangeManagedScope(ctx, req.(*ChangeManagedScopeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ScopeCatalogOperation)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _ScopeManagementService_GetManagedScopeOperation0_HTTP_Handler(srv ScopeManagementServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetScopeCatalogOperationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationScopeManagementServiceGetManagedScopeOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManagedScopeOperation(ctx, req.(*GetScopeCatalogOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ScopeCatalogOperation)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _ScopeManagementService_GetManagedScopeCatalog0_HTTP_Handler(srv ScopeManagementServiceHTTPServer) func(ctx http.Context) error {
@@ -103,9 +203,13 @@ func _ScopeManagementService_GetScopeCatalogOperation0_HTTP_Handler(srv ScopeMan
 }
 
 type ScopeManagementServiceHTTPClient interface {
+	ChangeManagedScope(ctx context.Context, req *ChangeManagedScopeRequest, opts ...http.CallOption) (rsp *ScopeCatalogOperation, err error)
 	ChangeScopeCatalog(ctx context.Context, req *ChangeScopeCatalogRequest, opts ...http.CallOption) (rsp *ScopeCatalogOperation, err error)
+	GetManagedScope(ctx context.Context, req *GetManagedScopeRequest, opts ...http.CallOption) (rsp *ManagedScopeItem, err error)
 	GetManagedScopeCatalog(ctx context.Context, req *GetManagedScopeCatalogRequest, opts ...http.CallOption) (rsp *ManagedScopeCatalog, err error)
+	GetManagedScopeOperation(ctx context.Context, req *GetScopeCatalogOperationRequest, opts ...http.CallOption) (rsp *ScopeCatalogOperation, err error)
 	GetScopeCatalogOperation(ctx context.Context, req *GetScopeCatalogOperationRequest, opts ...http.CallOption) (rsp *ScopeCatalogOperation, err error)
+	ListManagedScopes(ctx context.Context, req *ListManagedScopesRequest, opts ...http.CallOption) (rsp *ListManagedScopesResponse, err error)
 }
 
 type ScopeManagementServiceHTTPClientImpl struct {
@@ -116,11 +220,37 @@ func NewScopeManagementServiceHTTPClient(client *http.Client) ScopeManagementSer
 	return &ScopeManagementServiceHTTPClientImpl{client}
 }
 
+func (c *ScopeManagementServiceHTTPClientImpl) ChangeManagedScope(ctx context.Context, in *ChangeManagedScopeRequest, opts ...http.CallOption) (*ScopeCatalogOperation, error) {
+	var out ScopeCatalogOperation
+	pattern := "/v1/scope-catalog/items:change"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationScopeManagementServiceChangeManagedScope))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *ScopeManagementServiceHTTPClientImpl) ChangeScopeCatalog(ctx context.Context, in *ChangeScopeCatalogRequest, opts ...http.CallOption) (*ScopeCatalogOperation, error) {
 	var out ScopeCatalogOperation
 	pattern := "/v1/scope-catalog:change"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationScopeManagementServiceChangeScopeCatalog))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *ScopeManagementServiceHTTPClientImpl) GetManagedScope(ctx context.Context, in *GetManagedScopeRequest, opts ...http.CallOption) (*ManagedScopeItem, error) {
+	var out ManagedScopeItem
+	pattern := "/v1/scope-catalog/items:get"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationScopeManagementServiceGetManagedScope))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
@@ -142,11 +272,37 @@ func (c *ScopeManagementServiceHTTPClientImpl) GetManagedScopeCatalog(ctx contex
 	return &out, nil
 }
 
+func (c *ScopeManagementServiceHTTPClientImpl) GetManagedScopeOperation(ctx context.Context, in *GetScopeCatalogOperationRequest, opts ...http.CallOption) (*ScopeCatalogOperation, error) {
+	var out ScopeCatalogOperation
+	pattern := "/v1/scope-catalog/items/operations:get"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationScopeManagementServiceGetManagedScopeOperation))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 func (c *ScopeManagementServiceHTTPClientImpl) GetScopeCatalogOperation(ctx context.Context, in *GetScopeCatalogOperationRequest, opts ...http.CallOption) (*ScopeCatalogOperation, error) {
 	var out ScopeCatalogOperation
 	pattern := "/v1/scope-catalog/operations:get"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationScopeManagementServiceGetScopeCatalogOperation))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *ScopeManagementServiceHTTPClientImpl) ListManagedScopes(ctx context.Context, in *ListManagedScopesRequest, opts ...http.CallOption) (*ListManagedScopesResponse, error) {
+	var out ListManagedScopesResponse
+	pattern := "/v1/scope-catalog/items:list"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationScopeManagementServiceListManagedScopes))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {

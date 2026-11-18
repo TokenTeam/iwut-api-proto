@@ -7,6 +7,7 @@
 package oauthdelegation
 
 import (
+	script_scope "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -150,11 +151,131 @@ func (x *IssueDelegationContextResponse) GetExpiresAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type IssueScriptExecutionContextRequest struct {
+	state                protoimpl.MessageState    `protogen:"open.v1"`
+	ScopeName            string                    `protobuf:"bytes,1,opt,name=scope_name,json=scopeName,proto3" json:"scope_name,omitempty"`
+	ResourceRef          *script_scope.ResourceRef `protobuf:"bytes,2,opt,name=resource_ref,json=resourceRef,proto3" json:"resource_ref,omitempty"`
+	VersionId            string                    `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	ApplicationVersionId string                    `protobuf:"bytes,4,opt,name=application_version_id,json=applicationVersionId,proto3" json:"application_version_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *IssueScriptExecutionContextRequest) Reset() {
+	*x = IssueScriptExecutionContextRequest{}
+	mi := &file_auth_center_v1_oauth_delegation_oauth_delegation_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueScriptExecutionContextRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueScriptExecutionContextRequest) ProtoMessage() {}
+
+func (x *IssueScriptExecutionContextRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_oauth_delegation_oauth_delegation_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueScriptExecutionContextRequest.ProtoReflect.Descriptor instead.
+func (*IssueScriptExecutionContextRequest) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *IssueScriptExecutionContextRequest) GetScopeName() string {
+	if x != nil {
+		return x.ScopeName
+	}
+	return ""
+}
+
+func (x *IssueScriptExecutionContextRequest) GetResourceRef() *script_scope.ResourceRef {
+	if x != nil {
+		return x.ResourceRef
+	}
+	return nil
+}
+
+func (x *IssueScriptExecutionContextRequest) GetVersionId() string {
+	if x != nil {
+		return x.VersionId
+	}
+	return ""
+}
+
+func (x *IssueScriptExecutionContextRequest) GetApplicationVersionId() string {
+	if x != nil {
+		return x.ApplicationVersionId
+	}
+	return ""
+}
+
+type IssueScriptExecutionContextResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	DelegationToken string                 `protobuf:"bytes,1,opt,name=delegation_token,json=delegationToken,proto3" json:"delegation_token,omitempty"`
+	ExpiresAt       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *IssueScriptExecutionContextResponse) Reset() {
+	*x = IssueScriptExecutionContextResponse{}
+	mi := &file_auth_center_v1_oauth_delegation_oauth_delegation_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueScriptExecutionContextResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueScriptExecutionContextResponse) ProtoMessage() {}
+
+func (x *IssueScriptExecutionContextResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_oauth_delegation_oauth_delegation_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueScriptExecutionContextResponse.ProtoReflect.Descriptor instead.
+func (*IssueScriptExecutionContextResponse) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *IssueScriptExecutionContextResponse) GetDelegationToken() string {
+	if x != nil {
+		return x.DelegationToken
+	}
+	return ""
+}
+
+func (x *IssueScriptExecutionContextResponse) GetExpiresAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return nil
+}
+
 var File_auth_center_v1_oauth_delegation_oauth_delegation_proto protoreflect.FileDescriptor
 
 const file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDesc = "" +
 	"\n" +
-	"6auth_center/v1/oauth_delegation/oauth_delegation.proto\x12\x1fauth_center.v1.oauth_delegation\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb4\x01\n" +
+	"6auth_center/v1/oauth_delegation/oauth_delegation.proto\x12\x1fauth_center.v1.oauth_delegation\x1a\x1fgoogle/protobuf/timestamp.proto\x1a.auth_center/v1/script_scope/script_scope.proto\"\xb4\x01\n" +
 	"\x1dIssueDelegationContextRequest\x12\x19\n" +
 	"\broute_id\x18\x01 \x01(\tR\arouteId\x12#\n" +
 	"\rpolicy_digest\x18\x02 \x01(\tR\fpolicyDigest\x12\x1a\n" +
@@ -165,9 +286,21 @@ const file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDesc = "" +
 	"\x1eIssueDelegationContextResponse\x12)\n" +
 	"\x10delegation_token\x18\x01 \x01(\tR\x0fdelegationToken\x129\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt2\xb4\x01\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xe5\x01\n" +
+	"\"IssueScriptExecutionContextRequest\x12\x1d\n" +
+	"\n" +
+	"scope_name\x18\x01 \x01(\tR\tscopeName\x12K\n" +
+	"\fresource_ref\x18\x02 \x01(\v2(.auth_center.v1.script_scope.ResourceRefR\vresourceRef\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x03 \x01(\tR\tversionId\x124\n" +
+	"\x16application_version_id\x18\x04 \x01(\tR\x14applicationVersionId\"\x8b\x01\n" +
+	"#IssueScriptExecutionContextResponse\x12)\n" +
+	"\x10delegation_token\x18\x01 \x01(\tR\x0fdelegationToken\x129\n" +
+	"\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt2\xdf\x02\n" +
 	"\x16OAuthDelegationService\x12\x99\x01\n" +
-	"\x16IssueDelegationContext\x12>.auth_center.v1.oauth_delegation.IssueDelegationContextRequest\x1a?.auth_center.v1.oauth_delegation.IssueDelegationContextResponseB\\ZZgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_delegation;oauthdelegationb\x06proto3"
+	"\x16IssueDelegationContext\x12>.auth_center.v1.oauth_delegation.IssueDelegationContextRequest\x1a?.auth_center.v1.oauth_delegation.IssueDelegationContextResponse\x12\xa8\x01\n" +
+	"\x1bIssueScriptExecutionContext\x12C.auth_center.v1.oauth_delegation.IssueScriptExecutionContextRequest\x1aD.auth_center.v1.oauth_delegation.IssueScriptExecutionContextResponseB\\ZZgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_delegation;oauthdelegationb\x06proto3"
 
 var (
 	file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDescOnce sync.Once
@@ -181,21 +314,28 @@ func file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDescGZIP() [
 	return file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDescData
 }
 
-var file_auth_center_v1_oauth_delegation_oauth_delegation_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_auth_center_v1_oauth_delegation_oauth_delegation_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_auth_center_v1_oauth_delegation_oauth_delegation_proto_goTypes = []any{
-	(*IssueDelegationContextRequest)(nil),  // 0: auth_center.v1.oauth_delegation.IssueDelegationContextRequest
-	(*IssueDelegationContextResponse)(nil), // 1: auth_center.v1.oauth_delegation.IssueDelegationContextResponse
-	(*timestamppb.Timestamp)(nil),          // 2: google.protobuf.Timestamp
+	(*IssueDelegationContextRequest)(nil),       // 0: auth_center.v1.oauth_delegation.IssueDelegationContextRequest
+	(*IssueDelegationContextResponse)(nil),      // 1: auth_center.v1.oauth_delegation.IssueDelegationContextResponse
+	(*IssueScriptExecutionContextRequest)(nil),  // 2: auth_center.v1.oauth_delegation.IssueScriptExecutionContextRequest
+	(*IssueScriptExecutionContextResponse)(nil), // 3: auth_center.v1.oauth_delegation.IssueScriptExecutionContextResponse
+	(*timestamppb.Timestamp)(nil),               // 4: google.protobuf.Timestamp
+	(*script_scope.ResourceRef)(nil),            // 5: auth_center.v1.script_scope.ResourceRef
 }
 var file_auth_center_v1_oauth_delegation_oauth_delegation_proto_depIdxs = []int32{
-	2, // 0: auth_center.v1.oauth_delegation.IssueDelegationContextResponse.expires_at:type_name -> google.protobuf.Timestamp
-	0, // 1: auth_center.v1.oauth_delegation.OAuthDelegationService.IssueDelegationContext:input_type -> auth_center.v1.oauth_delegation.IssueDelegationContextRequest
-	1, // 2: auth_center.v1.oauth_delegation.OAuthDelegationService.IssueDelegationContext:output_type -> auth_center.v1.oauth_delegation.IssueDelegationContextResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	4, // 0: auth_center.v1.oauth_delegation.IssueDelegationContextResponse.expires_at:type_name -> google.protobuf.Timestamp
+	5, // 1: auth_center.v1.oauth_delegation.IssueScriptExecutionContextRequest.resource_ref:type_name -> auth_center.v1.script_scope.ResourceRef
+	4, // 2: auth_center.v1.oauth_delegation.IssueScriptExecutionContextResponse.expires_at:type_name -> google.protobuf.Timestamp
+	0, // 3: auth_center.v1.oauth_delegation.OAuthDelegationService.IssueDelegationContext:input_type -> auth_center.v1.oauth_delegation.IssueDelegationContextRequest
+	2, // 4: auth_center.v1.oauth_delegation.OAuthDelegationService.IssueScriptExecutionContext:input_type -> auth_center.v1.oauth_delegation.IssueScriptExecutionContextRequest
+	1, // 5: auth_center.v1.oauth_delegation.OAuthDelegationService.IssueDelegationContext:output_type -> auth_center.v1.oauth_delegation.IssueDelegationContextResponse
+	3, // 6: auth_center.v1.oauth_delegation.OAuthDelegationService.IssueScriptExecutionContext:output_type -> auth_center.v1.oauth_delegation.IssueScriptExecutionContextResponse
+	5, // [5:7] is the sub-list for method output_type
+	3, // [3:5] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_auth_center_v1_oauth_delegation_oauth_delegation_proto_init() }
@@ -209,7 +349,7 @@ func file_auth_center_v1_oauth_delegation_oauth_delegation_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDesc), len(file_auth_center_v1_oauth_delegation_oauth_delegation_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

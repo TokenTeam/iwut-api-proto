@@ -3,6 +3,7 @@ syntax = "proto3";
 package auth_center.v1.scope_catalog;
 
 import "google/protobuf/timestamp.proto";
+import "auth_center/v1/script_scope/script_scope.proto";
 
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog;scopecatalog";
 
@@ -12,6 +13,9 @@ option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/s
 service ScopeCatalog {
   rpc GetScopeCatalogSnapshot(GetScopeCatalogSnapshotRequest)
       returns (GetScopeCatalogSnapshotResponse);
+  // 1..32 unique exact names. Every requested name has one result.
+  rpc BatchGetScopeDefinitions(BatchGetScopeDefinitionsRequest)
+      returns (BatchGetScopeDefinitionsResponse);
 }
 
 // The full snapshot query has no business input. Caller identity belongs to
@@ -31,3 +35,17 @@ message ScopeDefinition {
   bool requestable = 2;
 }
 
+
+message BatchGetScopeDefinitionsRequest { repeated string names = 1; }
+message ScopeDefinitionNotFound {}
+message ScopeDefinitionResult {
+  string name = 1;
+  oneof result {
+    auth_center.v1.script_scope.ScopeItemDefinition found = 2;
+    ScopeDefinitionNotFound not_found = 3;
+  }
+}
+message BatchGetScopeDefinitionsResponse {
+  google.protobuf.Timestamp observed_at = 1;
+  repeated ScopeDefinitionResult results = 2;
+}

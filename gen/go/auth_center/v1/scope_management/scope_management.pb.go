@@ -7,6 +7,7 @@
 package scopemanagement
 
 import (
+	script_scope "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -722,8 +723,10 @@ type ScopeCatalogOperation struct {
 	ResultGeneratedAt *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=result_generated_at,json=resultGeneratedAt,proto3" json:"result_generated_at,omitempty"`
 	ResultDigest      string                 `protobuf:"bytes,9,opt,name=result_digest,json=resultDigest,proto3" json:"result_digest,omitempty"`
 	OccurredAt        *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Present for single-item operations. Legacy catalog receipts retain their shape.
+	ScopeName     string `protobuf:"bytes,11,opt,name=scope_name,json=scopeName,proto3" json:"scope_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ScopeCatalogOperation) Reset() {
@@ -826,11 +829,359 @@ func (x *ScopeCatalogOperation) GetOccurredAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *ScopeCatalogOperation) GetScopeName() string {
+	if x != nil {
+		return x.ScopeName
+	}
+	return ""
+}
+
+type GetManagedScopeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetManagedScopeRequest) Reset() {
+	*x = GetManagedScopeRequest{}
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetManagedScopeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetManagedScopeRequest) ProtoMessage() {}
+
+func (x *GetManagedScopeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetManagedScopeRequest.ProtoReflect.Descriptor instead.
+func (*GetManagedScopeRequest) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_management_scope_management_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GetManagedScopeRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type ListManagedScopesRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PageSize        *int32                 `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	Cursor          string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	SourceServiceId *string                `protobuf:"bytes,3,opt,name=source_service_id,json=sourceServiceId,proto3,oneof" json:"source_service_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListManagedScopesRequest) Reset() {
+	*x = ListManagedScopesRequest{}
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListManagedScopesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListManagedScopesRequest) ProtoMessage() {}
+
+func (x *ListManagedScopesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListManagedScopesRequest.ProtoReflect.Descriptor instead.
+func (*ListManagedScopesRequest) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_management_scope_management_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListManagedScopesRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListManagedScopesRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListManagedScopesRequest) GetSourceServiceId() string {
+	if x != nil && x.SourceServiceId != nil {
+		return *x.SourceServiceId
+	}
+	return ""
+}
+
+type ListManagedScopesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*ManagedScopeItem    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListManagedScopesResponse) Reset() {
+	*x = ListManagedScopesResponse{}
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListManagedScopesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListManagedScopesResponse) ProtoMessage() {}
+
+func (x *ListManagedScopesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListManagedScopesResponse.ProtoReflect.Descriptor instead.
+func (*ListManagedScopesResponse) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_management_scope_management_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListManagedScopesResponse) GetItems() []*ManagedScopeItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListManagedScopesResponse) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type ManagedScopeItem struct {
+	state            protoimpl.MessageState    `protogen:"open.v1"`
+	Definition       *ScopeDefinition          `protobuf:"bytes,1,opt,name=definition,proto3" json:"definition,omitempty"`
+	Revision         int64                     `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	UpdatedAt        *timestamppb.Timestamp    `protobuf:"bytes,3,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	ResourceRef      *script_scope.ResourceRef `protobuf:"bytes,4,opt,name=resource_ref,json=resourceRef,proto3" json:"resource_ref,omitempty"`
+	Source           *script_scope.ScopeSource `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	Requestable      bool                      `protobuf:"varint,6,opt,name=requestable,proto3" json:"requestable,omitempty"`
+	Available        bool                      `protobuf:"varint,7,opt,name=available,proto3" json:"available,omitempty"`
+	Contract         string                    `protobuf:"bytes,8,opt,name=contract,proto3" json:"contract,omitempty"`
+	ProviderEvidence string                    `protobuf:"bytes,9,opt,name=provider_evidence,json=providerEvidence,proto3" json:"provider_evidence,omitempty"`
+	PlatformEnabled  bool                      `protobuf:"varint,10,opt,name=platform_enabled,json=platformEnabled,proto3" json:"platform_enabled,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ManagedScopeItem) Reset() {
+	*x = ManagedScopeItem{}
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManagedScopeItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManagedScopeItem) ProtoMessage() {}
+
+func (x *ManagedScopeItem) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManagedScopeItem.ProtoReflect.Descriptor instead.
+func (*ManagedScopeItem) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_management_scope_management_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ManagedScopeItem) GetDefinition() *ScopeDefinition {
+	if x != nil {
+		return x.Definition
+	}
+	return nil
+}
+
+func (x *ManagedScopeItem) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ManagedScopeItem) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *ManagedScopeItem) GetResourceRef() *script_scope.ResourceRef {
+	if x != nil {
+		return x.ResourceRef
+	}
+	return nil
+}
+
+func (x *ManagedScopeItem) GetSource() *script_scope.ScopeSource {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *ManagedScopeItem) GetRequestable() bool {
+	if x != nil {
+		return x.Requestable
+	}
+	return false
+}
+
+func (x *ManagedScopeItem) GetAvailable() bool {
+	if x != nil {
+		return x.Available
+	}
+	return false
+}
+
+func (x *ManagedScopeItem) GetContract() string {
+	if x != nil {
+		return x.Contract
+	}
+	return ""
+}
+
+func (x *ManagedScopeItem) GetProviderEvidence() string {
+	if x != nil {
+		return x.ProviderEvidence
+	}
+	return ""
+}
+
+func (x *ManagedScopeItem) GetPlatformEnabled() bool {
+	if x != nil {
+		return x.PlatformEnabled
+	}
+	return false
+}
+
+type ChangeManagedScopeRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	OperationId string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	// Explicit zero means create-if-absent. Existing items require a positive revision.
+	ExpectedRevision *int64       `protobuf:"varint,2,opt,name=expected_revision,json=expectedRevision,proto3,oneof" json:"expected_revision,omitempty"`
+	Reason           string       `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	Change           *ScopeChange `protobuf:"bytes,4,opt,name=change,proto3" json:"change,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ChangeManagedScopeRequest) Reset() {
+	*x = ChangeManagedScopeRequest{}
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangeManagedScopeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeManagedScopeRequest) ProtoMessage() {}
+
+func (x *ChangeManagedScopeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_management_scope_management_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeManagedScopeRequest.ProtoReflect.Descriptor instead.
+func (*ChangeManagedScopeRequest) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_management_scope_management_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ChangeManagedScopeRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *ChangeManagedScopeRequest) GetExpectedRevision() int64 {
+	if x != nil && x.ExpectedRevision != nil {
+		return *x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ChangeManagedScopeRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ChangeManagedScopeRequest) GetChange() *ScopeChange {
+	if x != nil {
+		return x.Change
+	}
+	return nil
+}
+
 var File_auth_center_v1_scope_management_scope_management_proto protoreflect.FileDescriptor
 
 const file_auth_center_v1_scope_management_scope_management_proto_rawDesc = "" +
 	"\n" +
-	"6auth_center/v1/scope_management/scope_management.proto\x12\x1fauth_center.v1.scope_management\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x1f\n" +
+	"6auth_center/v1/scope_management/scope_management.proto\x12\x1fauth_center.v1.scope_management\x1a\x1cgoogle/api/annotations.proto\x1a.auth_center/v1/script_scope/script_scope.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x1f\n" +
 	"\x1dGetManagedScopeCatalogRequest\"\xd2\x01\n" +
 	"\x13ManagedScopeCatalog\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\x12=\n" +
@@ -885,7 +1236,7 @@ const file_auth_center_v1_scope_management_scope_management_proto_rawDesc = "" +
 	"\achanges\x18\x05 \x03(\v2,.auth_center.v1.scope_management.ScopeChangeR\achangesB\x14\n" +
 	"\x12_expected_revision\"D\n" +
 	"\x1fGetScopeCatalogOperationRequest\x12!\n" +
-	"\foperation_id\x18\x01 \x01(\tR\voperationId\"\xb3\x03\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\"\xd2\x03\n" +
 	"\x15ScopeCatalogOperation\x12!\n" +
 	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12%\n" +
 	"\x0erequest_digest\x18\x02 \x01(\tR\rrequestDigest\x12\"\n" +
@@ -898,8 +1249,49 @@ const file_auth_center_v1_scope_management_scope_management_proto_rawDesc = "" +
 	"\rresult_digest\x18\t \x01(\tR\fresultDigest\x12;\n" +
 	"\voccurred_at\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"occurredAt2\xbf\x04\n" +
-	"\x16ScopeManagementService\x12\xb0\x01\n" +
+	"occurredAt\x12\x1d\n" +
+	"\n" +
+	"scope_name\x18\v \x01(\tR\tscopeName\",\n" +
+	"\x16GetManagedScopeRequest\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"\xa9\x01\n" +
+	"\x18ListManagedScopesRequest\x12 \n" +
+	"\tpage_size\x18\x01 \x01(\x05H\x00R\bpageSize\x88\x01\x01\x12\x16\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12/\n" +
+	"\x11source_service_id\x18\x03 \x01(\tH\x01R\x0fsourceServiceId\x88\x01\x01B\f\n" +
+	"\n" +
+	"_page_sizeB\x14\n" +
+	"\x12_source_service_id\"\x85\x01\n" +
+	"\x19ListManagedScopesResponse\x12G\n" +
+	"\x05items\x18\x01 \x03(\v21.auth_center.v1.scope_management.ManagedScopeItemR\x05items\x12\x1f\n" +
+	"\vnext_cursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xfe\x03\n" +
+	"\x10ManagedScopeItem\x12P\n" +
+	"\n" +
+	"definition\x18\x01 \x01(\v20.auth_center.v1.scope_management.ScopeDefinitionR\n" +
+	"definition\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\x129\n" +
+	"\n" +
+	"updated_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12K\n" +
+	"\fresource_ref\x18\x04 \x01(\v2(.auth_center.v1.script_scope.ResourceRefR\vresourceRef\x12@\n" +
+	"\x06source\x18\x05 \x01(\v2(.auth_center.v1.script_scope.ScopeSourceR\x06source\x12 \n" +
+	"\vrequestable\x18\x06 \x01(\bR\vrequestable\x12\x1c\n" +
+	"\tavailable\x18\a \x01(\bR\tavailable\x12\x1a\n" +
+	"\bcontract\x18\b \x01(\tR\bcontract\x12+\n" +
+	"\x11provider_evidence\x18\t \x01(\tR\x10providerEvidence\x12)\n" +
+	"\x10platform_enabled\x18\n" +
+	" \x01(\bR\x0fplatformEnabled\"\xe4\x01\n" +
+	"\x19ChangeManagedScopeRequest\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x120\n" +
+	"\x11expected_revision\x18\x02 \x01(\x03H\x00R\x10expectedRevision\x88\x01\x01\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\x12D\n" +
+	"\x06change\x18\x04 \x01(\v2,.auth_center.v1.scope_management.ScopeChangeR\x06changeB\x14\n" +
+	"\x12_expected_revision2\x9d\n" +
+	"\n" +
+	"\x16ScopeManagementService\x12\xa5\x01\n" +
+	"\x0fGetManagedScope\x127.auth_center.v1.scope_management.GetManagedScopeRequest\x1a1.auth_center.v1.scope_management.ManagedScopeItem\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/v1/scope-catalog/items:get\x12\xb3\x01\n" +
+	"\x11ListManagedScopes\x129.auth_center.v1.scope_management.ListManagedScopesRequest\x1a:.auth_center.v1.scope_management.ListManagedScopesResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/v1/scope-catalog/items:list\x12\xb3\x01\n" +
+	"\x12ChangeManagedScope\x12:.auth_center.v1.scope_management.ChangeManagedScopeRequest\x1a6.auth_center.v1.scope_management.ScopeCatalogOperation\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/v1/scope-catalog/items:change\x12\xc7\x01\n" +
+	"\x18GetManagedScopeOperation\x12@.auth_center.v1.scope_management.GetScopeCatalogOperationRequest\x1a6.auth_center.v1.scope_management.ScopeCatalogOperation\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/v1/scope-catalog/items/operations:get\x12\xb0\x01\n" +
 	"\x16GetManagedScopeCatalog\x12>.auth_center.v1.scope_management.GetManagedScopeCatalogRequest\x1a4.auth_center.v1.scope_management.ManagedScopeCatalog\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/v1/scope-catalog:get\x12\xad\x01\n" +
 	"\x12ChangeScopeCatalog\x12:.auth_center.v1.scope_management.ChangeScopeCatalogRequest\x1a6.auth_center.v1.scope_management.ScopeCatalogOperation\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/v1/scope-catalog:change\x12\xc1\x01\n" +
 	"\x18GetScopeCatalogOperation\x12@.auth_center.v1.scope_management.GetScopeCatalogOperationRequest\x1a6.auth_center.v1.scope_management.ScopeCatalogOperation\"+\x82\xd3\xe4\x93\x02%:\x01*\" /v1/scope-catalog/operations:getB\\ZZgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_management;scopemanagementb\x06proto3"
@@ -916,7 +1308,7 @@ func file_auth_center_v1_scope_management_scope_management_proto_rawDescGZIP() [
 	return file_auth_center_v1_scope_management_scope_management_proto_rawDescData
 }
 
-var file_auth_center_v1_scope_management_scope_management_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_auth_center_v1_scope_management_scope_management_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_auth_center_v1_scope_management_scope_management_proto_goTypes = []any{
 	(*GetManagedScopeCatalogRequest)(nil),   // 0: auth_center.v1.scope_management.GetManagedScopeCatalogRequest
 	(*ManagedScopeCatalog)(nil),             // 1: auth_center.v1.scope_management.ManagedScopeCatalog
@@ -929,29 +1321,50 @@ var file_auth_center_v1_scope_management_scope_management_proto_goTypes = []any{
 	(*ChangeScopeCatalogRequest)(nil),       // 8: auth_center.v1.scope_management.ChangeScopeCatalogRequest
 	(*GetScopeCatalogOperationRequest)(nil), // 9: auth_center.v1.scope_management.GetScopeCatalogOperationRequest
 	(*ScopeCatalogOperation)(nil),           // 10: auth_center.v1.scope_management.ScopeCatalogOperation
-	(*timestamppb.Timestamp)(nil),           // 11: google.protobuf.Timestamp
+	(*GetManagedScopeRequest)(nil),          // 11: auth_center.v1.scope_management.GetManagedScopeRequest
+	(*ListManagedScopesRequest)(nil),        // 12: auth_center.v1.scope_management.ListManagedScopesRequest
+	(*ListManagedScopesResponse)(nil),       // 13: auth_center.v1.scope_management.ListManagedScopesResponse
+	(*ManagedScopeItem)(nil),                // 14: auth_center.v1.scope_management.ManagedScopeItem
+	(*ChangeManagedScopeRequest)(nil),       // 15: auth_center.v1.scope_management.ChangeManagedScopeRequest
+	(*timestamppb.Timestamp)(nil),           // 16: google.protobuf.Timestamp
+	(*script_scope.ResourceRef)(nil),        // 17: auth_center.v1.script_scope.ResourceRef
+	(*script_scope.ScopeSource)(nil),        // 18: auth_center.v1.script_scope.ScopeSource
 }
 var file_auth_center_v1_scope_management_scope_management_proto_depIdxs = []int32{
-	11, // 0: auth_center.v1.scope_management.ManagedScopeCatalog.generated_at:type_name -> google.protobuf.Timestamp
+	16, // 0: auth_center.v1.scope_management.ManagedScopeCatalog.generated_at:type_name -> google.protobuf.Timestamp
 	2,  // 1: auth_center.v1.scope_management.ManagedScopeCatalog.scopes:type_name -> auth_center.v1.scope_management.ScopeDefinition
 	3,  // 2: auth_center.v1.scope_management.RegisterScope.definition:type_name -> auth_center.v1.scope_management.RegisterScopeDefinition
 	4,  // 3: auth_center.v1.scope_management.ScopeChange.register:type_name -> auth_center.v1.scope_management.RegisterScope
 	5,  // 4: auth_center.v1.scope_management.ScopeChange.correct_text:type_name -> auth_center.v1.scope_management.CorrectScopeText
 	6,  // 5: auth_center.v1.scope_management.ScopeChange.set_enabled:type_name -> auth_center.v1.scope_management.SetScopeEnabled
 	7,  // 6: auth_center.v1.scope_management.ChangeScopeCatalogRequest.changes:type_name -> auth_center.v1.scope_management.ScopeChange
-	11, // 7: auth_center.v1.scope_management.ScopeCatalogOperation.result_generated_at:type_name -> google.protobuf.Timestamp
-	11, // 8: auth_center.v1.scope_management.ScopeCatalogOperation.occurred_at:type_name -> google.protobuf.Timestamp
-	0,  // 9: auth_center.v1.scope_management.ScopeManagementService.GetManagedScopeCatalog:input_type -> auth_center.v1.scope_management.GetManagedScopeCatalogRequest
-	8,  // 10: auth_center.v1.scope_management.ScopeManagementService.ChangeScopeCatalog:input_type -> auth_center.v1.scope_management.ChangeScopeCatalogRequest
-	9,  // 11: auth_center.v1.scope_management.ScopeManagementService.GetScopeCatalogOperation:input_type -> auth_center.v1.scope_management.GetScopeCatalogOperationRequest
-	1,  // 12: auth_center.v1.scope_management.ScopeManagementService.GetManagedScopeCatalog:output_type -> auth_center.v1.scope_management.ManagedScopeCatalog
-	10, // 13: auth_center.v1.scope_management.ScopeManagementService.ChangeScopeCatalog:output_type -> auth_center.v1.scope_management.ScopeCatalogOperation
-	10, // 14: auth_center.v1.scope_management.ScopeManagementService.GetScopeCatalogOperation:output_type -> auth_center.v1.scope_management.ScopeCatalogOperation
-	12, // [12:15] is the sub-list for method output_type
-	9,  // [9:12] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	16, // 7: auth_center.v1.scope_management.ScopeCatalogOperation.result_generated_at:type_name -> google.protobuf.Timestamp
+	16, // 8: auth_center.v1.scope_management.ScopeCatalogOperation.occurred_at:type_name -> google.protobuf.Timestamp
+	14, // 9: auth_center.v1.scope_management.ListManagedScopesResponse.items:type_name -> auth_center.v1.scope_management.ManagedScopeItem
+	2,  // 10: auth_center.v1.scope_management.ManagedScopeItem.definition:type_name -> auth_center.v1.scope_management.ScopeDefinition
+	16, // 11: auth_center.v1.scope_management.ManagedScopeItem.updated_at:type_name -> google.protobuf.Timestamp
+	17, // 12: auth_center.v1.scope_management.ManagedScopeItem.resource_ref:type_name -> auth_center.v1.script_scope.ResourceRef
+	18, // 13: auth_center.v1.scope_management.ManagedScopeItem.source:type_name -> auth_center.v1.script_scope.ScopeSource
+	7,  // 14: auth_center.v1.scope_management.ChangeManagedScopeRequest.change:type_name -> auth_center.v1.scope_management.ScopeChange
+	11, // 15: auth_center.v1.scope_management.ScopeManagementService.GetManagedScope:input_type -> auth_center.v1.scope_management.GetManagedScopeRequest
+	12, // 16: auth_center.v1.scope_management.ScopeManagementService.ListManagedScopes:input_type -> auth_center.v1.scope_management.ListManagedScopesRequest
+	15, // 17: auth_center.v1.scope_management.ScopeManagementService.ChangeManagedScope:input_type -> auth_center.v1.scope_management.ChangeManagedScopeRequest
+	9,  // 18: auth_center.v1.scope_management.ScopeManagementService.GetManagedScopeOperation:input_type -> auth_center.v1.scope_management.GetScopeCatalogOperationRequest
+	0,  // 19: auth_center.v1.scope_management.ScopeManagementService.GetManagedScopeCatalog:input_type -> auth_center.v1.scope_management.GetManagedScopeCatalogRequest
+	8,  // 20: auth_center.v1.scope_management.ScopeManagementService.ChangeScopeCatalog:input_type -> auth_center.v1.scope_management.ChangeScopeCatalogRequest
+	9,  // 21: auth_center.v1.scope_management.ScopeManagementService.GetScopeCatalogOperation:input_type -> auth_center.v1.scope_management.GetScopeCatalogOperationRequest
+	14, // 22: auth_center.v1.scope_management.ScopeManagementService.GetManagedScope:output_type -> auth_center.v1.scope_management.ManagedScopeItem
+	13, // 23: auth_center.v1.scope_management.ScopeManagementService.ListManagedScopes:output_type -> auth_center.v1.scope_management.ListManagedScopesResponse
+	10, // 24: auth_center.v1.scope_management.ScopeManagementService.ChangeManagedScope:output_type -> auth_center.v1.scope_management.ScopeCatalogOperation
+	10, // 25: auth_center.v1.scope_management.ScopeManagementService.GetManagedScopeOperation:output_type -> auth_center.v1.scope_management.ScopeCatalogOperation
+	1,  // 26: auth_center.v1.scope_management.ScopeManagementService.GetManagedScopeCatalog:output_type -> auth_center.v1.scope_management.ManagedScopeCatalog
+	10, // 27: auth_center.v1.scope_management.ScopeManagementService.ChangeScopeCatalog:output_type -> auth_center.v1.scope_management.ScopeCatalogOperation
+	10, // 28: auth_center.v1.scope_management.ScopeManagementService.GetScopeCatalogOperation:output_type -> auth_center.v1.scope_management.ScopeCatalogOperation
+	22, // [22:29] is the sub-list for method output_type
+	15, // [15:22] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_auth_center_v1_scope_management_scope_management_proto_init() }
@@ -967,13 +1380,15 @@ func file_auth_center_v1_scope_management_scope_management_proto_init() {
 		(*ScopeChange_SetEnabled)(nil),
 	}
 	file_auth_center_v1_scope_management_scope_management_proto_msgTypes[8].OneofWrappers = []any{}
+	file_auth_center_v1_scope_management_scope_management_proto_msgTypes[12].OneofWrappers = []any{}
+	file_auth_center_v1_scope_management_scope_management_proto_msgTypes[15].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_center_v1_scope_management_scope_management_proto_rawDesc), len(file_auth_center_v1_scope_management_scope_management_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

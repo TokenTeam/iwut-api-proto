@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ScopeCatalog_GetScopeCatalogSnapshot_FullMethodName = "/auth_center.v1.scope_catalog.ScopeCatalog/GetScopeCatalogSnapshot"
+	ScopeCatalog_GetScopeCatalogSnapshot_FullMethodName  = "/auth_center.v1.scope_catalog.ScopeCatalog/GetScopeCatalogSnapshot"
+	ScopeCatalog_BatchGetScopeDefinitions_FullMethodName = "/auth_center.v1.scope_catalog.ScopeCatalog/BatchGetScopeDefinitions"
 )
 
 // ScopeCatalogClient is the client API for ScopeCatalog service.
@@ -31,6 +32,8 @@ const (
 // Gateway route or google.api.http annotation.
 type ScopeCatalogClient interface {
 	GetScopeCatalogSnapshot(ctx context.Context, in *GetScopeCatalogSnapshotRequest, opts ...grpc.CallOption) (*GetScopeCatalogSnapshotResponse, error)
+	// 1..32 unique exact names. Every requested name has one result.
+	BatchGetScopeDefinitions(ctx context.Context, in *BatchGetScopeDefinitionsRequest, opts ...grpc.CallOption) (*BatchGetScopeDefinitionsResponse, error)
 }
 
 type scopeCatalogClient struct {
@@ -51,6 +54,16 @@ func (c *scopeCatalogClient) GetScopeCatalogSnapshot(ctx context.Context, in *Ge
 	return out, nil
 }
 
+func (c *scopeCatalogClient) BatchGetScopeDefinitions(ctx context.Context, in *BatchGetScopeDefinitionsRequest, opts ...grpc.CallOption) (*BatchGetScopeDefinitionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchGetScopeDefinitionsResponse)
+	err := c.cc.Invoke(ctx, ScopeCatalog_BatchGetScopeDefinitions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ScopeCatalogServer is the server API for ScopeCatalog service.
 // All implementations must embed UnimplementedScopeCatalogServer
 // for forward compatibility.
@@ -60,6 +73,8 @@ func (c *scopeCatalogClient) GetScopeCatalogSnapshot(ctx context.Context, in *Ge
 // Gateway route or google.api.http annotation.
 type ScopeCatalogServer interface {
 	GetScopeCatalogSnapshot(context.Context, *GetScopeCatalogSnapshotRequest) (*GetScopeCatalogSnapshotResponse, error)
+	// 1..32 unique exact names. Every requested name has one result.
+	BatchGetScopeDefinitions(context.Context, *BatchGetScopeDefinitionsRequest) (*BatchGetScopeDefinitionsResponse, error)
 	mustEmbedUnimplementedScopeCatalogServer()
 }
 
@@ -72,6 +87,9 @@ type UnimplementedScopeCatalogServer struct{}
 
 func (UnimplementedScopeCatalogServer) GetScopeCatalogSnapshot(context.Context, *GetScopeCatalogSnapshotRequest) (*GetScopeCatalogSnapshotResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetScopeCatalogSnapshot not implemented")
+}
+func (UnimplementedScopeCatalogServer) BatchGetScopeDefinitions(context.Context, *BatchGetScopeDefinitionsRequest) (*BatchGetScopeDefinitionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetScopeDefinitions not implemented")
 }
 func (UnimplementedScopeCatalogServer) mustEmbedUnimplementedScopeCatalogServer() {}
 func (UnimplementedScopeCatalogServer) testEmbeddedByValue()                      {}
@@ -112,6 +130,24 @@ func _ScopeCatalog_GetScopeCatalogSnapshot_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ScopeCatalog_BatchGetScopeDefinitions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchGetScopeDefinitionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScopeCatalogServer).BatchGetScopeDefinitions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScopeCatalog_BatchGetScopeDefinitions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScopeCatalogServer).BatchGetScopeDefinitions(ctx, req.(*BatchGetScopeDefinitionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ScopeCatalog_ServiceDesc is the grpc.ServiceDesc for ScopeCatalog service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -122,6 +158,10 @@ var ScopeCatalog_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetScopeCatalogSnapshot",
 			Handler:    _ScopeCatalog_GetScopeCatalogSnapshot_Handler,
+		},
+		{
+			MethodName: "BatchGetScopeDefinitions",
+			Handler:    _ScopeCatalog_BatchGetScopeDefinitions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

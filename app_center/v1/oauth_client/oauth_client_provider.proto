@@ -3,6 +3,7 @@ syntax = "proto3";
 package app_center.v1.oauth_client;
 
 import "app_center/v1/oauth_client/oauth_client.proto";
+import "auth_center/v1/script_scope/script_scope.proto";
 import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -66,6 +67,8 @@ message RuntimeVersion {
   int64 publication_revision = 2;
   string profile_revision_id = 3;
   string admin_auth_id = 4;
+  // Canonical digest of all exact runtime bindings, including version/source evidence.
+  string script_bindings_digest = 5;
 }
 
 message RuntimeConfiguration {
@@ -85,6 +88,8 @@ message RuntimeConfiguration {
   ApplicationDisplay display = 14;
   google.protobuf.Timestamp observed_at = 15;
   google.protobuf.Timestamp valid_until = 16;
+  // Derived from the same approved typed Scope declarations as the scope names.
+  repeated auth_center.v1.script_scope.RuntimeScriptBinding script_bindings = 17;
 }
 
 message ResolveClientRuntimeConfigurationRequest {

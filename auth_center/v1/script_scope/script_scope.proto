@@ -1,0 +1,60 @@
+syntax = "proto3";
+package auth_center.v1.script_scope;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope;scriptscope";
+
+// A resource reference is structural. Scope-name syntax alone never establishes
+// source ownership. Unknown variants are rejected by consumers.
+message ResourceRef {
+  oneof resource {
+    ScriptResourceRef script_resource = 1;
+  }
+}
+message ScriptResourceRef { string resource_id = 1; }
+
+// Exact authorization identity. Version labels, mutable display metadata and
+// version IDs do not change this content identity.
+message ContentBinding {
+  string scope_name = 1;
+  ResourceRef resource_ref = 2;
+  string content_format = 3;
+  string digest = 4;
+}
+
+// Trusted App runtime evidence. At most 16 entries in scope-name order. The
+// source tuple must match Auth's accepted RESOURCE_STATE in its final transaction.
+message RuntimeScriptBinding {
+  string scope_name = 1;
+  ResourceRef resource_ref = 2;
+  string version_id = 3;
+  string content_format = 4;
+  string digest = 5;
+  int64 byte_length = 6;
+  int64 source_revision = 7;
+  string target_digest = 8;
+}
+
+message ScopeSource {
+  string service_id = 1;
+  int64 source_revision = 2;
+  string target_digest = 3;
+  string display_name = 4;
+  string description = 5;
+  bool source_requestable = 6;
+  bool source_available = 7;
+}
+
+// Per-item read projection. requestable and available are derived by Auth;
+// revisions belong to individual items, never to a partial catalog snapshot.
+message ScopeItemDefinition {
+  string name = 1;
+  int64 revision = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  bool requestable = 4;
+  bool available = 5;
+  bool platform_enabled = 6;
+  ResourceRef resource_ref = 7;
+  ScopeSource source = 8;
+}

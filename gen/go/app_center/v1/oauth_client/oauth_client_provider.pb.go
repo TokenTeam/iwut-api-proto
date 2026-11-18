@@ -7,6 +7,7 @@
 package oauthclient
 
 import (
+	script_scope "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -454,8 +455,10 @@ type RuntimeVersion struct {
 	PublicationRevision int64                  `protobuf:"varint,2,opt,name=publication_revision,json=publicationRevision,proto3" json:"publication_revision,omitempty"`
 	ProfileRevisionId   string                 `protobuf:"bytes,3,opt,name=profile_revision_id,json=profileRevisionId,proto3" json:"profile_revision_id,omitempty"`
 	AdminAuthId         string                 `protobuf:"bytes,4,opt,name=admin_auth_id,json=adminAuthId,proto3" json:"admin_auth_id,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Canonical digest of all exact runtime bindings, including version/source evidence.
+	ScriptBindingsDigest string `protobuf:"bytes,5,opt,name=script_bindings_digest,json=scriptBindingsDigest,proto3" json:"script_bindings_digest,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *RuntimeVersion) Reset() {
@@ -516,6 +519,13 @@ func (x *RuntimeVersion) GetAdminAuthId() string {
 	return ""
 }
 
+func (x *RuntimeVersion) GetScriptBindingsDigest() string {
+	if x != nil {
+		return x.ScriptBindingsDigest
+	}
+	return ""
+}
+
 type RuntimeConfiguration struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	ClientId             string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
@@ -534,8 +544,10 @@ type RuntimeConfiguration struct {
 	Display              *ApplicationDisplay    `protobuf:"bytes,14,opt,name=display,proto3" json:"display,omitempty"`
 	ObservedAt           *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
 	ValidUntil           *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=valid_until,json=validUntil,proto3" json:"valid_until,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	// Derived from the same approved typed Scope declarations as the scope names.
+	ScriptBindings []*script_scope.RuntimeScriptBinding `protobuf:"bytes,17,rep,name=script_bindings,json=scriptBindings,proto3" json:"script_bindings,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *RuntimeConfiguration) Reset() {
@@ -676,6 +688,13 @@ func (x *RuntimeConfiguration) GetObservedAt() *timestamppb.Timestamp {
 func (x *RuntimeConfiguration) GetValidUntil() *timestamppb.Timestamp {
 	if x != nil {
 		return x.ValidUntil
+	}
+	return nil
+}
+
+func (x *RuntimeConfiguration) GetScriptBindings() []*script_scope.RuntimeScriptBinding {
+	if x != nil {
+		return x.ScriptBindings
 	}
 	return nil
 }
@@ -1217,7 +1236,7 @@ var File_app_center_v1_oauth_client_oauth_client_provider_proto protoreflect.Fil
 
 const file_app_center_v1_oauth_client_oauth_client_provider_proto_rawDesc = "" +
 	"\n" +
-	"6app_center/v1/oauth_client/oauth_client_provider.proto\x12\x1aapp_center.v1.oauth_client\x1a-app_center/v1/oauth_client/oauth_client.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"<\n" +
+	"6app_center/v1/oauth_client/oauth_client_provider.proto\x12\x1aapp_center.v1.oauth_client\x1a-app_center/v1/oauth_client/oauth_client.proto\x1a.auth_center/v1/script_scope/script_scope.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"<\n" +
 	"\x1dGetClientConfigurationRequest\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\"\xd0\x04\n" +
 	"\x18OAuthClientConfiguration\x12\x1b\n" +
@@ -1244,13 +1263,14 @@ const file_app_center_v1_oauth_client_oauth_client_provider_proto_rawDesc = "" +
 	"\x13profile_revision_id\x18\x01 \x01(\tR\x11profileRevisionId\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x128\n" +
 	"\vdescription\x18\x03 \x01(\v2\x16.google.protobuf.ValueR\vdescription\x12*\n" +
-	"\x04icon\x18\x04 \x01(\v2\x16.google.protobuf.ValueR\x04icon\"\xb6\x01\n" +
+	"\x04icon\x18\x04 \x01(\v2\x16.google.protobuf.ValueR\x04icon\"\xec\x01\n" +
 	"\x0eRuntimeVersion\x12\x1d\n" +
 	"\n" +
 	"version_id\x18\x01 \x01(\tR\tversionId\x121\n" +
 	"\x14publication_revision\x18\x02 \x01(\x03R\x13publicationRevision\x12.\n" +
 	"\x13profile_revision_id\x18\x03 \x01(\tR\x11profileRevisionId\x12\"\n" +
-	"\radmin_auth_id\x18\x04 \x01(\tR\vadminAuthId\"\x9a\x06\n" +
+	"\radmin_auth_id\x18\x04 \x01(\tR\vadminAuthId\x124\n" +
+	"\x16script_bindings_digest\x18\x05 \x01(\tR\x14scriptBindingsDigest\"\xf6\x06\n" +
 	"\x14RuntimeConfiguration\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12%\n" +
 	"\x0eapplication_id\x18\x02 \x01(\tR\rapplicationId\x12?\n" +
@@ -1271,7 +1291,8 @@ const file_app_center_v1_oauth_client_oauth_client_provider_proto_rawDesc = "" +
 	"\vobserved_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"observedAt\x12;\n" +
 	"\vvalid_until\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"validUntil\"\xf5\x01\n" +
+	"validUntil\x12Z\n" +
+	"\x0fscript_bindings\x18\x11 \x03(\v21.auth_center.v1.script_scope.RuntimeScriptBindingR\x0escriptBindings\"\xf5\x01\n" +
 	"(ResolveClientRuntimeConfigurationRequest\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12B\n" +
 	"\achannel\x18\x02 \x01(\x0e2(.app_center.v1.oauth_client.OAuthChannelR\achannel\x12\"\n" +
@@ -1360,6 +1381,7 @@ var file_app_center_v1_oauth_client_oauth_client_provider_proto_goTypes = []any{
 	(OAuthClientStatus)(0),                            // 20: app_center.v1.oauth_client.OAuthClientStatus
 	(*structpb.Value)(nil),                            // 21: google.protobuf.Value
 	(*timestamppb.Timestamp)(nil),                     // 22: google.protobuf.Timestamp
+	(*script_scope.RuntimeScriptBinding)(nil),         // 23: auth_center.v1.script_scope.RuntimeScriptBinding
 }
 var file_app_center_v1_oauth_client_oauth_client_provider_proto_depIdxs = []int32{
 	18, // 0: app_center.v1.oauth_client.OAuthClientConfiguration.type:type_name -> app_center.v1.oauth_client.OAuthClientType
@@ -1374,32 +1396,33 @@ var file_app_center_v1_oauth_client_oauth_client_provider_proto_depIdxs = []int3
 	6,  // 9: app_center.v1.oauth_client.RuntimeConfiguration.display:type_name -> app_center.v1.oauth_client.ApplicationDisplay
 	22, // 10: app_center.v1.oauth_client.RuntimeConfiguration.observed_at:type_name -> google.protobuf.Timestamp
 	22, // 11: app_center.v1.oauth_client.RuntimeConfiguration.valid_until:type_name -> google.protobuf.Timestamp
-	19, // 12: app_center.v1.oauth_client.ResolveClientRuntimeConfigurationRequest.channel:type_name -> app_center.v1.oauth_client.OAuthChannel
-	8,  // 13: app_center.v1.oauth_client.ResolveClientRuntimeConfigurationResponse.runtime:type_name -> app_center.v1.oauth_client.RuntimeConfiguration
-	19, // 14: app_center.v1.oauth_client.ResolveAuthorizationContextRequest.channel:type_name -> app_center.v1.oauth_client.OAuthChannel
-	7,  // 15: app_center.v1.oauth_client.ResolveAuthorizationContextRequest.expected_runtime_version:type_name -> app_center.v1.oauth_client.RuntimeVersion
-	8,  // 16: app_center.v1.oauth_client.AuthorizationContext.runtime:type_name -> app_center.v1.oauth_client.RuntimeConfiguration
-	12, // 17: app_center.v1.oauth_client.ResolveAuthorizationContextResponse.context:type_name -> app_center.v1.oauth_client.AuthorizationContext
-	19, // 18: app_center.v1.oauth_client.PublishedRedirectEntry.channel:type_name -> app_center.v1.oauth_client.OAuthChannel
-	15, // 19: app_center.v1.oauth_client.PublishedRedirectSnapshot.entries:type_name -> app_center.v1.oauth_client.PublishedRedirectEntry
-	22, // 20: app_center.v1.oauth_client.PublishedRedirectSnapshot.observed_at:type_name -> google.protobuf.Timestamp
-	22, // 21: app_center.v1.oauth_client.PublishedRedirectSnapshot.valid_until:type_name -> google.protobuf.Timestamp
-	16, // 22: app_center.v1.oauth_client.GetApplicationPublishedRedirectsResponse.snapshot:type_name -> app_center.v1.oauth_client.PublishedRedirectSnapshot
-	1,  // 23: app_center.v1.oauth_client.OAuthClientProviderService.GetClientConfiguration:input_type -> app_center.v1.oauth_client.GetClientConfigurationRequest
-	4,  // 24: app_center.v1.oauth_client.OAuthClientProviderService.VerifyClientSecret:input_type -> app_center.v1.oauth_client.VerifyClientSecretRequest
-	9,  // 25: app_center.v1.oauth_client.OAuthClientProviderService.ResolveClientRuntimeConfiguration:input_type -> app_center.v1.oauth_client.ResolveClientRuntimeConfigurationRequest
-	11, // 26: app_center.v1.oauth_client.OAuthClientProviderService.ResolveAuthorizationContext:input_type -> app_center.v1.oauth_client.ResolveAuthorizationContextRequest
-	14, // 27: app_center.v1.oauth_client.OAuthClientProviderService.GetApplicationPublishedRedirects:input_type -> app_center.v1.oauth_client.GetApplicationPublishedRedirectsRequest
-	3,  // 28: app_center.v1.oauth_client.OAuthClientProviderService.GetClientConfiguration:output_type -> app_center.v1.oauth_client.GetClientConfigurationResponse
-	5,  // 29: app_center.v1.oauth_client.OAuthClientProviderService.VerifyClientSecret:output_type -> app_center.v1.oauth_client.VerifyClientSecretResponse
-	10, // 30: app_center.v1.oauth_client.OAuthClientProviderService.ResolveClientRuntimeConfiguration:output_type -> app_center.v1.oauth_client.ResolveClientRuntimeConfigurationResponse
-	13, // 31: app_center.v1.oauth_client.OAuthClientProviderService.ResolveAuthorizationContext:output_type -> app_center.v1.oauth_client.ResolveAuthorizationContextResponse
-	17, // 32: app_center.v1.oauth_client.OAuthClientProviderService.GetApplicationPublishedRedirects:output_type -> app_center.v1.oauth_client.GetApplicationPublishedRedirectsResponse
-	28, // [28:33] is the sub-list for method output_type
-	23, // [23:28] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	23, // 12: app_center.v1.oauth_client.RuntimeConfiguration.script_bindings:type_name -> auth_center.v1.script_scope.RuntimeScriptBinding
+	19, // 13: app_center.v1.oauth_client.ResolveClientRuntimeConfigurationRequest.channel:type_name -> app_center.v1.oauth_client.OAuthChannel
+	8,  // 14: app_center.v1.oauth_client.ResolveClientRuntimeConfigurationResponse.runtime:type_name -> app_center.v1.oauth_client.RuntimeConfiguration
+	19, // 15: app_center.v1.oauth_client.ResolveAuthorizationContextRequest.channel:type_name -> app_center.v1.oauth_client.OAuthChannel
+	7,  // 16: app_center.v1.oauth_client.ResolveAuthorizationContextRequest.expected_runtime_version:type_name -> app_center.v1.oauth_client.RuntimeVersion
+	8,  // 17: app_center.v1.oauth_client.AuthorizationContext.runtime:type_name -> app_center.v1.oauth_client.RuntimeConfiguration
+	12, // 18: app_center.v1.oauth_client.ResolveAuthorizationContextResponse.context:type_name -> app_center.v1.oauth_client.AuthorizationContext
+	19, // 19: app_center.v1.oauth_client.PublishedRedirectEntry.channel:type_name -> app_center.v1.oauth_client.OAuthChannel
+	15, // 20: app_center.v1.oauth_client.PublishedRedirectSnapshot.entries:type_name -> app_center.v1.oauth_client.PublishedRedirectEntry
+	22, // 21: app_center.v1.oauth_client.PublishedRedirectSnapshot.observed_at:type_name -> google.protobuf.Timestamp
+	22, // 22: app_center.v1.oauth_client.PublishedRedirectSnapshot.valid_until:type_name -> google.protobuf.Timestamp
+	16, // 23: app_center.v1.oauth_client.GetApplicationPublishedRedirectsResponse.snapshot:type_name -> app_center.v1.oauth_client.PublishedRedirectSnapshot
+	1,  // 24: app_center.v1.oauth_client.OAuthClientProviderService.GetClientConfiguration:input_type -> app_center.v1.oauth_client.GetClientConfigurationRequest
+	4,  // 25: app_center.v1.oauth_client.OAuthClientProviderService.VerifyClientSecret:input_type -> app_center.v1.oauth_client.VerifyClientSecretRequest
+	9,  // 26: app_center.v1.oauth_client.OAuthClientProviderService.ResolveClientRuntimeConfiguration:input_type -> app_center.v1.oauth_client.ResolveClientRuntimeConfigurationRequest
+	11, // 27: app_center.v1.oauth_client.OAuthClientProviderService.ResolveAuthorizationContext:input_type -> app_center.v1.oauth_client.ResolveAuthorizationContextRequest
+	14, // 28: app_center.v1.oauth_client.OAuthClientProviderService.GetApplicationPublishedRedirects:input_type -> app_center.v1.oauth_client.GetApplicationPublishedRedirectsRequest
+	3,  // 29: app_center.v1.oauth_client.OAuthClientProviderService.GetClientConfiguration:output_type -> app_center.v1.oauth_client.GetClientConfigurationResponse
+	5,  // 30: app_center.v1.oauth_client.OAuthClientProviderService.VerifyClientSecret:output_type -> app_center.v1.oauth_client.VerifyClientSecretResponse
+	10, // 31: app_center.v1.oauth_client.OAuthClientProviderService.ResolveClientRuntimeConfiguration:output_type -> app_center.v1.oauth_client.ResolveClientRuntimeConfigurationResponse
+	13, // 32: app_center.v1.oauth_client.OAuthClientProviderService.ResolveAuthorizationContext:output_type -> app_center.v1.oauth_client.ResolveAuthorizationContextResponse
+	17, // 33: app_center.v1.oauth_client.OAuthClientProviderService.GetApplicationPublishedRedirects:output_type -> app_center.v1.oauth_client.GetApplicationPublishedRedirectsResponse
+	29, // [29:34] is the sub-list for method output_type
+	24, // [24:29] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_oauth_client_oauth_client_provider_proto_init() }

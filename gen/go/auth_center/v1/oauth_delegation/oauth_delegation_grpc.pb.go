@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	OAuthDelegationService_IssueDelegationContext_FullMethodName = "/auth_center.v1.oauth_delegation.OAuthDelegationService/IssueDelegationContext"
+	OAuthDelegationService_IssueDelegationContext_FullMethodName      = "/auth_center.v1.oauth_delegation.OAuthDelegationService/IssueDelegationContext"
+	OAuthDelegationService_IssueScriptExecutionContext_FullMethodName = "/auth_center.v1.oauth_delegation.OAuthDelegationService/IssueScriptExecutionContext"
 )
 
 // OAuthDelegationServiceClient is the client API for OAuthDelegationService service.
@@ -30,6 +31,8 @@ const (
 // access-token metadata carrier; callers cannot choose audiences or scopes.
 type OAuthDelegationServiceClient interface {
 	IssueDelegationContext(ctx context.Context, in *IssueDelegationContextRequest, opts ...grpc.CallOption) (*IssueDelegationContextResponse, error)
+	// App-only, fixed-purpose content proof. Target fields are selectors, never evidence.
+	IssueScriptExecutionContext(ctx context.Context, in *IssueScriptExecutionContextRequest, opts ...grpc.CallOption) (*IssueScriptExecutionContextResponse, error)
 }
 
 type oAuthDelegationServiceClient struct {
@@ -50,6 +53,16 @@ func (c *oAuthDelegationServiceClient) IssueDelegationContext(ctx context.Contex
 	return out, nil
 }
 
+func (c *oAuthDelegationServiceClient) IssueScriptExecutionContext(ctx context.Context, in *IssueScriptExecutionContextRequest, opts ...grpc.CallOption) (*IssueScriptExecutionContextResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueScriptExecutionContextResponse)
+	err := c.cc.Invoke(ctx, OAuthDelegationService_IssueScriptExecutionContext_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OAuthDelegationServiceServer is the server API for OAuthDelegationService service.
 // All implementations must embed UnimplementedOAuthDelegationServiceServer
 // for forward compatibility.
@@ -58,6 +71,8 @@ func (c *oAuthDelegationServiceClient) IssueDelegationContext(ctx context.Contex
 // access-token metadata carrier; callers cannot choose audiences or scopes.
 type OAuthDelegationServiceServer interface {
 	IssueDelegationContext(context.Context, *IssueDelegationContextRequest) (*IssueDelegationContextResponse, error)
+	// App-only, fixed-purpose content proof. Target fields are selectors, never evidence.
+	IssueScriptExecutionContext(context.Context, *IssueScriptExecutionContextRequest) (*IssueScriptExecutionContextResponse, error)
 	mustEmbedUnimplementedOAuthDelegationServiceServer()
 }
 
@@ -70,6 +85,9 @@ type UnimplementedOAuthDelegationServiceServer struct{}
 
 func (UnimplementedOAuthDelegationServiceServer) IssueDelegationContext(context.Context, *IssueDelegationContextRequest) (*IssueDelegationContextResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method IssueDelegationContext not implemented")
+}
+func (UnimplementedOAuthDelegationServiceServer) IssueScriptExecutionContext(context.Context, *IssueScriptExecutionContextRequest) (*IssueScriptExecutionContextResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueScriptExecutionContext not implemented")
 }
 func (UnimplementedOAuthDelegationServiceServer) mustEmbedUnimplementedOAuthDelegationServiceServer() {
 }
@@ -111,6 +129,24 @@ func _OAuthDelegationService_IssueDelegationContext_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OAuthDelegationService_IssueScriptExecutionContext_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueScriptExecutionContextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OAuthDelegationServiceServer).IssueScriptExecutionContext(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OAuthDelegationService_IssueScriptExecutionContext_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OAuthDelegationServiceServer).IssueScriptExecutionContext(ctx, req.(*IssueScriptExecutionContextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OAuthDelegationService_ServiceDesc is the grpc.ServiceDesc for OAuthDelegationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -121,6 +157,10 @@ var OAuthDelegationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "IssueDelegationContext",
 			Handler:    _OAuthDelegationService_IssueDelegationContext_Handler,
+		},
+		{
+			MethodName: "IssueScriptExecutionContext",
+			Handler:    _OAuthDelegationService_IssueScriptExecutionContext_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

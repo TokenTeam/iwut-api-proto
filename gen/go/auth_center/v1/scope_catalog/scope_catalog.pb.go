@@ -7,6 +7,7 @@
 package scopecatalog
 
 import (
+	script_scope "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -174,11 +175,233 @@ func (x *ScopeDefinition) GetRequestable() bool {
 	return false
 }
 
+type BatchGetScopeDefinitionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Names         []string               `protobuf:"bytes,1,rep,name=names,proto3" json:"names,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchGetScopeDefinitionsRequest) Reset() {
+	*x = BatchGetScopeDefinitionsRequest{}
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchGetScopeDefinitionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchGetScopeDefinitionsRequest) ProtoMessage() {}
+
+func (x *BatchGetScopeDefinitionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchGetScopeDefinitionsRequest.ProtoReflect.Descriptor instead.
+func (*BatchGetScopeDefinitionsRequest) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BatchGetScopeDefinitionsRequest) GetNames() []string {
+	if x != nil {
+		return x.Names
+	}
+	return nil
+}
+
+type ScopeDefinitionNotFound struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScopeDefinitionNotFound) Reset() {
+	*x = ScopeDefinitionNotFound{}
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeDefinitionNotFound) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeDefinitionNotFound) ProtoMessage() {}
+
+func (x *ScopeDefinitionNotFound) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeDefinitionNotFound.ProtoReflect.Descriptor instead.
+func (*ScopeDefinitionNotFound) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescGZIP(), []int{4}
+}
+
+type ScopeDefinitionResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Types that are valid to be assigned to Result:
+	//
+	//	*ScopeDefinitionResult_Found
+	//	*ScopeDefinitionResult_NotFound
+	Result        isScopeDefinitionResult_Result `protobuf_oneof:"result"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScopeDefinitionResult) Reset() {
+	*x = ScopeDefinitionResult{}
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScopeDefinitionResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScopeDefinitionResult) ProtoMessage() {}
+
+func (x *ScopeDefinitionResult) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScopeDefinitionResult.ProtoReflect.Descriptor instead.
+func (*ScopeDefinitionResult) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ScopeDefinitionResult) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ScopeDefinitionResult) GetResult() isScopeDefinitionResult_Result {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *ScopeDefinitionResult) GetFound() *script_scope.ScopeItemDefinition {
+	if x != nil {
+		if x, ok := x.Result.(*ScopeDefinitionResult_Found); ok {
+			return x.Found
+		}
+	}
+	return nil
+}
+
+func (x *ScopeDefinitionResult) GetNotFound() *ScopeDefinitionNotFound {
+	if x != nil {
+		if x, ok := x.Result.(*ScopeDefinitionResult_NotFound); ok {
+			return x.NotFound
+		}
+	}
+	return nil
+}
+
+type isScopeDefinitionResult_Result interface {
+	isScopeDefinitionResult_Result()
+}
+
+type ScopeDefinitionResult_Found struct {
+	Found *script_scope.ScopeItemDefinition `protobuf:"bytes,2,opt,name=found,proto3,oneof"`
+}
+
+type ScopeDefinitionResult_NotFound struct {
+	NotFound *ScopeDefinitionNotFound `protobuf:"bytes,3,opt,name=not_found,json=notFound,proto3,oneof"`
+}
+
+func (*ScopeDefinitionResult_Found) isScopeDefinitionResult_Result() {}
+
+func (*ScopeDefinitionResult_NotFound) isScopeDefinitionResult_Result() {}
+
+type BatchGetScopeDefinitionsResponse struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	ObservedAt    *timestamppb.Timestamp   `protobuf:"bytes,1,opt,name=observed_at,json=observedAt,proto3" json:"observed_at,omitempty"`
+	Results       []*ScopeDefinitionResult `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchGetScopeDefinitionsResponse) Reset() {
+	*x = BatchGetScopeDefinitionsResponse{}
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchGetScopeDefinitionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchGetScopeDefinitionsResponse) ProtoMessage() {}
+
+func (x *BatchGetScopeDefinitionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchGetScopeDefinitionsResponse.ProtoReflect.Descriptor instead.
+func (*BatchGetScopeDefinitionsResponse) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *BatchGetScopeDefinitionsResponse) GetObservedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ObservedAt
+	}
+	return nil
+}
+
+func (x *BatchGetScopeDefinitionsResponse) GetResults() []*ScopeDefinitionResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_auth_center_v1_scope_catalog_scope_catalog_proto protoreflect.FileDescriptor
 
 const file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDesc = "" +
 	"\n" +
-	"0auth_center/v1/scope_catalog/scope_catalog.proto\x12\x1cauth_center.v1.scope_catalog\x1a\x1fgoogle/protobuf/timestamp.proto\" \n" +
+	"0auth_center/v1/scope_catalog/scope_catalog.proto\x12\x1cauth_center.v1.scope_catalog\x1a\x1fgoogle/protobuf/timestamp.proto\x1a.auth_center/v1/script_scope/script_scope.proto\" \n" +
 	"\x1eGetScopeCatalogSnapshotRequest\"\xc3\x01\n" +
 	"\x1fGetScopeCatalogSnapshotResponse\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\x12=\n" +
@@ -186,9 +409,22 @@ const file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDesc = "" +
 	"\x06scopes\x18\x03 \x03(\v2-.auth_center.v1.scope_catalog.ScopeDefinitionR\x06scopes\"G\n" +
 	"\x0fScopeDefinition\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
-	"\vrequestable\x18\x02 \x01(\bR\vrequestable2\xa7\x01\n" +
+	"\vrequestable\x18\x02 \x01(\bR\vrequestable\"7\n" +
+	"\x1fBatchGetScopeDefinitionsRequest\x12\x14\n" +
+	"\x05names\x18\x01 \x03(\tR\x05names\"\x19\n" +
+	"\x17ScopeDefinitionNotFound\"\xd5\x01\n" +
+	"\x15ScopeDefinitionResult\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12H\n" +
+	"\x05found\x18\x02 \x01(\v20.auth_center.v1.script_scope.ScopeItemDefinitionH\x00R\x05found\x12T\n" +
+	"\tnot_found\x18\x03 \x01(\v25.auth_center.v1.scope_catalog.ScopeDefinitionNotFoundH\x00R\bnotFoundB\b\n" +
+	"\x06result\"\xae\x01\n" +
+	" BatchGetScopeDefinitionsResponse\x12;\n" +
+	"\vobserved_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"observedAt\x12M\n" +
+	"\aresults\x18\x02 \x03(\v23.auth_center.v1.scope_catalog.ScopeDefinitionResultR\aresults2\xc3\x02\n" +
 	"\fScopeCatalog\x12\x96\x01\n" +
-	"\x17GetScopeCatalogSnapshot\x12<.auth_center.v1.scope_catalog.GetScopeCatalogSnapshotRequest\x1a=.auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponseBVZTgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog;scopecatalogb\x06proto3"
+	"\x17GetScopeCatalogSnapshot\x12<.auth_center.v1.scope_catalog.GetScopeCatalogSnapshotRequest\x1a=.auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse\x12\x99\x01\n" +
+	"\x18BatchGetScopeDefinitions\x12=.auth_center.v1.scope_catalog.BatchGetScopeDefinitionsRequest\x1a>.auth_center.v1.scope_catalog.BatchGetScopeDefinitionsResponseBVZTgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog;scopecatalogb\x06proto3"
 
 var (
 	file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescOnce sync.Once
@@ -202,23 +438,34 @@ func file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescGZIP() []byte 
 	return file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDescData
 }
 
-var file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_auth_center_v1_scope_catalog_scope_catalog_proto_goTypes = []any{
-	(*GetScopeCatalogSnapshotRequest)(nil),  // 0: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotRequest
-	(*GetScopeCatalogSnapshotResponse)(nil), // 1: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse
-	(*ScopeDefinition)(nil),                 // 2: auth_center.v1.scope_catalog.ScopeDefinition
-	(*timestamppb.Timestamp)(nil),           // 3: google.protobuf.Timestamp
+	(*GetScopeCatalogSnapshotRequest)(nil),   // 0: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotRequest
+	(*GetScopeCatalogSnapshotResponse)(nil),  // 1: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse
+	(*ScopeDefinition)(nil),                  // 2: auth_center.v1.scope_catalog.ScopeDefinition
+	(*BatchGetScopeDefinitionsRequest)(nil),  // 3: auth_center.v1.scope_catalog.BatchGetScopeDefinitionsRequest
+	(*ScopeDefinitionNotFound)(nil),          // 4: auth_center.v1.scope_catalog.ScopeDefinitionNotFound
+	(*ScopeDefinitionResult)(nil),            // 5: auth_center.v1.scope_catalog.ScopeDefinitionResult
+	(*BatchGetScopeDefinitionsResponse)(nil), // 6: auth_center.v1.scope_catalog.BatchGetScopeDefinitionsResponse
+	(*timestamppb.Timestamp)(nil),            // 7: google.protobuf.Timestamp
+	(*script_scope.ScopeItemDefinition)(nil), // 8: auth_center.v1.script_scope.ScopeItemDefinition
 }
 var file_auth_center_v1_scope_catalog_scope_catalog_proto_depIdxs = []int32{
-	3, // 0: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse.generated_at:type_name -> google.protobuf.Timestamp
+	7, // 0: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse.generated_at:type_name -> google.protobuf.Timestamp
 	2, // 1: auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse.scopes:type_name -> auth_center.v1.scope_catalog.ScopeDefinition
-	0, // 2: auth_center.v1.scope_catalog.ScopeCatalog.GetScopeCatalogSnapshot:input_type -> auth_center.v1.scope_catalog.GetScopeCatalogSnapshotRequest
-	1, // 3: auth_center.v1.scope_catalog.ScopeCatalog.GetScopeCatalogSnapshot:output_type -> auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse
-	3, // [3:4] is the sub-list for method output_type
-	2, // [2:3] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	8, // 2: auth_center.v1.scope_catalog.ScopeDefinitionResult.found:type_name -> auth_center.v1.script_scope.ScopeItemDefinition
+	4, // 3: auth_center.v1.scope_catalog.ScopeDefinitionResult.not_found:type_name -> auth_center.v1.scope_catalog.ScopeDefinitionNotFound
+	7, // 4: auth_center.v1.scope_catalog.BatchGetScopeDefinitionsResponse.observed_at:type_name -> google.protobuf.Timestamp
+	5, // 5: auth_center.v1.scope_catalog.BatchGetScopeDefinitionsResponse.results:type_name -> auth_center.v1.scope_catalog.ScopeDefinitionResult
+	0, // 6: auth_center.v1.scope_catalog.ScopeCatalog.GetScopeCatalogSnapshot:input_type -> auth_center.v1.scope_catalog.GetScopeCatalogSnapshotRequest
+	3, // 7: auth_center.v1.scope_catalog.ScopeCatalog.BatchGetScopeDefinitions:input_type -> auth_center.v1.scope_catalog.BatchGetScopeDefinitionsRequest
+	1, // 8: auth_center.v1.scope_catalog.ScopeCatalog.GetScopeCatalogSnapshot:output_type -> auth_center.v1.scope_catalog.GetScopeCatalogSnapshotResponse
+	6, // 9: auth_center.v1.scope_catalog.ScopeCatalog.BatchGetScopeDefinitions:output_type -> auth_center.v1.scope_catalog.BatchGetScopeDefinitionsResponse
+	8, // [8:10] is the sub-list for method output_type
+	6, // [6:8] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_auth_center_v1_scope_catalog_scope_catalog_proto_init() }
@@ -226,13 +473,17 @@ func file_auth_center_v1_scope_catalog_scope_catalog_proto_init() {
 	if File_auth_center_v1_scope_catalog_scope_catalog_proto != nil {
 		return
 	}
+	file_auth_center_v1_scope_catalog_scope_catalog_proto_msgTypes[5].OneofWrappers = []any{
+		(*ScopeDefinitionResult_Found)(nil),
+		(*ScopeDefinitionResult_NotFound)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDesc), len(file_auth_center_v1_scope_catalog_scope_catalog_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

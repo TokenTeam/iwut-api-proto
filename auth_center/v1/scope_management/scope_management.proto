@@ -3,11 +3,25 @@ syntax = "proto3";
 package auth_center.v1.scope_management;
 
 import "google/api/annotations.proto";
+import "auth_center/v1/script_scope/script_scope.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_management;scopemanagement";
 
 service ScopeManagementService {
+  rpc GetManagedScope(GetManagedScopeRequest) returns (ManagedScopeItem) {
+    option (google.api.http) = { post: "/v1/scope-catalog/items:get" body: "*" };
+  }
+  rpc ListManagedScopes(ListManagedScopesRequest) returns (ListManagedScopesResponse) {
+    option (google.api.http) = { post: "/v1/scope-catalog/items:list" body: "*" };
+  }
+  rpc ChangeManagedScope(ChangeManagedScopeRequest) returns (ScopeCatalogOperation) {
+    option (google.api.http) = { post: "/v1/scope-catalog/items:change" body: "*" };
+  }
+  rpc GetManagedScopeOperation(GetScopeCatalogOperationRequest) returns (ScopeCatalogOperation) {
+    option (google.api.http) = { post: "/v1/scope-catalog/items/operations:get" body: "*" };
+  }
+
   rpc GetManagedScopeCatalog(GetManagedScopeCatalogRequest) returns (ManagedScopeCatalog) {
     option (google.api.http) = { post: "/v1/scope-catalog:get" body: "*" };
   }
@@ -98,4 +112,36 @@ message ScopeCatalogOperation {
   google.protobuf.Timestamp result_generated_at = 8;
   string result_digest = 9;
   google.protobuf.Timestamp occurred_at = 10;
+  // Present for single-item operations. Legacy catalog receipts retain their shape.
+  string scope_name = 11;
+}
+
+message GetManagedScopeRequest { string name = 1; }
+message ListManagedScopesRequest {
+  optional int32 page_size = 1;
+  string cursor = 2;
+  optional string source_service_id = 3;
+}
+message ListManagedScopesResponse {
+  repeated ManagedScopeItem items = 1;
+  string next_cursor = 2;
+}
+message ManagedScopeItem {
+  ScopeDefinition definition = 1;
+  int64 revision = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  auth_center.v1.script_scope.ResourceRef resource_ref = 4;
+  auth_center.v1.script_scope.ScopeSource source = 5;
+  bool requestable = 6;
+  bool available = 7;
+  string contract = 8;
+  string provider_evidence = 9;
+  bool platform_enabled = 10;
+}
+message ChangeManagedScopeRequest {
+  string operation_id = 1;
+  // Explicit zero means create-if-absent. Existing items require a positive revision.
+  optional int64 expected_revision = 2;
+  string reason = 3;
+  ScopeChange change = 4;
 }

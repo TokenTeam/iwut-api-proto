@@ -24,12 +24,14 @@ const (
 type ErrorReason int32
 
 const (
-	ErrorReason_ERROR_REASON_UNSPECIFIED                  ErrorReason = 0
-	ErrorReason_ERROR_REASON_SERVICE_IDENTITY_REQUIRED    ErrorReason = 1
-	ErrorReason_ERROR_REASON_INVALID_SERVICE_IDENTITY     ErrorReason = 2
-	ErrorReason_ERROR_REASON_SCOPE_CATALOG_READ_FORBIDDEN ErrorReason = 3
-	ErrorReason_ERROR_REASON_SCOPE_CATALOG_UNAVAILABLE    ErrorReason = 4
-	ErrorReason_ERROR_REASON_INTERNAL                     ErrorReason = 5
+	ErrorReason_ERROR_REASON_UNSPECIFIED                      ErrorReason = 0
+	ErrorReason_ERROR_REASON_SERVICE_IDENTITY_REQUIRED        ErrorReason = 1
+	ErrorReason_ERROR_REASON_INVALID_SERVICE_IDENTITY         ErrorReason = 2
+	ErrorReason_ERROR_REASON_SCOPE_CATALOG_READ_FORBIDDEN     ErrorReason = 3
+	ErrorReason_ERROR_REASON_SCOPE_CATALOG_UNAVAILABLE        ErrorReason = 4
+	ErrorReason_ERROR_REASON_INTERNAL                         ErrorReason = 5
+	ErrorReason_ERROR_REASON_INVALID_SCOPE_CATALOG_REQUEST    ErrorReason = 6
+	ErrorReason_ERROR_REASON_SCOPE_CATALOG_RESPONSE_TOO_LARGE ErrorReason = 7
 )
 
 // Enum value maps for ErrorReason.
@@ -41,14 +43,18 @@ var (
 		3: "ERROR_REASON_SCOPE_CATALOG_READ_FORBIDDEN",
 		4: "ERROR_REASON_SCOPE_CATALOG_UNAVAILABLE",
 		5: "ERROR_REASON_INTERNAL",
+		6: "ERROR_REASON_INVALID_SCOPE_CATALOG_REQUEST",
+		7: "ERROR_REASON_SCOPE_CATALOG_RESPONSE_TOO_LARGE",
 	}
 	ErrorReason_value = map[string]int32{
-		"ERROR_REASON_UNSPECIFIED":                  0,
-		"ERROR_REASON_SERVICE_IDENTITY_REQUIRED":    1,
-		"ERROR_REASON_INVALID_SERVICE_IDENTITY":     2,
-		"ERROR_REASON_SCOPE_CATALOG_READ_FORBIDDEN": 3,
-		"ERROR_REASON_SCOPE_CATALOG_UNAVAILABLE":    4,
-		"ERROR_REASON_INTERNAL":                     5,
+		"ERROR_REASON_UNSPECIFIED":                      0,
+		"ERROR_REASON_SERVICE_IDENTITY_REQUIRED":        1,
+		"ERROR_REASON_INVALID_SERVICE_IDENTITY":         2,
+		"ERROR_REASON_SCOPE_CATALOG_READ_FORBIDDEN":     3,
+		"ERROR_REASON_SCOPE_CATALOG_UNAVAILABLE":        4,
+		"ERROR_REASON_INTERNAL":                         5,
+		"ERROR_REASON_INVALID_SCOPE_CATALOG_REQUEST":    6,
+		"ERROR_REASON_SCOPE_CATALOG_RESPONSE_TOO_LARGE": 7,
 	}
 )
 
@@ -83,14 +89,16 @@ var File_auth_center_v1_scope_catalog_error_reason_proto protoreflect.FileDescri
 
 const file_auth_center_v1_scope_catalog_error_reason_proto_rawDesc = "" +
 	"\n" +
-	"/auth_center/v1/scope_catalog/error_reason.proto\x12\x1cauth_center.v1.scope_catalog*\xf8\x01\n" +
+	"/auth_center/v1/scope_catalog/error_reason.proto\x12\x1cauth_center.v1.scope_catalog*\xdb\x02\n" +
 	"\vErrorReason\x12\x1c\n" +
 	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12*\n" +
 	"&ERROR_REASON_SERVICE_IDENTITY_REQUIRED\x10\x01\x12)\n" +
 	"%ERROR_REASON_INVALID_SERVICE_IDENTITY\x10\x02\x12-\n" +
 	")ERROR_REASON_SCOPE_CATALOG_READ_FORBIDDEN\x10\x03\x12*\n" +
 	"&ERROR_REASON_SCOPE_CATALOG_UNAVAILABLE\x10\x04\x12\x19\n" +
-	"\x15ERROR_REASON_INTERNAL\x10\x05BVZTgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog;scopecatalogb\x06proto3"
+	"\x15ERROR_REASON_INTERNAL\x10\x05\x12.\n" +
+	"*ERROR_REASON_INVALID_SCOPE_CATALOG_REQUEST\x10\x06\x121\n" +
+	"-ERROR_REASON_SCOPE_CATALOG_RESPONSE_TOO_LARGE\x10\aBVZTgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog;scopecatalogb\x06proto3"
 
 var (
 	file_auth_center_v1_scope_catalog_error_reason_proto_rawDescOnce sync.Once

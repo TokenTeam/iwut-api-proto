@@ -19,6 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	ScopeManagementService_GetManagedScope_FullMethodName          = "/auth_center.v1.scope_management.ScopeManagementService/GetManagedScope"
+	ScopeManagementService_ListManagedScopes_FullMethodName        = "/auth_center.v1.scope_management.ScopeManagementService/ListManagedScopes"
+	ScopeManagementService_ChangeManagedScope_FullMethodName       = "/auth_center.v1.scope_management.ScopeManagementService/ChangeManagedScope"
+	ScopeManagementService_GetManagedScopeOperation_FullMethodName = "/auth_center.v1.scope_management.ScopeManagementService/GetManagedScopeOperation"
 	ScopeManagementService_GetManagedScopeCatalog_FullMethodName   = "/auth_center.v1.scope_management.ScopeManagementService/GetManagedScopeCatalog"
 	ScopeManagementService_ChangeScopeCatalog_FullMethodName       = "/auth_center.v1.scope_management.ScopeManagementService/ChangeScopeCatalog"
 	ScopeManagementService_GetScopeCatalogOperation_FullMethodName = "/auth_center.v1.scope_management.ScopeManagementService/GetScopeCatalogOperation"
@@ -28,6 +32,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ScopeManagementServiceClient interface {
+	GetManagedScope(ctx context.Context, in *GetManagedScopeRequest, opts ...grpc.CallOption) (*ManagedScopeItem, error)
+	ListManagedScopes(ctx context.Context, in *ListManagedScopesRequest, opts ...grpc.CallOption) (*ListManagedScopesResponse, error)
+	ChangeManagedScope(ctx context.Context, in *ChangeManagedScopeRequest, opts ...grpc.CallOption) (*ScopeCatalogOperation, error)
+	GetManagedScopeOperation(ctx context.Context, in *GetScopeCatalogOperationRequest, opts ...grpc.CallOption) (*ScopeCatalogOperation, error)
 	GetManagedScopeCatalog(ctx context.Context, in *GetManagedScopeCatalogRequest, opts ...grpc.CallOption) (*ManagedScopeCatalog, error)
 	ChangeScopeCatalog(ctx context.Context, in *ChangeScopeCatalogRequest, opts ...grpc.CallOption) (*ScopeCatalogOperation, error)
 	GetScopeCatalogOperation(ctx context.Context, in *GetScopeCatalogOperationRequest, opts ...grpc.CallOption) (*ScopeCatalogOperation, error)
@@ -39,6 +47,46 @@ type scopeManagementServiceClient struct {
 
 func NewScopeManagementServiceClient(cc grpc.ClientConnInterface) ScopeManagementServiceClient {
 	return &scopeManagementServiceClient{cc}
+}
+
+func (c *scopeManagementServiceClient) GetManagedScope(ctx context.Context, in *GetManagedScopeRequest, opts ...grpc.CallOption) (*ManagedScopeItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ManagedScopeItem)
+	err := c.cc.Invoke(ctx, ScopeManagementService_GetManagedScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *scopeManagementServiceClient) ListManagedScopes(ctx context.Context, in *ListManagedScopesRequest, opts ...grpc.CallOption) (*ListManagedScopesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListManagedScopesResponse)
+	err := c.cc.Invoke(ctx, ScopeManagementService_ListManagedScopes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *scopeManagementServiceClient) ChangeManagedScope(ctx context.Context, in *ChangeManagedScopeRequest, opts ...grpc.CallOption) (*ScopeCatalogOperation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ScopeCatalogOperation)
+	err := c.cc.Invoke(ctx, ScopeManagementService_ChangeManagedScope_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *scopeManagementServiceClient) GetManagedScopeOperation(ctx context.Context, in *GetScopeCatalogOperationRequest, opts ...grpc.CallOption) (*ScopeCatalogOperation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ScopeCatalogOperation)
+	err := c.cc.Invoke(ctx, ScopeManagementService_GetManagedScopeOperation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *scopeManagementServiceClient) GetManagedScopeCatalog(ctx context.Context, in *GetManagedScopeCatalogRequest, opts ...grpc.CallOption) (*ManagedScopeCatalog, error) {
@@ -75,6 +123,10 @@ func (c *scopeManagementServiceClient) GetScopeCatalogOperation(ctx context.Cont
 // All implementations must embed UnimplementedScopeManagementServiceServer
 // for forward compatibility.
 type ScopeManagementServiceServer interface {
+	GetManagedScope(context.Context, *GetManagedScopeRequest) (*ManagedScopeItem, error)
+	ListManagedScopes(context.Context, *ListManagedScopesRequest) (*ListManagedScopesResponse, error)
+	ChangeManagedScope(context.Context, *ChangeManagedScopeRequest) (*ScopeCatalogOperation, error)
+	GetManagedScopeOperation(context.Context, *GetScopeCatalogOperationRequest) (*ScopeCatalogOperation, error)
 	GetManagedScopeCatalog(context.Context, *GetManagedScopeCatalogRequest) (*ManagedScopeCatalog, error)
 	ChangeScopeCatalog(context.Context, *ChangeScopeCatalogRequest) (*ScopeCatalogOperation, error)
 	GetScopeCatalogOperation(context.Context, *GetScopeCatalogOperationRequest) (*ScopeCatalogOperation, error)
@@ -88,6 +140,18 @@ type ScopeManagementServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedScopeManagementServiceServer struct{}
 
+func (UnimplementedScopeManagementServiceServer) GetManagedScope(context.Context, *GetManagedScopeRequest) (*ManagedScopeItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetManagedScope not implemented")
+}
+func (UnimplementedScopeManagementServiceServer) ListManagedScopes(context.Context, *ListManagedScopesRequest) (*ListManagedScopesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedScopes not implemented")
+}
+func (UnimplementedScopeManagementServiceServer) ChangeManagedScope(context.Context, *ChangeManagedScopeRequest) (*ScopeCatalogOperation, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChangeManagedScope not implemented")
+}
+func (UnimplementedScopeManagementServiceServer) GetManagedScopeOperation(context.Context, *GetScopeCatalogOperationRequest) (*ScopeCatalogOperation, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetManagedScopeOperation not implemented")
+}
 func (UnimplementedScopeManagementServiceServer) GetManagedScopeCatalog(context.Context, *GetManagedScopeCatalogRequest) (*ManagedScopeCatalog, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetManagedScopeCatalog not implemented")
 }
@@ -117,6 +181,78 @@ func RegisterScopeManagementServiceServer(s grpc.ServiceRegistrar, srv ScopeMana
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&ScopeManagementService_ServiceDesc, srv)
+}
+
+func _ScopeManagementService_GetManagedScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetManagedScopeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScopeManagementServiceServer).GetManagedScope(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScopeManagementService_GetManagedScope_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScopeManagementServiceServer).GetManagedScope(ctx, req.(*GetManagedScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ScopeManagementService_ListManagedScopes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListManagedScopesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScopeManagementServiceServer).ListManagedScopes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScopeManagementService_ListManagedScopes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScopeManagementServiceServer).ListManagedScopes(ctx, req.(*ListManagedScopesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ScopeManagementService_ChangeManagedScope_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeManagedScopeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScopeManagementServiceServer).ChangeManagedScope(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScopeManagementService_ChangeManagedScope_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScopeManagementServiceServer).ChangeManagedScope(ctx, req.(*ChangeManagedScopeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ScopeManagementService_GetManagedScopeOperation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetScopeCatalogOperationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScopeManagementServiceServer).GetManagedScopeOperation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScopeManagementService_GetManagedScopeOperation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScopeManagementServiceServer).GetManagedScopeOperation(ctx, req.(*GetScopeCatalogOperationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _ScopeManagementService_GetManagedScopeCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -180,6 +316,22 @@ var ScopeManagementService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "auth_center.v1.scope_management.ScopeManagementService",
 	HandlerType: (*ScopeManagementServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetManagedScope",
+			Handler:    _ScopeManagementService_GetManagedScope_Handler,
+		},
+		{
+			MethodName: "ListManagedScopes",
+			Handler:    _ScopeManagementService_ListManagedScopes_Handler,
+		},
+		{
+			MethodName: "ChangeManagedScope",
+			Handler:    _ScopeManagementService_ChangeManagedScope_Handler,
+		},
+		{
+			MethodName: "GetManagedScopeOperation",
+			Handler:    _ScopeManagementService_GetManagedScopeOperation_Handler,
+		},
 		{
 			MethodName: "GetManagedScopeCatalog",
 			Handler:    _ScopeManagementService_GetManagedScopeCatalog_Handler,
