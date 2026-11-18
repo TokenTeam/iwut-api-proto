@@ -24,6 +24,144 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// One observation for each declared scope. A local script proof at submission
+// has no Auth revision, since the source may still be synchronizing.
+type ApplicationScopeValidation struct {
+	state         protoimpl.MessageState            `protogen:"open.v1"`
+	Items         []*ApplicationScopeValidationItem `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplicationScopeValidation) Reset() {
+	*x = ApplicationScopeValidation{}
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplicationScopeValidation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplicationScopeValidation) ProtoMessage() {}
+
+func (x *ApplicationScopeValidation) ProtoReflect() protoreflect.Message {
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplicationScopeValidation.ProtoReflect.Descriptor instead.
+func (*ApplicationScopeValidation) Descriptor() ([]byte, []int) {
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ApplicationScopeValidation) GetItems() []*ApplicationScopeValidationItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type ApplicationScopeValidationItem struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Revision         *int64                 `protobuf:"varint,2,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	Requestable      bool                   `protobuf:"varint,3,opt,name=requestable,proto3" json:"requestable,omitempty"`
+	Available        bool                   `protobuf:"varint,4,opt,name=available,proto3" json:"available,omitempty"`
+	LocalScriptProof bool                   `protobuf:"varint,5,opt,name=local_script_proof,json=localScriptProof,proto3" json:"local_script_proof,omitempty"`
+	SourceRevision   *int64                 `protobuf:"varint,6,opt,name=source_revision,json=sourceRevision,proto3,oneof" json:"source_revision,omitempty"`
+	SourceDigest     *string                `protobuf:"bytes,7,opt,name=source_digest,json=sourceDigest,proto3,oneof" json:"source_digest,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ApplicationScopeValidationItem) Reset() {
+	*x = ApplicationScopeValidationItem{}
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplicationScopeValidationItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplicationScopeValidationItem) ProtoMessage() {}
+
+func (x *ApplicationScopeValidationItem) ProtoReflect() protoreflect.Message {
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplicationScopeValidationItem.ProtoReflect.Descriptor instead.
+func (*ApplicationScopeValidationItem) Descriptor() ([]byte, []int) {
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ApplicationScopeValidationItem) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ApplicationScopeValidationItem) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *ApplicationScopeValidationItem) GetRequestable() bool {
+	if x != nil {
+		return x.Requestable
+	}
+	return false
+}
+
+func (x *ApplicationScopeValidationItem) GetAvailable() bool {
+	if x != nil {
+		return x.Available
+	}
+	return false
+}
+
+func (x *ApplicationScopeValidationItem) GetLocalScriptProof() bool {
+	if x != nil {
+		return x.LocalScriptProof
+	}
+	return false
+}
+
+func (x *ApplicationScopeValidationItem) GetSourceRevision() int64 {
+	if x != nil && x.SourceRevision != nil {
+		return *x.SourceRevision
+	}
+	return 0
+}
+
+func (x *ApplicationScopeValidationItem) GetSourceDigest() string {
+	if x != nil && x.SourceDigest != nil {
+		return *x.SourceDigest
+	}
+	return ""
+}
+
 type ApplicationScopeDeclarations struct {
 	state         protoimpl.MessageState         `protogen:"open.v1"`
 	Required      []*ApplicationScopeDeclaration `protobuf:"bytes,1,rep,name=required,proto3" json:"required,omitempty"`
@@ -34,7 +172,7 @@ type ApplicationScopeDeclarations struct {
 
 func (x *ApplicationScopeDeclarations) Reset() {
 	*x = ApplicationScopeDeclarations{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[0]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -46,7 +184,7 @@ func (x *ApplicationScopeDeclarations) String() string {
 func (*ApplicationScopeDeclarations) ProtoMessage() {}
 
 func (x *ApplicationScopeDeclarations) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[0]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -59,7 +197,7 @@ func (x *ApplicationScopeDeclarations) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationScopeDeclarations.ProtoReflect.Descriptor instead.
 func (*ApplicationScopeDeclarations) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{0}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ApplicationScopeDeclarations) GetRequired() []*ApplicationScopeDeclaration {
@@ -89,7 +227,7 @@ type ApplicationScopeDeclaration struct {
 
 func (x *ApplicationScopeDeclaration) Reset() {
 	*x = ApplicationScopeDeclaration{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[1]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -101,7 +239,7 @@ func (x *ApplicationScopeDeclaration) String() string {
 func (*ApplicationScopeDeclaration) ProtoMessage() {}
 
 func (x *ApplicationScopeDeclaration) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[1]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -114,7 +252,7 @@ func (x *ApplicationScopeDeclaration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationScopeDeclaration.ProtoReflect.Descriptor instead.
 func (*ApplicationScopeDeclaration) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{1}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ApplicationScopeDeclaration) GetDeclaration() isApplicationScopeDeclaration_Declaration {
@@ -169,7 +307,7 @@ type ApplicationScriptScopeDeclaration struct {
 
 func (x *ApplicationScriptScopeDeclaration) Reset() {
 	*x = ApplicationScriptScopeDeclaration{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[2]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -181,7 +319,7 @@ func (x *ApplicationScriptScopeDeclaration) String() string {
 func (*ApplicationScriptScopeDeclaration) ProtoMessage() {}
 
 func (x *ApplicationScriptScopeDeclaration) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[2]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -194,7 +332,7 @@ func (x *ApplicationScriptScopeDeclaration) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ApplicationScriptScopeDeclaration.ProtoReflect.Descriptor instead.
 func (*ApplicationScriptScopeDeclaration) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{2}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ApplicationScriptScopeDeclaration) GetScopeName() string {
@@ -236,7 +374,7 @@ type CreateApplicationVersionRequest struct {
 
 func (x *CreateApplicationVersionRequest) Reset() {
 	*x = CreateApplicationVersionRequest{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[3]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -248,7 +386,7 @@ func (x *CreateApplicationVersionRequest) String() string {
 func (*CreateApplicationVersionRequest) ProtoMessage() {}
 
 func (x *CreateApplicationVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[3]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -261,7 +399,7 @@ func (x *CreateApplicationVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApplicationVersionRequest.ProtoReflect.Descriptor instead.
 func (*CreateApplicationVersionRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{3}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CreateApplicationVersionRequest) GetApplicationId() string {
@@ -346,7 +484,7 @@ type CreateApplicationVersionResponse struct {
 
 func (x *CreateApplicationVersionResponse) Reset() {
 	*x = CreateApplicationVersionResponse{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[4]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -358,7 +496,7 @@ func (x *CreateApplicationVersionResponse) String() string {
 func (*CreateApplicationVersionResponse) ProtoMessage() {}
 
 func (x *CreateApplicationVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[4]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -371,7 +509,7 @@ func (x *CreateApplicationVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApplicationVersionResponse.ProtoReflect.Descriptor instead.
 func (*CreateApplicationVersionResponse) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{4}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateApplicationVersionResponse) GetVersionId() string {
@@ -514,7 +652,7 @@ type UpdateApplicationVersionRequest struct {
 
 func (x *UpdateApplicationVersionRequest) Reset() {
 	*x = UpdateApplicationVersionRequest{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[5]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -526,7 +664,7 @@ func (x *UpdateApplicationVersionRequest) String() string {
 func (*UpdateApplicationVersionRequest) ProtoMessage() {}
 
 func (x *UpdateApplicationVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[5]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -539,7 +677,7 @@ func (x *UpdateApplicationVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateApplicationVersionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateApplicationVersionRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{5}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UpdateApplicationVersionRequest) GetApplicationId() string {
@@ -585,7 +723,7 @@ type DraftApplicationVersionReplacement struct {
 
 func (x *DraftApplicationVersionReplacement) Reset() {
 	*x = DraftApplicationVersionReplacement{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[6]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -597,7 +735,7 @@ func (x *DraftApplicationVersionReplacement) String() string {
 func (*DraftApplicationVersionReplacement) ProtoMessage() {}
 
 func (x *DraftApplicationVersionReplacement) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[6]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -610,7 +748,7 @@ func (x *DraftApplicationVersionReplacement) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DraftApplicationVersionReplacement.ProtoReflect.Descriptor instead.
 func (*DraftApplicationVersionReplacement) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{6}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DraftApplicationVersionReplacement) GetVersionLabel() string {
@@ -688,7 +826,7 @@ type UpdateApplicationVersionResponse struct {
 
 func (x *UpdateApplicationVersionResponse) Reset() {
 	*x = UpdateApplicationVersionResponse{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[7]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -700,7 +838,7 @@ func (x *UpdateApplicationVersionResponse) String() string {
 func (*UpdateApplicationVersionResponse) ProtoMessage() {}
 
 func (x *UpdateApplicationVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[7]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -713,7 +851,7 @@ func (x *UpdateApplicationVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateApplicationVersionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateApplicationVersionResponse) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{7}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateApplicationVersionResponse) GetVersionId() string {
@@ -855,7 +993,7 @@ type AbandonApplicationVersionDraftRequest struct {
 
 func (x *AbandonApplicationVersionDraftRequest) Reset() {
 	*x = AbandonApplicationVersionDraftRequest{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[8]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -867,7 +1005,7 @@ func (x *AbandonApplicationVersionDraftRequest) String() string {
 func (*AbandonApplicationVersionDraftRequest) ProtoMessage() {}
 
 func (x *AbandonApplicationVersionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[8]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -880,7 +1018,7 @@ func (x *AbandonApplicationVersionDraftRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AbandonApplicationVersionDraftRequest.ProtoReflect.Descriptor instead.
 func (*AbandonApplicationVersionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{8}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AbandonApplicationVersionDraftRequest) GetApplicationId() string {
@@ -914,7 +1052,7 @@ type AbandonApplicationVersionDraftResponse struct {
 
 func (x *AbandonApplicationVersionDraftResponse) Reset() {
 	*x = AbandonApplicationVersionDraftResponse{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[9]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -926,7 +1064,7 @@ func (x *AbandonApplicationVersionDraftResponse) String() string {
 func (*AbandonApplicationVersionDraftResponse) ProtoMessage() {}
 
 func (x *AbandonApplicationVersionDraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[9]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -939,7 +1077,7 @@ func (x *AbandonApplicationVersionDraftResponse) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AbandonApplicationVersionDraftResponse.ProtoReflect.Descriptor instead.
 func (*AbandonApplicationVersionDraftResponse) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{9}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *AbandonApplicationVersionDraftResponse) GetChanged() bool {
@@ -973,7 +1111,7 @@ type ApplicationVersionAbandonment struct {
 
 func (x *ApplicationVersionAbandonment) Reset() {
 	*x = ApplicationVersionAbandonment{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[10]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -985,7 +1123,7 @@ func (x *ApplicationVersionAbandonment) String() string {
 func (*ApplicationVersionAbandonment) ProtoMessage() {}
 
 func (x *ApplicationVersionAbandonment) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[10]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -998,7 +1136,7 @@ func (x *ApplicationVersionAbandonment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationVersionAbandonment.ProtoReflect.Descriptor instead.
 func (*ApplicationVersionAbandonment) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{10}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ApplicationVersionAbandonment) GetApplicationId() string {
@@ -1056,7 +1194,7 @@ type OAuthRedirectConfiguration struct {
 
 func (x *OAuthRedirectConfiguration) Reset() {
 	*x = OAuthRedirectConfiguration{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[11]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1068,7 +1206,7 @@ func (x *OAuthRedirectConfiguration) String() string {
 func (*OAuthRedirectConfiguration) ProtoMessage() {}
 
 func (x *OAuthRedirectConfiguration) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[11]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1081,7 +1219,7 @@ func (x *OAuthRedirectConfiguration) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OAuthRedirectConfiguration.ProtoReflect.Descriptor instead.
 func (*OAuthRedirectConfiguration) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{11}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *OAuthRedirectConfiguration) GetPkceRedirectUris() []string {
@@ -1108,7 +1246,7 @@ type ListApplicationVersionsRequest struct {
 
 func (x *ListApplicationVersionsRequest) Reset() {
 	*x = ListApplicationVersionsRequest{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[12]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1120,7 +1258,7 @@ func (x *ListApplicationVersionsRequest) String() string {
 func (*ListApplicationVersionsRequest) ProtoMessage() {}
 
 func (x *ListApplicationVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[12]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1133,7 +1271,7 @@ func (x *ListApplicationVersionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApplicationVersionsRequest.ProtoReflect.Descriptor instead.
 func (*ListApplicationVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{12}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListApplicationVersionsRequest) GetApplicationId() string {
@@ -1161,7 +1299,7 @@ type ListApplicationVersionsQuery struct {
 
 func (x *ListApplicationVersionsQuery) Reset() {
 	*x = ListApplicationVersionsQuery{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[13]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1173,7 +1311,7 @@ func (x *ListApplicationVersionsQuery) String() string {
 func (*ListApplicationVersionsQuery) ProtoMessage() {}
 
 func (x *ListApplicationVersionsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[13]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1186,7 +1324,7 @@ func (x *ListApplicationVersionsQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApplicationVersionsQuery.ProtoReflect.Descriptor instead.
 func (*ListApplicationVersionsQuery) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{13}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListApplicationVersionsQuery) GetReviewStatus() string {
@@ -1220,7 +1358,7 @@ type GetApplicationVersionRequest struct {
 
 func (x *GetApplicationVersionRequest) Reset() {
 	*x = GetApplicationVersionRequest{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[14]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1232,7 +1370,7 @@ func (x *GetApplicationVersionRequest) String() string {
 func (*GetApplicationVersionRequest) ProtoMessage() {}
 
 func (x *GetApplicationVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[14]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1245,7 +1383,7 @@ func (x *GetApplicationVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetApplicationVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetApplicationVersionRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{14}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetApplicationVersionRequest) GetApplicationId() string {
@@ -1276,7 +1414,7 @@ type OwnedApplicationVersionReviewSummary struct {
 
 func (x *OwnedApplicationVersionReviewSummary) Reset() {
 	*x = OwnedApplicationVersionReviewSummary{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[15]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1288,7 +1426,7 @@ func (x *OwnedApplicationVersionReviewSummary) String() string {
 func (*OwnedApplicationVersionReviewSummary) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionReviewSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[15]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1301,7 +1439,7 @@ func (x *OwnedApplicationVersionReviewSummary) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use OwnedApplicationVersionReviewSummary.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionReviewSummary) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{15}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *OwnedApplicationVersionReviewSummary) GetReviewId() string {
@@ -1366,7 +1504,7 @@ type OwnedApplicationVersionSummary struct {
 
 func (x *OwnedApplicationVersionSummary) Reset() {
 	*x = OwnedApplicationVersionSummary{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[16]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1378,7 +1516,7 @@ func (x *OwnedApplicationVersionSummary) String() string {
 func (*OwnedApplicationVersionSummary) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[16]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1391,7 +1529,7 @@ func (x *OwnedApplicationVersionSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OwnedApplicationVersionSummary.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionSummary) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{16}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *OwnedApplicationVersionSummary) GetVersionId() string {
@@ -1489,7 +1627,7 @@ type OwnedApplicationVersionPage struct {
 
 func (x *OwnedApplicationVersionPage) Reset() {
 	*x = OwnedApplicationVersionPage{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[17]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1501,7 +1639,7 @@ func (x *OwnedApplicationVersionPage) String() string {
 func (*OwnedApplicationVersionPage) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionPage) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[17]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1514,7 +1652,7 @@ func (x *OwnedApplicationVersionPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OwnedApplicationVersionPage.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionPage) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{17}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *OwnedApplicationVersionPage) GetItems() []*OwnedApplicationVersionSummary {
@@ -1563,7 +1701,7 @@ type OwnedApplicationVersionResource struct {
 
 func (x *OwnedApplicationVersionResource) Reset() {
 	*x = OwnedApplicationVersionResource{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[18]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1575,7 +1713,7 @@ func (x *OwnedApplicationVersionResource) String() string {
 func (*OwnedApplicationVersionResource) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionResource) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[18]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1588,7 +1726,7 @@ func (x *OwnedApplicationVersionResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OwnedApplicationVersionResource.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionResource) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{18}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *OwnedApplicationVersionResource) GetVersionId() string {
@@ -1721,7 +1859,7 @@ type OwnedApplicationVersionReviewDecision struct {
 
 func (x *OwnedApplicationVersionReviewDecision) Reset() {
 	*x = OwnedApplicationVersionReviewDecision{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[19]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1733,7 +1871,7 @@ func (x *OwnedApplicationVersionReviewDecision) String() string {
 func (*OwnedApplicationVersionReviewDecision) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionReviewDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[19]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1746,7 +1884,7 @@ func (x *OwnedApplicationVersionReviewDecision) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use OwnedApplicationVersionReviewDecision.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionReviewDecision) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{19}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *OwnedApplicationVersionReviewDecision) GetOutcome() string {
@@ -1779,7 +1917,7 @@ type OwnedApplicationVersionDraftRestoration struct {
 
 func (x *OwnedApplicationVersionDraftRestoration) Reset() {
 	*x = OwnedApplicationVersionDraftRestoration{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[20]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1791,7 +1929,7 @@ func (x *OwnedApplicationVersionDraftRestoration) String() string {
 func (*OwnedApplicationVersionDraftRestoration) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionDraftRestoration) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[20]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1804,7 +1942,7 @@ func (x *OwnedApplicationVersionDraftRestoration) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use OwnedApplicationVersionDraftRestoration.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionDraftRestoration) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{20}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OwnedApplicationVersionDraftRestoration) GetRestoredAt() *timestamppb.Timestamp {
@@ -1830,7 +1968,7 @@ type OwnedApplicationVersionLatestReview struct {
 
 func (x *OwnedApplicationVersionLatestReview) Reset() {
 	*x = OwnedApplicationVersionLatestReview{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[21]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1842,7 +1980,7 @@ func (x *OwnedApplicationVersionLatestReview) String() string {
 func (*OwnedApplicationVersionLatestReview) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionLatestReview) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[21]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1855,7 +1993,7 @@ func (x *OwnedApplicationVersionLatestReview) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use OwnedApplicationVersionLatestReview.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionLatestReview) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{21}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *OwnedApplicationVersionLatestReview) GetReviewId() string {
@@ -1925,7 +2063,7 @@ type OwnedApplicationVersionDetail struct {
 
 func (x *OwnedApplicationVersionDetail) Reset() {
 	*x = OwnedApplicationVersionDetail{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[22]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1937,7 +2075,7 @@ func (x *OwnedApplicationVersionDetail) String() string {
 func (*OwnedApplicationVersionDetail) ProtoMessage() {}
 
 func (x *OwnedApplicationVersionDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[22]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1950,7 +2088,7 @@ func (x *OwnedApplicationVersionDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OwnedApplicationVersionDetail.ProtoReflect.Descriptor instead.
 func (*OwnedApplicationVersionDetail) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{22}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *OwnedApplicationVersionDetail) GetVersion() *OwnedApplicationVersionResource {
@@ -1984,7 +2122,7 @@ type ScriptReferences struct {
 
 func (x *ScriptReferences) Reset() {
 	*x = ScriptReferences{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[23]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1996,7 +2134,7 @@ func (x *ScriptReferences) String() string {
 func (*ScriptReferences) ProtoMessage() {}
 
 func (x *ScriptReferences) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[23]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2009,7 +2147,7 @@ func (x *ScriptReferences) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScriptReferences.ProtoReflect.Descriptor instead.
 func (*ScriptReferences) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{23}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ScriptReferences) GetItems() []*ScriptReference {
@@ -2029,7 +2167,7 @@ type ScriptReference struct {
 
 func (x *ScriptReference) Reset() {
 	*x = ScriptReference{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[24]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2041,7 +2179,7 @@ func (x *ScriptReference) String() string {
 func (*ScriptReference) ProtoMessage() {}
 
 func (x *ScriptReference) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[24]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2054,7 +2192,7 @@ func (x *ScriptReference) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScriptReference.ProtoReflect.Descriptor instead.
 func (*ScriptReference) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{24}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ScriptReference) GetScriptResourceId() string {
@@ -2086,7 +2224,7 @@ type ApplicationScriptDependency struct {
 
 func (x *ApplicationScriptDependency) Reset() {
 	*x = ApplicationScriptDependency{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[25]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2098,7 +2236,7 @@ func (x *ApplicationScriptDependency) String() string {
 func (*ApplicationScriptDependency) ProtoMessage() {}
 
 func (x *ApplicationScriptDependency) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[25]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2111,7 +2249,7 @@ func (x *ApplicationScriptDependency) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationScriptDependency.ProtoReflect.Descriptor instead.
 func (*ApplicationScriptDependency) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{25}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ApplicationScriptDependency) GetReference() *ScriptReference {
@@ -2174,7 +2312,7 @@ type ListApplicationScriptCandidatesRequest struct {
 
 func (x *ListApplicationScriptCandidatesRequest) Reset() {
 	*x = ListApplicationScriptCandidatesRequest{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[26]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2186,7 +2324,7 @@ func (x *ListApplicationScriptCandidatesRequest) String() string {
 func (*ListApplicationScriptCandidatesRequest) ProtoMessage() {}
 
 func (x *ListApplicationScriptCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[26]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2199,7 +2337,7 @@ func (x *ListApplicationScriptCandidatesRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListApplicationScriptCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*ListApplicationScriptCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{26}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListApplicationScriptCandidatesRequest) GetApplicationId() string {
@@ -2235,7 +2373,7 @@ type ApplicationScriptCandidate struct {
 
 func (x *ApplicationScriptCandidate) Reset() {
 	*x = ApplicationScriptCandidate{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[27]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2247,7 +2385,7 @@ func (x *ApplicationScriptCandidate) String() string {
 func (*ApplicationScriptCandidate) ProtoMessage() {}
 
 func (x *ApplicationScriptCandidate) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[27]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2260,7 +2398,7 @@ func (x *ApplicationScriptCandidate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationScriptCandidate.ProtoReflect.Descriptor instead.
 func (*ApplicationScriptCandidate) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{27}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ApplicationScriptCandidate) GetDependency() *ApplicationScriptDependency {
@@ -2301,7 +2439,7 @@ type ListApplicationScriptCandidatesResponse struct {
 
 func (x *ListApplicationScriptCandidatesResponse) Reset() {
 	*x = ListApplicationScriptCandidatesResponse{}
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[28]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2313,7 +2451,7 @@ func (x *ListApplicationScriptCandidatesResponse) String() string {
 func (*ListApplicationScriptCandidatesResponse) ProtoMessage() {}
 
 func (x *ListApplicationScriptCandidatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[28]
+	mi := &file_app_center_v1_application_version_application_version_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2326,7 +2464,7 @@ func (x *ListApplicationScriptCandidatesResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListApplicationScriptCandidatesResponse.ProtoReflect.Descriptor instead.
 func (*ListApplicationScriptCandidatesResponse) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{28}
+	return file_app_center_v1_application_version_application_version_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListApplicationScriptCandidatesResponse) GetItems() []*ApplicationScriptCandidate {
@@ -2347,7 +2485,20 @@ var File_app_center_v1_application_version_application_version_proto protoreflec
 
 const file_app_center_v1_application_version_application_version_proto_rawDesc = "" +
 	"\n" +
-	";app_center/v1/application_version/application_version.proto\x12!app_center.v1.application_version\x1a\x1cgoogle/api/annotations.proto\x1a.auth_center/v1/script_scope/script_scope.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd6\x01\n" +
+	";app_center/v1/application_version/application_version.proto\x12!app_center.v1.application_version\x1a\x1cgoogle/api/annotations.proto\x1a.auth_center/v1/script_scope/script_scope.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"u\n" +
+	"\x1aApplicationScopeValidation\x12W\n" +
+	"\x05items\x18\x01 \x03(\v2A.app_center.v1.application_version.ApplicationScopeValidationItemR\x05items\"\xce\x02\n" +
+	"\x1eApplicationScopeValidationItem\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1f\n" +
+	"\brevision\x18\x02 \x01(\x03H\x00R\brevision\x88\x01\x01\x12 \n" +
+	"\vrequestable\x18\x03 \x01(\bR\vrequestable\x12\x1c\n" +
+	"\tavailable\x18\x04 \x01(\bR\tavailable\x12,\n" +
+	"\x12local_script_proof\x18\x05 \x01(\bR\x10localScriptProof\x12,\n" +
+	"\x0fsource_revision\x18\x06 \x01(\x03H\x01R\x0esourceRevision\x88\x01\x01\x12(\n" +
+	"\rsource_digest\x18\a \x01(\tH\x02R\fsourceDigest\x88\x01\x01B\v\n" +
+	"\t_revisionB\x12\n" +
+	"\x10_source_revisionB\x10\n" +
+	"\x0e_source_digest\"\xd6\x01\n" +
 	"\x1cApplicationScopeDeclarations\x12Z\n" +
 	"\brequired\x18\x01 \x03(\v2>.app_center.v1.application_version.ApplicationScopeDeclarationR\brequired\x12Z\n" +
 	"\boptional\x18\x02 \x03(\v2>.app_center.v1.application_version.ApplicationScopeDeclarationR\boptional\"\xad\x01\n" +
@@ -2608,103 +2759,106 @@ func file_app_center_v1_application_version_application_version_proto_rawDescGZI
 	return file_app_center_v1_application_version_application_version_proto_rawDescData
 }
 
-var file_app_center_v1_application_version_application_version_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_app_center_v1_application_version_application_version_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_app_center_v1_application_version_application_version_proto_goTypes = []any{
-	(*ApplicationScopeDeclarations)(nil),            // 0: app_center.v1.application_version.ApplicationScopeDeclarations
-	(*ApplicationScopeDeclaration)(nil),             // 1: app_center.v1.application_version.ApplicationScopeDeclaration
-	(*ApplicationScriptScopeDeclaration)(nil),       // 2: app_center.v1.application_version.ApplicationScriptScopeDeclaration
-	(*CreateApplicationVersionRequest)(nil),         // 3: app_center.v1.application_version.CreateApplicationVersionRequest
-	(*CreateApplicationVersionResponse)(nil),        // 4: app_center.v1.application_version.CreateApplicationVersionResponse
-	(*UpdateApplicationVersionRequest)(nil),         // 5: app_center.v1.application_version.UpdateApplicationVersionRequest
-	(*DraftApplicationVersionReplacement)(nil),      // 6: app_center.v1.application_version.DraftApplicationVersionReplacement
-	(*UpdateApplicationVersionResponse)(nil),        // 7: app_center.v1.application_version.UpdateApplicationVersionResponse
-	(*AbandonApplicationVersionDraftRequest)(nil),   // 8: app_center.v1.application_version.AbandonApplicationVersionDraftRequest
-	(*AbandonApplicationVersionDraftResponse)(nil),  // 9: app_center.v1.application_version.AbandonApplicationVersionDraftResponse
-	(*ApplicationVersionAbandonment)(nil),           // 10: app_center.v1.application_version.ApplicationVersionAbandonment
-	(*OAuthRedirectConfiguration)(nil),              // 11: app_center.v1.application_version.OAuthRedirectConfiguration
-	(*ListApplicationVersionsRequest)(nil),          // 12: app_center.v1.application_version.ListApplicationVersionsRequest
-	(*ListApplicationVersionsQuery)(nil),            // 13: app_center.v1.application_version.ListApplicationVersionsQuery
-	(*GetApplicationVersionRequest)(nil),            // 14: app_center.v1.application_version.GetApplicationVersionRequest
-	(*OwnedApplicationVersionReviewSummary)(nil),    // 15: app_center.v1.application_version.OwnedApplicationVersionReviewSummary
-	(*OwnedApplicationVersionSummary)(nil),          // 16: app_center.v1.application_version.OwnedApplicationVersionSummary
-	(*OwnedApplicationVersionPage)(nil),             // 17: app_center.v1.application_version.OwnedApplicationVersionPage
-	(*OwnedApplicationVersionResource)(nil),         // 18: app_center.v1.application_version.OwnedApplicationVersionResource
-	(*OwnedApplicationVersionReviewDecision)(nil),   // 19: app_center.v1.application_version.OwnedApplicationVersionReviewDecision
-	(*OwnedApplicationVersionDraftRestoration)(nil), // 20: app_center.v1.application_version.OwnedApplicationVersionDraftRestoration
-	(*OwnedApplicationVersionLatestReview)(nil),     // 21: app_center.v1.application_version.OwnedApplicationVersionLatestReview
-	(*OwnedApplicationVersionDetail)(nil),           // 22: app_center.v1.application_version.OwnedApplicationVersionDetail
-	(*ScriptReferences)(nil),                        // 23: app_center.v1.application_version.ScriptReferences
-	(*ScriptReference)(nil),                         // 24: app_center.v1.application_version.ScriptReference
-	(*ApplicationScriptDependency)(nil),             // 25: app_center.v1.application_version.ApplicationScriptDependency
-	(*ListApplicationScriptCandidatesRequest)(nil),  // 26: app_center.v1.application_version.ListApplicationScriptCandidatesRequest
-	(*ApplicationScriptCandidate)(nil),              // 27: app_center.v1.application_version.ApplicationScriptCandidate
-	(*ListApplicationScriptCandidatesResponse)(nil), // 28: app_center.v1.application_version.ListApplicationScriptCandidatesResponse
-	(*script_scope.ResourceRef)(nil),                // 29: auth_center.v1.script_scope.ResourceRef
-	(*timestamppb.Timestamp)(nil),                   // 30: google.protobuf.Timestamp
+	(*ApplicationScopeValidation)(nil),              // 0: app_center.v1.application_version.ApplicationScopeValidation
+	(*ApplicationScopeValidationItem)(nil),          // 1: app_center.v1.application_version.ApplicationScopeValidationItem
+	(*ApplicationScopeDeclarations)(nil),            // 2: app_center.v1.application_version.ApplicationScopeDeclarations
+	(*ApplicationScopeDeclaration)(nil),             // 3: app_center.v1.application_version.ApplicationScopeDeclaration
+	(*ApplicationScriptScopeDeclaration)(nil),       // 4: app_center.v1.application_version.ApplicationScriptScopeDeclaration
+	(*CreateApplicationVersionRequest)(nil),         // 5: app_center.v1.application_version.CreateApplicationVersionRequest
+	(*CreateApplicationVersionResponse)(nil),        // 6: app_center.v1.application_version.CreateApplicationVersionResponse
+	(*UpdateApplicationVersionRequest)(nil),         // 7: app_center.v1.application_version.UpdateApplicationVersionRequest
+	(*DraftApplicationVersionReplacement)(nil),      // 8: app_center.v1.application_version.DraftApplicationVersionReplacement
+	(*UpdateApplicationVersionResponse)(nil),        // 9: app_center.v1.application_version.UpdateApplicationVersionResponse
+	(*AbandonApplicationVersionDraftRequest)(nil),   // 10: app_center.v1.application_version.AbandonApplicationVersionDraftRequest
+	(*AbandonApplicationVersionDraftResponse)(nil),  // 11: app_center.v1.application_version.AbandonApplicationVersionDraftResponse
+	(*ApplicationVersionAbandonment)(nil),           // 12: app_center.v1.application_version.ApplicationVersionAbandonment
+	(*OAuthRedirectConfiguration)(nil),              // 13: app_center.v1.application_version.OAuthRedirectConfiguration
+	(*ListApplicationVersionsRequest)(nil),          // 14: app_center.v1.application_version.ListApplicationVersionsRequest
+	(*ListApplicationVersionsQuery)(nil),            // 15: app_center.v1.application_version.ListApplicationVersionsQuery
+	(*GetApplicationVersionRequest)(nil),            // 16: app_center.v1.application_version.GetApplicationVersionRequest
+	(*OwnedApplicationVersionReviewSummary)(nil),    // 17: app_center.v1.application_version.OwnedApplicationVersionReviewSummary
+	(*OwnedApplicationVersionSummary)(nil),          // 18: app_center.v1.application_version.OwnedApplicationVersionSummary
+	(*OwnedApplicationVersionPage)(nil),             // 19: app_center.v1.application_version.OwnedApplicationVersionPage
+	(*OwnedApplicationVersionResource)(nil),         // 20: app_center.v1.application_version.OwnedApplicationVersionResource
+	(*OwnedApplicationVersionReviewDecision)(nil),   // 21: app_center.v1.application_version.OwnedApplicationVersionReviewDecision
+	(*OwnedApplicationVersionDraftRestoration)(nil), // 22: app_center.v1.application_version.OwnedApplicationVersionDraftRestoration
+	(*OwnedApplicationVersionLatestReview)(nil),     // 23: app_center.v1.application_version.OwnedApplicationVersionLatestReview
+	(*OwnedApplicationVersionDetail)(nil),           // 24: app_center.v1.application_version.OwnedApplicationVersionDetail
+	(*ScriptReferences)(nil),                        // 25: app_center.v1.application_version.ScriptReferences
+	(*ScriptReference)(nil),                         // 26: app_center.v1.application_version.ScriptReference
+	(*ApplicationScriptDependency)(nil),             // 27: app_center.v1.application_version.ApplicationScriptDependency
+	(*ListApplicationScriptCandidatesRequest)(nil),  // 28: app_center.v1.application_version.ListApplicationScriptCandidatesRequest
+	(*ApplicationScriptCandidate)(nil),              // 29: app_center.v1.application_version.ApplicationScriptCandidate
+	(*ListApplicationScriptCandidatesResponse)(nil), // 30: app_center.v1.application_version.ListApplicationScriptCandidatesResponse
+	(*script_scope.ResourceRef)(nil),                // 31: auth_center.v1.script_scope.ResourceRef
+	(*timestamppb.Timestamp)(nil),                   // 32: google.protobuf.Timestamp
 }
 var file_app_center_v1_application_version_application_version_proto_depIdxs = []int32{
-	1,  // 0: app_center.v1.application_version.ApplicationScopeDeclarations.required:type_name -> app_center.v1.application_version.ApplicationScopeDeclaration
-	1,  // 1: app_center.v1.application_version.ApplicationScopeDeclarations.optional:type_name -> app_center.v1.application_version.ApplicationScopeDeclaration
-	2,  // 2: app_center.v1.application_version.ApplicationScopeDeclaration.script:type_name -> app_center.v1.application_version.ApplicationScriptScopeDeclaration
-	29, // 3: app_center.v1.application_version.ApplicationScriptScopeDeclaration.resource_ref:type_name -> auth_center.v1.script_scope.ResourceRef
-	11, // 4: app_center.v1.application_version.CreateApplicationVersionRequest.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
-	0,  // 5: app_center.v1.application_version.CreateApplicationVersionRequest.scopes:type_name -> app_center.v1.application_version.ApplicationScopeDeclarations
-	30, // 6: app_center.v1.application_version.CreateApplicationVersionResponse.created_at:type_name -> google.protobuf.Timestamp
-	30, // 7: app_center.v1.application_version.CreateApplicationVersionResponse.updated_at:type_name -> google.protobuf.Timestamp
-	11, // 8: app_center.v1.application_version.CreateApplicationVersionResponse.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
-	23, // 9: app_center.v1.application_version.CreateApplicationVersionResponse.script_references:type_name -> app_center.v1.application_version.ScriptReferences
-	6,  // 10: app_center.v1.application_version.UpdateApplicationVersionRequest.replacement:type_name -> app_center.v1.application_version.DraftApplicationVersionReplacement
-	11, // 11: app_center.v1.application_version.DraftApplicationVersionReplacement.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
-	0,  // 12: app_center.v1.application_version.DraftApplicationVersionReplacement.scopes:type_name -> app_center.v1.application_version.ApplicationScopeDeclarations
-	30, // 13: app_center.v1.application_version.UpdateApplicationVersionResponse.created_at:type_name -> google.protobuf.Timestamp
-	30, // 14: app_center.v1.application_version.UpdateApplicationVersionResponse.updated_at:type_name -> google.protobuf.Timestamp
-	11, // 15: app_center.v1.application_version.UpdateApplicationVersionResponse.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
-	23, // 16: app_center.v1.application_version.UpdateApplicationVersionResponse.script_references:type_name -> app_center.v1.application_version.ScriptReferences
-	10, // 17: app_center.v1.application_version.AbandonApplicationVersionDraftResponse.abandonment:type_name -> app_center.v1.application_version.ApplicationVersionAbandonment
-	30, // 18: app_center.v1.application_version.ApplicationVersionAbandonment.abandoned_at:type_name -> google.protobuf.Timestamp
-	13, // 19: app_center.v1.application_version.ListApplicationVersionsRequest.query:type_name -> app_center.v1.application_version.ListApplicationVersionsQuery
-	30, // 20: app_center.v1.application_version.OwnedApplicationVersionReviewSummary.submitted_at:type_name -> google.protobuf.Timestamp
-	30, // 21: app_center.v1.application_version.OwnedApplicationVersionReviewSummary.decided_at:type_name -> google.protobuf.Timestamp
-	30, // 22: app_center.v1.application_version.OwnedApplicationVersionReviewSummary.restored_at:type_name -> google.protobuf.Timestamp
-	30, // 23: app_center.v1.application_version.OwnedApplicationVersionSummary.created_at:type_name -> google.protobuf.Timestamp
-	30, // 24: app_center.v1.application_version.OwnedApplicationVersionSummary.updated_at:type_name -> google.protobuf.Timestamp
-	15, // 25: app_center.v1.application_version.OwnedApplicationVersionSummary.latest_review:type_name -> app_center.v1.application_version.OwnedApplicationVersionReviewSummary
-	16, // 26: app_center.v1.application_version.OwnedApplicationVersionPage.items:type_name -> app_center.v1.application_version.OwnedApplicationVersionSummary
-	30, // 27: app_center.v1.application_version.OwnedApplicationVersionPage.as_of:type_name -> google.protobuf.Timestamp
-	11, // 28: app_center.v1.application_version.OwnedApplicationVersionResource.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
-	30, // 29: app_center.v1.application_version.OwnedApplicationVersionResource.created_at:type_name -> google.protobuf.Timestamp
-	30, // 30: app_center.v1.application_version.OwnedApplicationVersionResource.updated_at:type_name -> google.protobuf.Timestamp
-	25, // 31: app_center.v1.application_version.OwnedApplicationVersionResource.script_references:type_name -> app_center.v1.application_version.ApplicationScriptDependency
-	30, // 32: app_center.v1.application_version.OwnedApplicationVersionReviewDecision.decided_at:type_name -> google.protobuf.Timestamp
-	30, // 33: app_center.v1.application_version.OwnedApplicationVersionDraftRestoration.restored_at:type_name -> google.protobuf.Timestamp
-	30, // 34: app_center.v1.application_version.OwnedApplicationVersionLatestReview.submitted_at:type_name -> google.protobuf.Timestamp
-	19, // 35: app_center.v1.application_version.OwnedApplicationVersionLatestReview.decision:type_name -> app_center.v1.application_version.OwnedApplicationVersionReviewDecision
-	20, // 36: app_center.v1.application_version.OwnedApplicationVersionLatestReview.draft_restoration:type_name -> app_center.v1.application_version.OwnedApplicationVersionDraftRestoration
-	25, // 37: app_center.v1.application_version.OwnedApplicationVersionLatestReview.script_dependencies:type_name -> app_center.v1.application_version.ApplicationScriptDependency
-	18, // 38: app_center.v1.application_version.OwnedApplicationVersionDetail.version:type_name -> app_center.v1.application_version.OwnedApplicationVersionResource
-	21, // 39: app_center.v1.application_version.OwnedApplicationVersionDetail.latest_review:type_name -> app_center.v1.application_version.OwnedApplicationVersionLatestReview
-	30, // 40: app_center.v1.application_version.OwnedApplicationVersionDetail.as_of:type_name -> google.protobuf.Timestamp
-	24, // 41: app_center.v1.application_version.ScriptReferences.items:type_name -> app_center.v1.application_version.ScriptReference
-	24, // 42: app_center.v1.application_version.ApplicationScriptDependency.reference:type_name -> app_center.v1.application_version.ScriptReference
-	25, // 43: app_center.v1.application_version.ApplicationScriptCandidate.dependency:type_name -> app_center.v1.application_version.ApplicationScriptDependency
-	27, // 44: app_center.v1.application_version.ListApplicationScriptCandidatesResponse.items:type_name -> app_center.v1.application_version.ApplicationScriptCandidate
-	3,  // 45: app_center.v1.application_version.ApplicationVersion.CreateApplicationVersion:input_type -> app_center.v1.application_version.CreateApplicationVersionRequest
-	5,  // 46: app_center.v1.application_version.ApplicationVersion.UpdateApplicationVersion:input_type -> app_center.v1.application_version.UpdateApplicationVersionRequest
-	8,  // 47: app_center.v1.application_version.ApplicationVersion.AbandonApplicationVersionDraft:input_type -> app_center.v1.application_version.AbandonApplicationVersionDraftRequest
-	12, // 48: app_center.v1.application_version.ApplicationVersion.ListApplicationVersions:input_type -> app_center.v1.application_version.ListApplicationVersionsRequest
-	14, // 49: app_center.v1.application_version.ApplicationVersion.GetApplicationVersion:input_type -> app_center.v1.application_version.GetApplicationVersionRequest
-	26, // 50: app_center.v1.application_version.ApplicationVersion.ListApplicationScriptCandidates:input_type -> app_center.v1.application_version.ListApplicationScriptCandidatesRequest
-	4,  // 51: app_center.v1.application_version.ApplicationVersion.CreateApplicationVersion:output_type -> app_center.v1.application_version.CreateApplicationVersionResponse
-	7,  // 52: app_center.v1.application_version.ApplicationVersion.UpdateApplicationVersion:output_type -> app_center.v1.application_version.UpdateApplicationVersionResponse
-	9,  // 53: app_center.v1.application_version.ApplicationVersion.AbandonApplicationVersionDraft:output_type -> app_center.v1.application_version.AbandonApplicationVersionDraftResponse
-	17, // 54: app_center.v1.application_version.ApplicationVersion.ListApplicationVersions:output_type -> app_center.v1.application_version.OwnedApplicationVersionPage
-	22, // 55: app_center.v1.application_version.ApplicationVersion.GetApplicationVersion:output_type -> app_center.v1.application_version.OwnedApplicationVersionDetail
-	28, // 56: app_center.v1.application_version.ApplicationVersion.ListApplicationScriptCandidates:output_type -> app_center.v1.application_version.ListApplicationScriptCandidatesResponse
-	51, // [51:57] is the sub-list for method output_type
-	45, // [45:51] is the sub-list for method input_type
-	45, // [45:45] is the sub-list for extension type_name
-	45, // [45:45] is the sub-list for extension extendee
-	0,  // [0:45] is the sub-list for field type_name
+	1,  // 0: app_center.v1.application_version.ApplicationScopeValidation.items:type_name -> app_center.v1.application_version.ApplicationScopeValidationItem
+	3,  // 1: app_center.v1.application_version.ApplicationScopeDeclarations.required:type_name -> app_center.v1.application_version.ApplicationScopeDeclaration
+	3,  // 2: app_center.v1.application_version.ApplicationScopeDeclarations.optional:type_name -> app_center.v1.application_version.ApplicationScopeDeclaration
+	4,  // 3: app_center.v1.application_version.ApplicationScopeDeclaration.script:type_name -> app_center.v1.application_version.ApplicationScriptScopeDeclaration
+	31, // 4: app_center.v1.application_version.ApplicationScriptScopeDeclaration.resource_ref:type_name -> auth_center.v1.script_scope.ResourceRef
+	13, // 5: app_center.v1.application_version.CreateApplicationVersionRequest.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
+	2,  // 6: app_center.v1.application_version.CreateApplicationVersionRequest.scopes:type_name -> app_center.v1.application_version.ApplicationScopeDeclarations
+	32, // 7: app_center.v1.application_version.CreateApplicationVersionResponse.created_at:type_name -> google.protobuf.Timestamp
+	32, // 8: app_center.v1.application_version.CreateApplicationVersionResponse.updated_at:type_name -> google.protobuf.Timestamp
+	13, // 9: app_center.v1.application_version.CreateApplicationVersionResponse.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
+	25, // 10: app_center.v1.application_version.CreateApplicationVersionResponse.script_references:type_name -> app_center.v1.application_version.ScriptReferences
+	8,  // 11: app_center.v1.application_version.UpdateApplicationVersionRequest.replacement:type_name -> app_center.v1.application_version.DraftApplicationVersionReplacement
+	13, // 12: app_center.v1.application_version.DraftApplicationVersionReplacement.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
+	2,  // 13: app_center.v1.application_version.DraftApplicationVersionReplacement.scopes:type_name -> app_center.v1.application_version.ApplicationScopeDeclarations
+	32, // 14: app_center.v1.application_version.UpdateApplicationVersionResponse.created_at:type_name -> google.protobuf.Timestamp
+	32, // 15: app_center.v1.application_version.UpdateApplicationVersionResponse.updated_at:type_name -> google.protobuf.Timestamp
+	13, // 16: app_center.v1.application_version.UpdateApplicationVersionResponse.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
+	25, // 17: app_center.v1.application_version.UpdateApplicationVersionResponse.script_references:type_name -> app_center.v1.application_version.ScriptReferences
+	12, // 18: app_center.v1.application_version.AbandonApplicationVersionDraftResponse.abandonment:type_name -> app_center.v1.application_version.ApplicationVersionAbandonment
+	32, // 19: app_center.v1.application_version.ApplicationVersionAbandonment.abandoned_at:type_name -> google.protobuf.Timestamp
+	15, // 20: app_center.v1.application_version.ListApplicationVersionsRequest.query:type_name -> app_center.v1.application_version.ListApplicationVersionsQuery
+	32, // 21: app_center.v1.application_version.OwnedApplicationVersionReviewSummary.submitted_at:type_name -> google.protobuf.Timestamp
+	32, // 22: app_center.v1.application_version.OwnedApplicationVersionReviewSummary.decided_at:type_name -> google.protobuf.Timestamp
+	32, // 23: app_center.v1.application_version.OwnedApplicationVersionReviewSummary.restored_at:type_name -> google.protobuf.Timestamp
+	32, // 24: app_center.v1.application_version.OwnedApplicationVersionSummary.created_at:type_name -> google.protobuf.Timestamp
+	32, // 25: app_center.v1.application_version.OwnedApplicationVersionSummary.updated_at:type_name -> google.protobuf.Timestamp
+	17, // 26: app_center.v1.application_version.OwnedApplicationVersionSummary.latest_review:type_name -> app_center.v1.application_version.OwnedApplicationVersionReviewSummary
+	18, // 27: app_center.v1.application_version.OwnedApplicationVersionPage.items:type_name -> app_center.v1.application_version.OwnedApplicationVersionSummary
+	32, // 28: app_center.v1.application_version.OwnedApplicationVersionPage.as_of:type_name -> google.protobuf.Timestamp
+	13, // 29: app_center.v1.application_version.OwnedApplicationVersionResource.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
+	32, // 30: app_center.v1.application_version.OwnedApplicationVersionResource.created_at:type_name -> google.protobuf.Timestamp
+	32, // 31: app_center.v1.application_version.OwnedApplicationVersionResource.updated_at:type_name -> google.protobuf.Timestamp
+	27, // 32: app_center.v1.application_version.OwnedApplicationVersionResource.script_references:type_name -> app_center.v1.application_version.ApplicationScriptDependency
+	32, // 33: app_center.v1.application_version.OwnedApplicationVersionReviewDecision.decided_at:type_name -> google.protobuf.Timestamp
+	32, // 34: app_center.v1.application_version.OwnedApplicationVersionDraftRestoration.restored_at:type_name -> google.protobuf.Timestamp
+	32, // 35: app_center.v1.application_version.OwnedApplicationVersionLatestReview.submitted_at:type_name -> google.protobuf.Timestamp
+	21, // 36: app_center.v1.application_version.OwnedApplicationVersionLatestReview.decision:type_name -> app_center.v1.application_version.OwnedApplicationVersionReviewDecision
+	22, // 37: app_center.v1.application_version.OwnedApplicationVersionLatestReview.draft_restoration:type_name -> app_center.v1.application_version.OwnedApplicationVersionDraftRestoration
+	27, // 38: app_center.v1.application_version.OwnedApplicationVersionLatestReview.script_dependencies:type_name -> app_center.v1.application_version.ApplicationScriptDependency
+	20, // 39: app_center.v1.application_version.OwnedApplicationVersionDetail.version:type_name -> app_center.v1.application_version.OwnedApplicationVersionResource
+	23, // 40: app_center.v1.application_version.OwnedApplicationVersionDetail.latest_review:type_name -> app_center.v1.application_version.OwnedApplicationVersionLatestReview
+	32, // 41: app_center.v1.application_version.OwnedApplicationVersionDetail.as_of:type_name -> google.protobuf.Timestamp
+	26, // 42: app_center.v1.application_version.ScriptReferences.items:type_name -> app_center.v1.application_version.ScriptReference
+	26, // 43: app_center.v1.application_version.ApplicationScriptDependency.reference:type_name -> app_center.v1.application_version.ScriptReference
+	27, // 44: app_center.v1.application_version.ApplicationScriptCandidate.dependency:type_name -> app_center.v1.application_version.ApplicationScriptDependency
+	29, // 45: app_center.v1.application_version.ListApplicationScriptCandidatesResponse.items:type_name -> app_center.v1.application_version.ApplicationScriptCandidate
+	5,  // 46: app_center.v1.application_version.ApplicationVersion.CreateApplicationVersion:input_type -> app_center.v1.application_version.CreateApplicationVersionRequest
+	7,  // 47: app_center.v1.application_version.ApplicationVersion.UpdateApplicationVersion:input_type -> app_center.v1.application_version.UpdateApplicationVersionRequest
+	10, // 48: app_center.v1.application_version.ApplicationVersion.AbandonApplicationVersionDraft:input_type -> app_center.v1.application_version.AbandonApplicationVersionDraftRequest
+	14, // 49: app_center.v1.application_version.ApplicationVersion.ListApplicationVersions:input_type -> app_center.v1.application_version.ListApplicationVersionsRequest
+	16, // 50: app_center.v1.application_version.ApplicationVersion.GetApplicationVersion:input_type -> app_center.v1.application_version.GetApplicationVersionRequest
+	28, // 51: app_center.v1.application_version.ApplicationVersion.ListApplicationScriptCandidates:input_type -> app_center.v1.application_version.ListApplicationScriptCandidatesRequest
+	6,  // 52: app_center.v1.application_version.ApplicationVersion.CreateApplicationVersion:output_type -> app_center.v1.application_version.CreateApplicationVersionResponse
+	9,  // 53: app_center.v1.application_version.ApplicationVersion.UpdateApplicationVersion:output_type -> app_center.v1.application_version.UpdateApplicationVersionResponse
+	11, // 54: app_center.v1.application_version.ApplicationVersion.AbandonApplicationVersionDraft:output_type -> app_center.v1.application_version.AbandonApplicationVersionDraftResponse
+	19, // 55: app_center.v1.application_version.ApplicationVersion.ListApplicationVersions:output_type -> app_center.v1.application_version.OwnedApplicationVersionPage
+	24, // 56: app_center.v1.application_version.ApplicationVersion.GetApplicationVersion:output_type -> app_center.v1.application_version.OwnedApplicationVersionDetail
+	30, // 57: app_center.v1.application_version.ApplicationVersion.ListApplicationScriptCandidates:output_type -> app_center.v1.application_version.ListApplicationScriptCandidatesResponse
+	52, // [52:58] is the sub-list for method output_type
+	46, // [46:52] is the sub-list for method input_type
+	46, // [46:46] is the sub-list for extension type_name
+	46, // [46:46] is the sub-list for extension extendee
+	0,  // [0:46] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_application_version_application_version_proto_init() }
@@ -2712,24 +2866,25 @@ func file_app_center_v1_application_version_application_version_proto_init() {
 	if File_app_center_v1_application_version_application_version_proto != nil {
 		return
 	}
-	file_app_center_v1_application_version_application_version_proto_msgTypes[1].OneofWrappers = []any{
+	file_app_center_v1_application_version_application_version_proto_msgTypes[1].OneofWrappers = []any{}
+	file_app_center_v1_application_version_application_version_proto_msgTypes[3].OneofWrappers = []any{
 		(*ApplicationScopeDeclaration_ScopeName)(nil),
 		(*ApplicationScopeDeclaration_Script)(nil),
 	}
-	file_app_center_v1_application_version_application_version_proto_msgTypes[13].OneofWrappers = []any{}
 	file_app_center_v1_application_version_application_version_proto_msgTypes[15].OneofWrappers = []any{}
-	file_app_center_v1_application_version_application_version_proto_msgTypes[16].OneofWrappers = []any{}
-	file_app_center_v1_application_version_application_version_proto_msgTypes[19].OneofWrappers = []any{}
+	file_app_center_v1_application_version_application_version_proto_msgTypes[17].OneofWrappers = []any{}
+	file_app_center_v1_application_version_application_version_proto_msgTypes[18].OneofWrappers = []any{}
 	file_app_center_v1_application_version_application_version_proto_msgTypes[21].OneofWrappers = []any{}
-	file_app_center_v1_application_version_application_version_proto_msgTypes[22].OneofWrappers = []any{}
-	file_app_center_v1_application_version_application_version_proto_msgTypes[26].OneofWrappers = []any{}
+	file_app_center_v1_application_version_application_version_proto_msgTypes[23].OneofWrappers = []any{}
+	file_app_center_v1_application_version_application_version_proto_msgTypes[24].OneofWrappers = []any{}
+	file_app_center_v1_application_version_application_version_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_center_v1_application_version_application_version_proto_rawDesc), len(file_app_center_v1_application_version_application_version_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   29,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

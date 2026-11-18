@@ -231,20 +231,20 @@ func (x *SubmitApplicationVersionReviewResponse) GetVersion() *SubmittedApplicat
 }
 
 type ApplicationReviewResource struct {
-	state                  protoimpl.MessageState             `protogen:"open.v1"`
-	ReviewId               string                             `protobuf:"bytes,1,opt,name=review_id,json=reviewId,proto3" json:"review_id,omitempty"`
-	ApplicationId          string                             `protobuf:"bytes,2,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
-	VersionId              string                             `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	Attempt                int32                              `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
-	SourceVersionRevision  int64                              `protobuf:"varint,5,opt,name=source_version_revision,json=sourceVersionRevision,proto3" json:"source_version_revision,omitempty"`
-	Status                 string                             `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
-	Snapshot               *ApplicationVersionReviewSnapshot  `protobuf:"bytes,7,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
-	ScopeCatalogRevision   int64                              `protobuf:"varint,8,opt,name=scope_catalog_revision,json=scopeCatalogRevision,proto3" json:"scope_catalog_revision,omitempty"`
-	PreflightPolicyVersion string                             `protobuf:"bytes,9,opt,name=preflight_policy_version,json=preflightPolicyVersion,proto3" json:"preflight_policy_version,omitempty"`
-	SubmittedBy            string                             `protobuf:"bytes,10,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
-	SubmittedAt            *timestamppb.Timestamp             `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
-	DraftRestoration       *ApplicationReviewDraftRestoration `protobuf:"bytes,12,opt,name=draft_restoration,json=draftRestoration,proto3" json:"draft_restoration,omitempty"`
-	Decision               *ApplicationReviewDecision         `protobuf:"bytes,13,opt,name=decision,proto3" json:"decision,omitempty"`
+	state                  protoimpl.MessageState                          `protogen:"open.v1"`
+	ReviewId               string                                          `protobuf:"bytes,1,opt,name=review_id,json=reviewId,proto3" json:"review_id,omitempty"`
+	ApplicationId          string                                          `protobuf:"bytes,2,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
+	VersionId              string                                          `protobuf:"bytes,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Attempt                int32                                           `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	SourceVersionRevision  int64                                           `protobuf:"varint,5,opt,name=source_version_revision,json=sourceVersionRevision,proto3" json:"source_version_revision,omitempty"`
+	Status                 string                                          `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	Snapshot               *ApplicationVersionReviewSnapshot               `protobuf:"bytes,7,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	ScopeValidation        *application_version.ApplicationScopeValidation `protobuf:"bytes,14,opt,name=scope_validation,json=scopeValidation,proto3" json:"scope_validation,omitempty"`
+	PreflightPolicyVersion string                                          `protobuf:"bytes,9,opt,name=preflight_policy_version,json=preflightPolicyVersion,proto3" json:"preflight_policy_version,omitempty"`
+	SubmittedBy            string                                          `protobuf:"bytes,10,opt,name=submitted_by,json=submittedBy,proto3" json:"submitted_by,omitempty"`
+	SubmittedAt            *timestamppb.Timestamp                          `protobuf:"bytes,11,opt,name=submitted_at,json=submittedAt,proto3" json:"submitted_at,omitempty"`
+	DraftRestoration       *ApplicationReviewDraftRestoration              `protobuf:"bytes,12,opt,name=draft_restoration,json=draftRestoration,proto3" json:"draft_restoration,omitempty"`
+	Decision               *ApplicationReviewDecision                      `protobuf:"bytes,13,opt,name=decision,proto3" json:"decision,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -328,11 +328,11 @@ func (x *ApplicationReviewResource) GetSnapshot() *ApplicationVersionReviewSnaps
 	return nil
 }
 
-func (x *ApplicationReviewResource) GetScopeCatalogRevision() int64 {
+func (x *ApplicationReviewResource) GetScopeValidation() *application_version.ApplicationScopeValidation {
 	if x != nil {
-		return x.ScopeCatalogRevision
+		return x.ScopeValidation
 	}
-	return 0
+	return nil
 }
 
 func (x *ApplicationReviewResource) GetPreflightPolicyVersion() string {
@@ -651,10 +651,10 @@ func (x *ApplicationReviewDecision) GetApprovalValidation() *ApplicationReviewAp
 }
 
 type ApplicationReviewApprovalValidation struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	ScopeCatalogRevision   int64                  `protobuf:"varint,1,opt,name=scope_catalog_revision,json=scopeCatalogRevision,proto3" json:"scope_catalog_revision,omitempty"`
-	PreflightPolicyVersion string                 `protobuf:"bytes,2,opt,name=preflight_policy_version,json=preflightPolicyVersion,proto3" json:"preflight_policy_version,omitempty"`
-	ScriptApprovals        []*ScriptApprovalFact  `protobuf:"bytes,3,rep,name=script_approvals,json=scriptApprovals,proto3" json:"script_approvals,omitempty"`
+	state                  protoimpl.MessageState                          `protogen:"open.v1"`
+	ScopeValidation        *application_version.ApplicationScopeValidation `protobuf:"bytes,4,opt,name=scope_validation,json=scopeValidation,proto3" json:"scope_validation,omitempty"`
+	PreflightPolicyVersion string                                          `protobuf:"bytes,2,opt,name=preflight_policy_version,json=preflightPolicyVersion,proto3" json:"preflight_policy_version,omitempty"`
+	ScriptApprovals        []*ScriptApprovalFact                           `protobuf:"bytes,3,rep,name=script_approvals,json=scriptApprovals,proto3" json:"script_approvals,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -689,11 +689,11 @@ func (*ApplicationReviewApprovalValidation) Descriptor() ([]byte, []int) {
 	return file_app_center_v1_application_review_application_review_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *ApplicationReviewApprovalValidation) GetScopeCatalogRevision() int64 {
+func (x *ApplicationReviewApprovalValidation) GetScopeValidation() *application_version.ApplicationScopeValidation {
 	if x != nil {
-		return x.ScopeCatalogRevision
+		return x.ScopeValidation
 	}
-	return 0
+	return nil
 }
 
 func (x *ApplicationReviewApprovalValidation) GetPreflightPolicyVersion() string {
@@ -1370,7 +1370,7 @@ const file_app_center_v1_application_review_application_review_proto_rawDesc = "
 	"\x11expected_revision\x18\x01 \x01(\x03R\x10expectedRevision\"\xd6\x01\n" +
 	"&SubmitApplicationVersionReviewResponse\x12S\n" +
 	"\x06review\x18\x01 \x01(\v2;.app_center.v1.application_review.ApplicationReviewResourceR\x06review\x12W\n" +
-	"\aversion\x18\x02 \x01(\v2=.app_center.v1.application_review.SubmittedApplicationVersionR\aversion\"\xe5\x05\n" +
+	"\aversion\x18\x02 \x01(\v2=.app_center.v1.application_review.SubmittedApplicationVersionR\aversion\"\xb7\x06\n" +
 	"\x19ApplicationReviewResource\x12\x1b\n" +
 	"\treview_id\x18\x01 \x01(\tR\breviewId\x12%\n" +
 	"\x0eapplication_id\x18\x02 \x01(\tR\rapplicationId\x12\x1d\n" +
@@ -1379,14 +1379,14 @@ const file_app_center_v1_application_review_application_review_proto_rawDesc = "
 	"\aattempt\x18\x04 \x01(\x05R\aattempt\x126\n" +
 	"\x17source_version_revision\x18\x05 \x01(\x03R\x15sourceVersionRevision\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x12^\n" +
-	"\bsnapshot\x18\a \x01(\v2B.app_center.v1.application_review.ApplicationVersionReviewSnapshotR\bsnapshot\x124\n" +
-	"\x16scope_catalog_revision\x18\b \x01(\x03R\x14scopeCatalogRevision\x128\n" +
+	"\bsnapshot\x18\a \x01(\v2B.app_center.v1.application_review.ApplicationVersionReviewSnapshotR\bsnapshot\x12h\n" +
+	"\x10scope_validation\x18\x0e \x01(\v2=.app_center.v1.application_version.ApplicationScopeValidationR\x0fscopeValidation\x128\n" +
 	"\x18preflight_policy_version\x18\t \x01(\tR\x16preflightPolicyVersion\x12!\n" +
 	"\fsubmitted_by\x18\n" +
 	" \x01(\tR\vsubmittedBy\x12=\n" +
 	"\fsubmitted_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vsubmittedAt\x12p\n" +
 	"\x11draft_restoration\x18\f \x01(\v2C.app_center.v1.application_review.ApplicationReviewDraftRestorationR\x10draftRestoration\x12W\n" +
-	"\bdecision\x18\r \x01(\v2;.app_center.v1.application_review.ApplicationReviewDecisionR\bdecision\"\xed\x01\n" +
+	"\bdecision\x18\r \x01(\v2;.app_center.v1.application_review.ApplicationReviewDecisionR\bdecisionJ\x04\b\b\x10\tR\x16scope_catalog_revision\"\xed\x01\n" +
 	"%DecideApplicationVersionReviewRequest\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\tR\rapplicationId\x12\x1d\n" +
 	"\n" +
@@ -1412,11 +1412,11 @@ const file_app_center_v1_application_review_application_review_proto_rawDesc = "
 	"\n" +
 	"decided_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tdecidedAt\x12v\n" +
 	"\x13approval_validation\x18\a \x01(\v2E.app_center.v1.application_review.ApplicationReviewApprovalValidationR\x12approvalValidationB\t\n" +
-	"\a_reason\"\xf6\x01\n" +
-	"#ApplicationReviewApprovalValidation\x124\n" +
-	"\x16scope_catalog_revision\x18\x01 \x01(\x03R\x14scopeCatalogRevision\x128\n" +
+	"\a_reason\"\xc8\x02\n" +
+	"#ApplicationReviewApprovalValidation\x12h\n" +
+	"\x10scope_validation\x18\x04 \x01(\v2=.app_center.v1.application_version.ApplicationScopeValidationR\x0fscopeValidation\x128\n" +
 	"\x18preflight_policy_version\x18\x02 \x01(\tR\x16preflightPolicyVersion\x12_\n" +
-	"\x10script_approvals\x18\x03 \x03(\v24.app_center.v1.application_review.ScriptApprovalFactR\x0fscriptApprovals\"\x86\x01\n" +
+	"\x10script_approvals\x18\x03 \x03(\v24.app_center.v1.application_review.ScriptApprovalFactR\x0fscriptApprovalsJ\x04\b\x01\x10\x02R\x16scope_catalog_revision\"\x86\x01\n" +
 	"\x12ScriptApprovalFact\x12*\n" +
 	"\x11script_version_id\x18\x01 \x01(\tR\x0fscriptVersionId\x12\x16\n" +
 	"\x06digest\x18\x02 \x01(\tR\x06digest\x12,\n" +
@@ -1523,45 +1523,48 @@ var file_app_center_v1_application_review_application_review_proto_goTypes = []a
 	(*RestoredApplicationVersion)(nil),                       // 16: app_center.v1.application_review.RestoredApplicationVersion
 	(*ApplicationVersionReviewSnapshot)(nil),                 // 17: app_center.v1.application_review.ApplicationVersionReviewSnapshot
 	(*SubmittedApplicationVersion)(nil),                      // 18: app_center.v1.application_review.SubmittedApplicationVersion
-	(*timestamppb.Timestamp)(nil),                            // 19: google.protobuf.Timestamp
-	(*application_version.OAuthRedirectConfiguration)(nil),   // 20: app_center.v1.application_version.OAuthRedirectConfiguration
-	(*application_version.ApplicationScriptDependency)(nil),  // 21: app_center.v1.application_version.ApplicationScriptDependency
+	(*application_version.ApplicationScopeValidation)(nil),   // 19: app_center.v1.application_version.ApplicationScopeValidation
+	(*timestamppb.Timestamp)(nil),                            // 20: google.protobuf.Timestamp
+	(*application_version.OAuthRedirectConfiguration)(nil),   // 21: app_center.v1.application_version.OAuthRedirectConfiguration
+	(*application_version.ApplicationScriptDependency)(nil),  // 22: app_center.v1.application_version.ApplicationScriptDependency
 }
 var file_app_center_v1_application_review_application_review_proto_depIdxs = []int32{
 	2,  // 0: app_center.v1.application_review.SubmitApplicationVersionReviewRequest.command:type_name -> app_center.v1.application_review.SubmitApplicationVersionReviewCommand
 	4,  // 1: app_center.v1.application_review.SubmitApplicationVersionReviewResponse.review:type_name -> app_center.v1.application_review.ApplicationReviewResource
 	18, // 2: app_center.v1.application_review.SubmitApplicationVersionReviewResponse.version:type_name -> app_center.v1.application_review.SubmittedApplicationVersion
 	17, // 3: app_center.v1.application_review.ApplicationReviewResource.snapshot:type_name -> app_center.v1.application_review.ApplicationVersionReviewSnapshot
-	19, // 4: app_center.v1.application_review.ApplicationReviewResource.submitted_at:type_name -> google.protobuf.Timestamp
-	15, // 5: app_center.v1.application_review.ApplicationReviewResource.draft_restoration:type_name -> app_center.v1.application_review.ApplicationReviewDraftRestoration
-	8,  // 6: app_center.v1.application_review.ApplicationReviewResource.decision:type_name -> app_center.v1.application_review.ApplicationReviewDecision
-	6,  // 7: app_center.v1.application_review.DecideApplicationVersionReviewRequest.command:type_name -> app_center.v1.application_review.DecideApplicationVersionReviewCommand
-	0,  // 8: app_center.v1.application_review.DecideApplicationVersionReviewCommand.outcome:type_name -> app_center.v1.application_review.ReviewDecisionAction
-	4,  // 9: app_center.v1.application_review.DecideApplicationVersionReviewResponse.review:type_name -> app_center.v1.application_review.ApplicationReviewResource
-	11, // 10: app_center.v1.application_review.DecideApplicationVersionReviewResponse.version:type_name -> app_center.v1.application_review.DecidedApplicationVersion
-	19, // 11: app_center.v1.application_review.ApplicationReviewDecision.decided_at:type_name -> google.protobuf.Timestamp
-	9,  // 12: app_center.v1.application_review.ApplicationReviewDecision.approval_validation:type_name -> app_center.v1.application_review.ApplicationReviewApprovalValidation
-	10, // 13: app_center.v1.application_review.ApplicationReviewApprovalValidation.script_approvals:type_name -> app_center.v1.application_review.ScriptApprovalFact
-	19, // 14: app_center.v1.application_review.DecidedApplicationVersion.updated_at:type_name -> google.protobuf.Timestamp
-	13, // 15: app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftRequest.command:type_name -> app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftCommand
-	4,  // 16: app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftResponse.review:type_name -> app_center.v1.application_review.ApplicationReviewResource
-	16, // 17: app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftResponse.version:type_name -> app_center.v1.application_review.RestoredApplicationVersion
-	19, // 18: app_center.v1.application_review.ApplicationReviewDraftRestoration.restored_at:type_name -> google.protobuf.Timestamp
-	19, // 19: app_center.v1.application_review.RestoredApplicationVersion.updated_at:type_name -> google.protobuf.Timestamp
-	20, // 20: app_center.v1.application_review.ApplicationVersionReviewSnapshot.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
-	21, // 21: app_center.v1.application_review.ApplicationVersionReviewSnapshot.script_dependencies:type_name -> app_center.v1.application_version.ApplicationScriptDependency
-	19, // 22: app_center.v1.application_review.SubmittedApplicationVersion.updated_at:type_name -> google.protobuf.Timestamp
-	1,  // 23: app_center.v1.application_review.ApplicationReview.SubmitApplicationVersionReview:input_type -> app_center.v1.application_review.SubmitApplicationVersionReviewRequest
-	12, // 24: app_center.v1.application_review.ApplicationReview.RestoreRejectedApplicationVersionToDraft:input_type -> app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftRequest
-	5,  // 25: app_center.v1.application_review.ApplicationReview.DecideApplicationVersionReview:input_type -> app_center.v1.application_review.DecideApplicationVersionReviewRequest
-	3,  // 26: app_center.v1.application_review.ApplicationReview.SubmitApplicationVersionReview:output_type -> app_center.v1.application_review.SubmitApplicationVersionReviewResponse
-	14, // 27: app_center.v1.application_review.ApplicationReview.RestoreRejectedApplicationVersionToDraft:output_type -> app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftResponse
-	7,  // 28: app_center.v1.application_review.ApplicationReview.DecideApplicationVersionReview:output_type -> app_center.v1.application_review.DecideApplicationVersionReviewResponse
-	26, // [26:29] is the sub-list for method output_type
-	23, // [23:26] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	19, // 4: app_center.v1.application_review.ApplicationReviewResource.scope_validation:type_name -> app_center.v1.application_version.ApplicationScopeValidation
+	20, // 5: app_center.v1.application_review.ApplicationReviewResource.submitted_at:type_name -> google.protobuf.Timestamp
+	15, // 6: app_center.v1.application_review.ApplicationReviewResource.draft_restoration:type_name -> app_center.v1.application_review.ApplicationReviewDraftRestoration
+	8,  // 7: app_center.v1.application_review.ApplicationReviewResource.decision:type_name -> app_center.v1.application_review.ApplicationReviewDecision
+	6,  // 8: app_center.v1.application_review.DecideApplicationVersionReviewRequest.command:type_name -> app_center.v1.application_review.DecideApplicationVersionReviewCommand
+	0,  // 9: app_center.v1.application_review.DecideApplicationVersionReviewCommand.outcome:type_name -> app_center.v1.application_review.ReviewDecisionAction
+	4,  // 10: app_center.v1.application_review.DecideApplicationVersionReviewResponse.review:type_name -> app_center.v1.application_review.ApplicationReviewResource
+	11, // 11: app_center.v1.application_review.DecideApplicationVersionReviewResponse.version:type_name -> app_center.v1.application_review.DecidedApplicationVersion
+	20, // 12: app_center.v1.application_review.ApplicationReviewDecision.decided_at:type_name -> google.protobuf.Timestamp
+	9,  // 13: app_center.v1.application_review.ApplicationReviewDecision.approval_validation:type_name -> app_center.v1.application_review.ApplicationReviewApprovalValidation
+	19, // 14: app_center.v1.application_review.ApplicationReviewApprovalValidation.scope_validation:type_name -> app_center.v1.application_version.ApplicationScopeValidation
+	10, // 15: app_center.v1.application_review.ApplicationReviewApprovalValidation.script_approvals:type_name -> app_center.v1.application_review.ScriptApprovalFact
+	20, // 16: app_center.v1.application_review.DecidedApplicationVersion.updated_at:type_name -> google.protobuf.Timestamp
+	13, // 17: app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftRequest.command:type_name -> app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftCommand
+	4,  // 18: app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftResponse.review:type_name -> app_center.v1.application_review.ApplicationReviewResource
+	16, // 19: app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftResponse.version:type_name -> app_center.v1.application_review.RestoredApplicationVersion
+	20, // 20: app_center.v1.application_review.ApplicationReviewDraftRestoration.restored_at:type_name -> google.protobuf.Timestamp
+	20, // 21: app_center.v1.application_review.RestoredApplicationVersion.updated_at:type_name -> google.protobuf.Timestamp
+	21, // 22: app_center.v1.application_review.ApplicationVersionReviewSnapshot.oauth_redirects:type_name -> app_center.v1.application_version.OAuthRedirectConfiguration
+	22, // 23: app_center.v1.application_review.ApplicationVersionReviewSnapshot.script_dependencies:type_name -> app_center.v1.application_version.ApplicationScriptDependency
+	20, // 24: app_center.v1.application_review.SubmittedApplicationVersion.updated_at:type_name -> google.protobuf.Timestamp
+	1,  // 25: app_center.v1.application_review.ApplicationReview.SubmitApplicationVersionReview:input_type -> app_center.v1.application_review.SubmitApplicationVersionReviewRequest
+	12, // 26: app_center.v1.application_review.ApplicationReview.RestoreRejectedApplicationVersionToDraft:input_type -> app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftRequest
+	5,  // 27: app_center.v1.application_review.ApplicationReview.DecideApplicationVersionReview:input_type -> app_center.v1.application_review.DecideApplicationVersionReviewRequest
+	3,  // 28: app_center.v1.application_review.ApplicationReview.SubmitApplicationVersionReview:output_type -> app_center.v1.application_review.SubmitApplicationVersionReviewResponse
+	14, // 29: app_center.v1.application_review.ApplicationReview.RestoreRejectedApplicationVersionToDraft:output_type -> app_center.v1.application_review.RestoreRejectedApplicationVersionToDraftResponse
+	7,  // 30: app_center.v1.application_review.ApplicationReview.DecideApplicationVersionReview:output_type -> app_center.v1.application_review.DecideApplicationVersionReviewResponse
+	28, // [28:31] is the sub-list for method output_type
+	25, // [25:28] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_application_review_application_review_proto_init() }

@@ -7,6 +7,7 @@
 package applicationpublication
 
 import (
+	application_version "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/application_version"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1092,23 +1093,23 @@ func (x *ApplicationPublicationResource) GetGreyRollout() *GreyRolloutResource {
 }
 
 type ApplicationPublicationHistoryResource struct {
-	state                       protoimpl.MessageState `protogen:"open.v1"`
-	HistoryId                   string                 `protobuf:"bytes,1,opt,name=history_id,json=historyId,proto3" json:"history_id,omitempty"`
-	PublicationId               string                 `protobuf:"bytes,2,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
-	ApplicationId               string                 `protobuf:"bytes,3,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
-	RpcApiMajor                 int32                  `protobuf:"varint,4,opt,name=rpc_api_major,json=rpcApiMajor,proto3" json:"rpc_api_major,omitempty"`
-	PublicationRevision         int64                  `protobuf:"varint,5,opt,name=publication_revision,json=publicationRevision,proto3" json:"publication_revision,omitempty"`
-	Action                      string                 `protobuf:"bytes,6,opt,name=action,proto3" json:"action,omitempty"`
-	PreviousVersionId           *string                `protobuf:"bytes,7,opt,name=previous_version_id,json=previousVersionId,proto3,oneof" json:"previous_version_id,omitempty"`
-	NewVersionId                *string                `protobuf:"bytes,8,opt,name=new_version_id,json=newVersionId,proto3,oneof" json:"new_version_id,omitempty"`
-	ApprovedReviewId            *string                `protobuf:"bytes,9,opt,name=approved_review_id,json=approvedReviewId,proto3,oneof" json:"approved_review_id,omitempty"`
-	ScopeCatalogRevision        *int64                 `protobuf:"varint,10,opt,name=scope_catalog_revision,json=scopeCatalogRevision,proto3,oneof" json:"scope_catalog_revision,omitempty"`
-	PreflightPolicyVersion      *string                `protobuf:"bytes,11,opt,name=preflight_policy_version,json=preflightPolicyVersion,proto3,oneof" json:"preflight_policy_version,omitempty"`
-	ChangedBy                   string                 `protobuf:"bytes,12,opt,name=changed_by,json=changedBy,proto3" json:"changed_by,omitempty"`
-	ChangedAt                   *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=changed_at,json=changedAt,proto3" json:"changed_at,omitempty"`
-	GreyRolloutId               *string                `protobuf:"bytes,14,opt,name=grey_rollout_id,json=greyRolloutId,proto3,oneof" json:"grey_rollout_id,omitempty"`
-	PreviousExposureBasisPoints *int32                 `protobuf:"varint,15,opt,name=previous_exposure_basis_points,json=previousExposureBasisPoints,proto3,oneof" json:"previous_exposure_basis_points,omitempty"`
-	NewExposureBasisPoints      *int32                 `protobuf:"varint,16,opt,name=new_exposure_basis_points,json=newExposureBasisPoints,proto3,oneof" json:"new_exposure_basis_points,omitempty"`
+	state                       protoimpl.MessageState                          `protogen:"open.v1"`
+	HistoryId                   string                                          `protobuf:"bytes,1,opt,name=history_id,json=historyId,proto3" json:"history_id,omitempty"`
+	PublicationId               string                                          `protobuf:"bytes,2,opt,name=publication_id,json=publicationId,proto3" json:"publication_id,omitempty"`
+	ApplicationId               string                                          `protobuf:"bytes,3,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
+	RpcApiMajor                 int32                                           `protobuf:"varint,4,opt,name=rpc_api_major,json=rpcApiMajor,proto3" json:"rpc_api_major,omitempty"`
+	PublicationRevision         int64                                           `protobuf:"varint,5,opt,name=publication_revision,json=publicationRevision,proto3" json:"publication_revision,omitempty"`
+	Action                      string                                          `protobuf:"bytes,6,opt,name=action,proto3" json:"action,omitempty"`
+	PreviousVersionId           *string                                         `protobuf:"bytes,7,opt,name=previous_version_id,json=previousVersionId,proto3,oneof" json:"previous_version_id,omitempty"`
+	NewVersionId                *string                                         `protobuf:"bytes,8,opt,name=new_version_id,json=newVersionId,proto3,oneof" json:"new_version_id,omitempty"`
+	ApprovedReviewId            *string                                         `protobuf:"bytes,9,opt,name=approved_review_id,json=approvedReviewId,proto3,oneof" json:"approved_review_id,omitempty"`
+	ScopeValidation             *application_version.ApplicationScopeValidation `protobuf:"bytes,17,opt,name=scope_validation,json=scopeValidation,proto3" json:"scope_validation,omitempty"`
+	PreflightPolicyVersion      *string                                         `protobuf:"bytes,11,opt,name=preflight_policy_version,json=preflightPolicyVersion,proto3,oneof" json:"preflight_policy_version,omitempty"`
+	ChangedBy                   string                                          `protobuf:"bytes,12,opt,name=changed_by,json=changedBy,proto3" json:"changed_by,omitempty"`
+	ChangedAt                   *timestamppb.Timestamp                          `protobuf:"bytes,13,opt,name=changed_at,json=changedAt,proto3" json:"changed_at,omitempty"`
+	GreyRolloutId               *string                                         `protobuf:"bytes,14,opt,name=grey_rollout_id,json=greyRolloutId,proto3,oneof" json:"grey_rollout_id,omitempty"`
+	PreviousExposureBasisPoints *int32                                          `protobuf:"varint,15,opt,name=previous_exposure_basis_points,json=previousExposureBasisPoints,proto3,oneof" json:"previous_exposure_basis_points,omitempty"`
+	NewExposureBasisPoints      *int32                                          `protobuf:"varint,16,opt,name=new_exposure_basis_points,json=newExposureBasisPoints,proto3,oneof" json:"new_exposure_basis_points,omitempty"`
 	unknownFields               protoimpl.UnknownFields
 	sizeCache                   protoimpl.SizeCache
 }
@@ -1206,11 +1207,11 @@ func (x *ApplicationPublicationHistoryResource) GetApprovedReviewId() string {
 	return ""
 }
 
-func (x *ApplicationPublicationHistoryResource) GetScopeCatalogRevision() int64 {
-	if x != nil && x.ScopeCatalogRevision != nil {
-		return *x.ScopeCatalogRevision
+func (x *ApplicationPublicationHistoryResource) GetScopeValidation() *application_version.ApplicationScopeValidation {
+	if x != nil {
+		return x.ScopeValidation
 	}
-	return 0
+	return nil
 }
 
 func (x *ApplicationPublicationHistoryResource) GetPreflightPolicyVersion() string {
@@ -1259,7 +1260,7 @@ var File_app_center_v1_application_publication_application_publication_proto pro
 
 const file_app_center_v1_application_publication_application_publication_proto_rawDesc = "" +
 	"\n" +
-	"Capp_center/v1/application_publication/application_publication.proto\x12%app_center.v1.application_publication\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdd\x01\n" +
+	"Capp_center/v1/application_publication/application_publication.proto\x12%app_center.v1.application_publication\x1a\x1cgoogle/api/annotations.proto\x1a;app_center/v1/application_version/application_version.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdd\x01\n" +
 	"%PlaceApprovedVersionInTestSlotRequest\x12&\n" +
 	"\x0eapplication_id\x18\x01 \x01(\tR\x0eapplication_id\x12$\n" +
 	"\rrpc_api_major\x18\x02 \x01(\x05R\rrpc_api_major\x12f\n" +
@@ -1348,7 +1349,7 @@ const file_app_center_v1_application_publication_application_publication_proto_r
 	"\fgrey_rollout\x18\v \x01(\v2:.app_center.v1.application_publication.GreyRolloutResourceH\x02R\vgreyRollout\x88\x01\x01B\x12\n" +
 	"\x10_test_version_idB\x14\n" +
 	"\x12_stable_version_idB\x0f\n" +
-	"\r_grey_rollout\"\xf0\a\n" +
+	"\r_grey_rollout\"\xa2\b\n" +
 	"%ApplicationPublicationHistoryResource\x12\x1d\n" +
 	"\n" +
 	"history_id\x18\x01 \x01(\tR\thistoryId\x12%\n" +
@@ -1359,25 +1360,24 @@ const file_app_center_v1_application_publication_application_publication_proto_r
 	"\x06action\x18\x06 \x01(\tR\x06action\x123\n" +
 	"\x13previous_version_id\x18\a \x01(\tH\x00R\x11previousVersionId\x88\x01\x01\x12)\n" +
 	"\x0enew_version_id\x18\b \x01(\tH\x01R\fnewVersionId\x88\x01\x01\x121\n" +
-	"\x12approved_review_id\x18\t \x01(\tH\x02R\x10approvedReviewId\x88\x01\x01\x129\n" +
-	"\x16scope_catalog_revision\x18\n" +
-	" \x01(\x03H\x03R\x14scopeCatalogRevision\x88\x01\x01\x12=\n" +
-	"\x18preflight_policy_version\x18\v \x01(\tH\x04R\x16preflightPolicyVersion\x88\x01\x01\x12\x1d\n" +
+	"\x12approved_review_id\x18\t \x01(\tH\x02R\x10approvedReviewId\x88\x01\x01\x12h\n" +
+	"\x10scope_validation\x18\x11 \x01(\v2=.app_center.v1.application_version.ApplicationScopeValidationR\x0fscopeValidation\x12=\n" +
+	"\x18preflight_policy_version\x18\v \x01(\tH\x03R\x16preflightPolicyVersion\x88\x01\x01\x12\x1d\n" +
 	"\n" +
 	"changed_by\x18\f \x01(\tR\tchangedBy\x129\n" +
 	"\n" +
 	"changed_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tchangedAt\x12+\n" +
-	"\x0fgrey_rollout_id\x18\x0e \x01(\tH\x05R\rgreyRolloutId\x88\x01\x01\x12H\n" +
-	"\x1eprevious_exposure_basis_points\x18\x0f \x01(\x05H\x06R\x1bpreviousExposureBasisPoints\x88\x01\x01\x12>\n" +
-	"\x19new_exposure_basis_points\x18\x10 \x01(\x05H\aR\x16newExposureBasisPoints\x88\x01\x01B\x16\n" +
+	"\x0fgrey_rollout_id\x18\x0e \x01(\tH\x04R\rgreyRolloutId\x88\x01\x01\x12H\n" +
+	"\x1eprevious_exposure_basis_points\x18\x0f \x01(\x05H\x05R\x1bpreviousExposureBasisPoints\x88\x01\x01\x12>\n" +
+	"\x19new_exposure_basis_points\x18\x10 \x01(\x05H\x06R\x16newExposureBasisPoints\x88\x01\x01B\x16\n" +
 	"\x14_previous_version_idB\x11\n" +
 	"\x0f_new_version_idB\x15\n" +
-	"\x13_approved_review_idB\x19\n" +
-	"\x17_scope_catalog_revisionB\x1b\n" +
+	"\x13_approved_review_idB\x1b\n" +
 	"\x19_preflight_policy_versionB\x12\n" +
 	"\x10_grey_rollout_idB!\n" +
 	"\x1f_previous_exposure_basis_pointsB\x1c\n" +
-	"\x1a_new_exposure_basis_points2\xef\v\n" +
+	"\x1a_new_exposure_basis_pointsJ\x04\b\n" +
+	"\x10\vR\x16scope_catalog_revision2\xef\v\n" +
 	"\x16ApplicationPublication\x12\x98\x02\n" +
 	"\x1ePlaceApprovedVersionInTestSlot\x12L.app_center.v1.application_publication.PlaceApprovedVersionInTestSlotRequest\x1aM.app_center.v1.application_publication.PlaceApprovedVersionInTestSlotResponse\"Y\x82\xd3\xe4\x93\x02S:\acommand\x1aH/v1/applications/{application_id}/publications/{rpc_api_major}/test-slot\x12\x9a\x02\n" +
 	"\x1eSetApprovedVersionInStableSlot\x12L.app_center.v1.application_publication.SetApprovedVersionInStableSlotRequest\x1aM.app_center.v1.application_publication.SetApprovedVersionInStableSlotResponse\"[\x82\xd3\xe4\x93\x02U:\acommand\x1aJ/v1/applications/{application_id}/publications/{rpc_api_major}/stable-slot\x12\xe4\x01\n" +
@@ -1400,25 +1400,26 @@ func file_app_center_v1_application_publication_application_publication_proto_ra
 
 var file_app_center_v1_application_publication_application_publication_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_app_center_v1_application_publication_application_publication_proto_goTypes = []any{
-	(*PlaceApprovedVersionInTestSlotRequest)(nil),  // 0: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotRequest
-	(*PlaceApprovedVersionInTestSlotCommand)(nil),  // 1: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotCommand
-	(*PlaceApprovedVersionInTestSlotResponse)(nil), // 2: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotResponse
-	(*SetApprovedVersionInStableSlotRequest)(nil),  // 3: app_center.v1.application_publication.SetApprovedVersionInStableSlotRequest
-	(*SetApprovedVersionInStableSlotCommand)(nil),  // 4: app_center.v1.application_publication.SetApprovedVersionInStableSlotCommand
-	(*SetApprovedVersionInStableSlotResponse)(nil), // 5: app_center.v1.application_publication.SetApprovedVersionInStableSlotResponse
-	(*ClearStableSlotRequest)(nil),                 // 6: app_center.v1.application_publication.ClearStableSlotRequest
-	(*ClearStableSlotResponse)(nil),                // 7: app_center.v1.application_publication.ClearStableSlotResponse
-	(*ClearTestSlotRequest)(nil),                   // 8: app_center.v1.application_publication.ClearTestSlotRequest
-	(*ClearTestSlotResponse)(nil),                  // 9: app_center.v1.application_publication.ClearTestSlotResponse
-	(*SetGreyRolloutRequest)(nil),                  // 10: app_center.v1.application_publication.SetGreyRolloutRequest
-	(*SetGreyRolloutCommand)(nil),                  // 11: app_center.v1.application_publication.SetGreyRolloutCommand
-	(*SetGreyRolloutResponse)(nil),                 // 12: app_center.v1.application_publication.SetGreyRolloutResponse
-	(*ClearGreyRolloutRequest)(nil),                // 13: app_center.v1.application_publication.ClearGreyRolloutRequest
-	(*ClearGreyRolloutResponse)(nil),               // 14: app_center.v1.application_publication.ClearGreyRolloutResponse
-	(*GreyRolloutResource)(nil),                    // 15: app_center.v1.application_publication.GreyRolloutResource
-	(*ApplicationPublicationResource)(nil),         // 16: app_center.v1.application_publication.ApplicationPublicationResource
-	(*ApplicationPublicationHistoryResource)(nil),  // 17: app_center.v1.application_publication.ApplicationPublicationHistoryResource
-	(*timestamppb.Timestamp)(nil),                  // 18: google.protobuf.Timestamp
+	(*PlaceApprovedVersionInTestSlotRequest)(nil),          // 0: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotRequest
+	(*PlaceApprovedVersionInTestSlotCommand)(nil),          // 1: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotCommand
+	(*PlaceApprovedVersionInTestSlotResponse)(nil),         // 2: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotResponse
+	(*SetApprovedVersionInStableSlotRequest)(nil),          // 3: app_center.v1.application_publication.SetApprovedVersionInStableSlotRequest
+	(*SetApprovedVersionInStableSlotCommand)(nil),          // 4: app_center.v1.application_publication.SetApprovedVersionInStableSlotCommand
+	(*SetApprovedVersionInStableSlotResponse)(nil),         // 5: app_center.v1.application_publication.SetApprovedVersionInStableSlotResponse
+	(*ClearStableSlotRequest)(nil),                         // 6: app_center.v1.application_publication.ClearStableSlotRequest
+	(*ClearStableSlotResponse)(nil),                        // 7: app_center.v1.application_publication.ClearStableSlotResponse
+	(*ClearTestSlotRequest)(nil),                           // 8: app_center.v1.application_publication.ClearTestSlotRequest
+	(*ClearTestSlotResponse)(nil),                          // 9: app_center.v1.application_publication.ClearTestSlotResponse
+	(*SetGreyRolloutRequest)(nil),                          // 10: app_center.v1.application_publication.SetGreyRolloutRequest
+	(*SetGreyRolloutCommand)(nil),                          // 11: app_center.v1.application_publication.SetGreyRolloutCommand
+	(*SetGreyRolloutResponse)(nil),                         // 12: app_center.v1.application_publication.SetGreyRolloutResponse
+	(*ClearGreyRolloutRequest)(nil),                        // 13: app_center.v1.application_publication.ClearGreyRolloutRequest
+	(*ClearGreyRolloutResponse)(nil),                       // 14: app_center.v1.application_publication.ClearGreyRolloutResponse
+	(*GreyRolloutResource)(nil),                            // 15: app_center.v1.application_publication.GreyRolloutResource
+	(*ApplicationPublicationResource)(nil),                 // 16: app_center.v1.application_publication.ApplicationPublicationResource
+	(*ApplicationPublicationHistoryResource)(nil),          // 17: app_center.v1.application_publication.ApplicationPublicationHistoryResource
+	(*timestamppb.Timestamp)(nil),                          // 18: google.protobuf.Timestamp
+	(*application_version.ApplicationScopeValidation)(nil), // 19: app_center.v1.application_version.ApplicationScopeValidation
 }
 var file_app_center_v1_application_publication_application_publication_proto_depIdxs = []int32{
 	1,  // 0: app_center.v1.application_publication.PlaceApprovedVersionInTestSlotRequest.command:type_name -> app_center.v1.application_publication.PlaceApprovedVersionInTestSlotCommand
@@ -1439,24 +1440,25 @@ var file_app_center_v1_application_publication_application_publication_proto_dep
 	18, // 15: app_center.v1.application_publication.ApplicationPublicationResource.created_at:type_name -> google.protobuf.Timestamp
 	18, // 16: app_center.v1.application_publication.ApplicationPublicationResource.updated_at:type_name -> google.protobuf.Timestamp
 	15, // 17: app_center.v1.application_publication.ApplicationPublicationResource.grey_rollout:type_name -> app_center.v1.application_publication.GreyRolloutResource
-	18, // 18: app_center.v1.application_publication.ApplicationPublicationHistoryResource.changed_at:type_name -> google.protobuf.Timestamp
-	0,  // 19: app_center.v1.application_publication.ApplicationPublication.PlaceApprovedVersionInTestSlot:input_type -> app_center.v1.application_publication.PlaceApprovedVersionInTestSlotRequest
-	3,  // 20: app_center.v1.application_publication.ApplicationPublication.SetApprovedVersionInStableSlot:input_type -> app_center.v1.application_publication.SetApprovedVersionInStableSlotRequest
-	6,  // 21: app_center.v1.application_publication.ApplicationPublication.ClearStableSlot:input_type -> app_center.v1.application_publication.ClearStableSlotRequest
-	8,  // 22: app_center.v1.application_publication.ApplicationPublication.ClearTestSlot:input_type -> app_center.v1.application_publication.ClearTestSlotRequest
-	10, // 23: app_center.v1.application_publication.ApplicationPublication.SetGreyRollout:input_type -> app_center.v1.application_publication.SetGreyRolloutRequest
-	13, // 24: app_center.v1.application_publication.ApplicationPublication.ClearGreyRollout:input_type -> app_center.v1.application_publication.ClearGreyRolloutRequest
-	2,  // 25: app_center.v1.application_publication.ApplicationPublication.PlaceApprovedVersionInTestSlot:output_type -> app_center.v1.application_publication.PlaceApprovedVersionInTestSlotResponse
-	5,  // 26: app_center.v1.application_publication.ApplicationPublication.SetApprovedVersionInStableSlot:output_type -> app_center.v1.application_publication.SetApprovedVersionInStableSlotResponse
-	7,  // 27: app_center.v1.application_publication.ApplicationPublication.ClearStableSlot:output_type -> app_center.v1.application_publication.ClearStableSlotResponse
-	9,  // 28: app_center.v1.application_publication.ApplicationPublication.ClearTestSlot:output_type -> app_center.v1.application_publication.ClearTestSlotResponse
-	12, // 29: app_center.v1.application_publication.ApplicationPublication.SetGreyRollout:output_type -> app_center.v1.application_publication.SetGreyRolloutResponse
-	14, // 30: app_center.v1.application_publication.ApplicationPublication.ClearGreyRollout:output_type -> app_center.v1.application_publication.ClearGreyRolloutResponse
-	25, // [25:31] is the sub-list for method output_type
-	19, // [19:25] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	19, // 18: app_center.v1.application_publication.ApplicationPublicationHistoryResource.scope_validation:type_name -> app_center.v1.application_version.ApplicationScopeValidation
+	18, // 19: app_center.v1.application_publication.ApplicationPublicationHistoryResource.changed_at:type_name -> google.protobuf.Timestamp
+	0,  // 20: app_center.v1.application_publication.ApplicationPublication.PlaceApprovedVersionInTestSlot:input_type -> app_center.v1.application_publication.PlaceApprovedVersionInTestSlotRequest
+	3,  // 21: app_center.v1.application_publication.ApplicationPublication.SetApprovedVersionInStableSlot:input_type -> app_center.v1.application_publication.SetApprovedVersionInStableSlotRequest
+	6,  // 22: app_center.v1.application_publication.ApplicationPublication.ClearStableSlot:input_type -> app_center.v1.application_publication.ClearStableSlotRequest
+	8,  // 23: app_center.v1.application_publication.ApplicationPublication.ClearTestSlot:input_type -> app_center.v1.application_publication.ClearTestSlotRequest
+	10, // 24: app_center.v1.application_publication.ApplicationPublication.SetGreyRollout:input_type -> app_center.v1.application_publication.SetGreyRolloutRequest
+	13, // 25: app_center.v1.application_publication.ApplicationPublication.ClearGreyRollout:input_type -> app_center.v1.application_publication.ClearGreyRolloutRequest
+	2,  // 26: app_center.v1.application_publication.ApplicationPublication.PlaceApprovedVersionInTestSlot:output_type -> app_center.v1.application_publication.PlaceApprovedVersionInTestSlotResponse
+	5,  // 27: app_center.v1.application_publication.ApplicationPublication.SetApprovedVersionInStableSlot:output_type -> app_center.v1.application_publication.SetApprovedVersionInStableSlotResponse
+	7,  // 28: app_center.v1.application_publication.ApplicationPublication.ClearStableSlot:output_type -> app_center.v1.application_publication.ClearStableSlotResponse
+	9,  // 29: app_center.v1.application_publication.ApplicationPublication.ClearTestSlot:output_type -> app_center.v1.application_publication.ClearTestSlotResponse
+	12, // 30: app_center.v1.application_publication.ApplicationPublication.SetGreyRollout:output_type -> app_center.v1.application_publication.SetGreyRolloutResponse
+	14, // 31: app_center.v1.application_publication.ApplicationPublication.ClearGreyRollout:output_type -> app_center.v1.application_publication.ClearGreyRolloutResponse
+	26, // [26:32] is the sub-list for method output_type
+	20, // [20:26] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_application_publication_application_publication_proto_init() }

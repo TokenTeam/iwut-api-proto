@@ -57,7 +57,9 @@ message ApplicationReviewResource {
   int64 source_version_revision = 5;
   string status = 6;
   ApplicationVersionReviewSnapshot snapshot = 7;
-  int64 scope_catalog_revision = 8;
+  reserved 8;
+  reserved "scope_catalog_revision";
+  app_center.v1.application_version.ApplicationScopeValidation scope_validation = 14;
   string preflight_policy_version = 9;
   string submitted_by = 10;
   google.protobuf.Timestamp submitted_at = 11;
@@ -101,7 +103,9 @@ message ApplicationReviewDecision {
 }
 
 message ApplicationReviewApprovalValidation {
-  int64 scope_catalog_revision = 1;
+  reserved 1;
+  reserved "scope_catalog_revision";
+  app_center.v1.application_version.ApplicationScopeValidation scope_validation = 4;
   string preflight_policy_version = 2;
   repeated ScriptApprovalFact script_approvals = 3;
 }

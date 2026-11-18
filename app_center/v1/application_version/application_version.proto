@@ -51,6 +51,22 @@ service ApplicationVersion {
   }
 }
 
+// One observation for each declared scope. A local script proof at submission
+// has no Auth revision, since the source may still be synchronizing.
+message ApplicationScopeValidation {
+  repeated ApplicationScopeValidationItem items = 1;
+}
+
+message ApplicationScopeValidationItem {
+  string name = 1;
+  optional int64 revision = 2;
+  bool requestable = 3;
+  bool available = 4;
+  bool local_script_proof = 5;
+  optional int64 source_revision = 6;
+  optional string source_digest = 7;
+}
+
 message ApplicationScopeDeclarations {
   repeated ApplicationScopeDeclaration required = 1;
   repeated ApplicationScopeDeclaration optional = 2;

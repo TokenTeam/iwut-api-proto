@@ -73,6 +73,74 @@ func (ScriptRuntimeMode) EnumDescriptor() ([]byte, []int) {
 	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{0}
 }
 
+type GetScriptExecutionContentRequest struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	ApplicationId        string                 `protobuf:"bytes,1,opt,name=application_id,json=applicationId,proto3" json:"application_id,omitempty"`
+	ApplicationVersionId string                 `protobuf:"bytes,2,opt,name=application_version_id,json=applicationVersionId,proto3" json:"application_version_id,omitempty"`
+	ResourceId           string                 `protobuf:"bytes,3,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	VersionId            string                 `protobuf:"bytes,4,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *GetScriptExecutionContentRequest) Reset() {
+	*x = GetScriptExecutionContentRequest{}
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetScriptExecutionContentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetScriptExecutionContentRequest) ProtoMessage() {}
+
+func (x *GetScriptExecutionContentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetScriptExecutionContentRequest.ProtoReflect.Descriptor instead.
+func (*GetScriptExecutionContentRequest) Descriptor() ([]byte, []int) {
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetScriptExecutionContentRequest) GetApplicationId() string {
+	if x != nil {
+		return x.ApplicationId
+	}
+	return ""
+}
+
+func (x *GetScriptExecutionContentRequest) GetApplicationVersionId() string {
+	if x != nil {
+		return x.ApplicationVersionId
+	}
+	return ""
+}
+
+func (x *GetScriptExecutionContentRequest) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *GetScriptExecutionContentRequest) GetVersionId() string {
+	if x != nil {
+		return x.VersionId
+	}
+	return ""
+}
+
 type ScriptRuntimeQuery struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Mode             ScriptRuntimeMode      `protobuf:"varint,1,opt,name=mode,proto3,enum=app_center.v1.script_distribution.ScriptRuntimeMode" json:"mode,omitempty"`
@@ -84,7 +152,7 @@ type ScriptRuntimeQuery struct {
 
 func (x *ScriptRuntimeQuery) Reset() {
 	*x = ScriptRuntimeQuery{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[0]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -96,7 +164,7 @@ func (x *ScriptRuntimeQuery) String() string {
 func (*ScriptRuntimeQuery) ProtoMessage() {}
 
 func (x *ScriptRuntimeQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[0]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -109,7 +177,7 @@ func (x *ScriptRuntimeQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScriptRuntimeQuery.ProtoReflect.Descriptor instead.
 func (*ScriptRuntimeQuery) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{0}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ScriptRuntimeQuery) GetMode() ScriptRuntimeMode {
@@ -146,7 +214,7 @@ type ScriptDescriptor struct {
 
 func (x *ScriptDescriptor) Reset() {
 	*x = ScriptDescriptor{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[1]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -158,7 +226,7 @@ func (x *ScriptDescriptor) String() string {
 func (*ScriptDescriptor) ProtoMessage() {}
 
 func (x *ScriptDescriptor) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[1]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -171,7 +239,7 @@ func (x *ScriptDescriptor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScriptDescriptor.ProtoReflect.Descriptor instead.
 func (*ScriptDescriptor) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{1}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *ScriptDescriptor) GetResourceId() string {
@@ -222,7 +290,7 @@ type PublishedScriptHead struct {
 
 func (x *PublishedScriptHead) Reset() {
 	*x = PublishedScriptHead{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[2]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -234,7 +302,7 @@ func (x *PublishedScriptHead) String() string {
 func (*PublishedScriptHead) ProtoMessage() {}
 
 func (x *PublishedScriptHead) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[2]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -247,7 +315,7 @@ func (x *PublishedScriptHead) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishedScriptHead.ProtoReflect.Descriptor instead.
 func (*PublishedScriptHead) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{2}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *PublishedScriptHead) GetVersionId() string {
@@ -297,7 +365,7 @@ type PublishedScriptItem struct {
 
 func (x *PublishedScriptItem) Reset() {
 	*x = PublishedScriptItem{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[3]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -309,7 +377,7 @@ func (x *PublishedScriptItem) String() string {
 func (*PublishedScriptItem) ProtoMessage() {}
 
 func (x *PublishedScriptItem) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[3]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -322,7 +390,7 @@ func (x *PublishedScriptItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishedScriptItem.ProtoReflect.Descriptor instead.
 func (*PublishedScriptItem) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{3}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PublishedScriptItem) GetResourceId() string {
@@ -363,7 +431,7 @@ type ListPublishedScriptsRequest struct {
 
 func (x *ListPublishedScriptsRequest) Reset() {
 	*x = ListPublishedScriptsRequest{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[4]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +443,7 @@ func (x *ListPublishedScriptsRequest) String() string {
 func (*ListPublishedScriptsRequest) ProtoMessage() {}
 
 func (x *ListPublishedScriptsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[4]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +456,7 @@ func (x *ListPublishedScriptsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPublishedScriptsRequest.ProtoReflect.Descriptor instead.
 func (*ListPublishedScriptsRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{4}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListPublishedScriptsRequest) GetLimit() int32 {
@@ -416,7 +484,7 @@ type PublishedScriptPage struct {
 
 func (x *PublishedScriptPage) Reset() {
 	*x = PublishedScriptPage{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[5]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -428,7 +496,7 @@ func (x *PublishedScriptPage) String() string {
 func (*PublishedScriptPage) ProtoMessage() {}
 
 func (x *PublishedScriptPage) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[5]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -441,7 +509,7 @@ func (x *PublishedScriptPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishedScriptPage.ProtoReflect.Descriptor instead.
 func (*PublishedScriptPage) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{5}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *PublishedScriptPage) GetItems() []*PublishedScriptItem {
@@ -476,7 +544,7 @@ type GetPublishedScriptContentRequest struct {
 
 func (x *GetPublishedScriptContentRequest) Reset() {
 	*x = GetPublishedScriptContentRequest{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[6]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -488,7 +556,7 @@ func (x *GetPublishedScriptContentRequest) String() string {
 func (*GetPublishedScriptContentRequest) ProtoMessage() {}
 
 func (x *GetPublishedScriptContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[6]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -501,7 +569,7 @@ func (x *GetPublishedScriptContentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublishedScriptContentRequest.ProtoReflect.Descriptor instead.
 func (*GetPublishedScriptContentRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{6}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetPublishedScriptContentRequest) GetResourceId() string {
@@ -542,7 +610,7 @@ type ScriptContent struct {
 
 func (x *ScriptContent) Reset() {
 	*x = ScriptContent{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[7]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -554,7 +622,7 @@ func (x *ScriptContent) String() string {
 func (*ScriptContent) ProtoMessage() {}
 
 func (x *ScriptContent) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[7]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -567,7 +635,7 @@ func (x *ScriptContent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScriptContent.ProtoReflect.Descriptor instead.
 func (*ScriptContent) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{7}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ScriptContent) GetResourceId() string {
@@ -630,7 +698,7 @@ type ResolveApplicationScriptManifestRequest struct {
 
 func (x *ResolveApplicationScriptManifestRequest) Reset() {
 	*x = ResolveApplicationScriptManifestRequest{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[8]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -642,7 +710,7 @@ func (x *ResolveApplicationScriptManifestRequest) String() string {
 func (*ResolveApplicationScriptManifestRequest) ProtoMessage() {}
 
 func (x *ResolveApplicationScriptManifestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[8]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -655,7 +723,7 @@ func (x *ResolveApplicationScriptManifestRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ResolveApplicationScriptManifestRequest.ProtoReflect.Descriptor instead.
 func (*ResolveApplicationScriptManifestRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{8}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ResolveApplicationScriptManifestRequest) GetApplicationId() string {
@@ -688,7 +756,7 @@ type ResolveApplicationScriptManifestInput struct {
 
 func (x *ResolveApplicationScriptManifestInput) Reset() {
 	*x = ResolveApplicationScriptManifestInput{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[9]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -700,7 +768,7 @@ func (x *ResolveApplicationScriptManifestInput) String() string {
 func (*ResolveApplicationScriptManifestInput) ProtoMessage() {}
 
 func (x *ResolveApplicationScriptManifestInput) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[9]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -713,7 +781,7 @@ func (x *ResolveApplicationScriptManifestInput) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ResolveApplicationScriptManifestInput.ProtoReflect.Descriptor instead.
 func (*ResolveApplicationScriptManifestInput) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{9}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ResolveApplicationScriptManifestInput) GetRuntime() *ScriptRuntimeQuery {
@@ -739,7 +807,7 @@ type ApplicationScriptManifest struct {
 
 func (x *ApplicationScriptManifest) Reset() {
 	*x = ApplicationScriptManifest{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[10]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -751,7 +819,7 @@ func (x *ApplicationScriptManifest) String() string {
 func (*ApplicationScriptManifest) ProtoMessage() {}
 
 func (x *ApplicationScriptManifest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[10]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -764,7 +832,7 @@ func (x *ApplicationScriptManifest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationScriptManifest.ProtoReflect.Descriptor instead.
 func (*ApplicationScriptManifest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{10}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ApplicationScriptManifest) GetApplicationId() string {
@@ -828,7 +896,7 @@ type GetApplicationScriptContentRequest struct {
 
 func (x *GetApplicationScriptContentRequest) Reset() {
 	*x = GetApplicationScriptContentRequest{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[11]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -840,7 +908,7 @@ func (x *GetApplicationScriptContentRequest) String() string {
 func (*GetApplicationScriptContentRequest) ProtoMessage() {}
 
 func (x *GetApplicationScriptContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[11]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -853,7 +921,7 @@ func (x *GetApplicationScriptContentRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetApplicationScriptContentRequest.ProtoReflect.Descriptor instead.
 func (*GetApplicationScriptContentRequest) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{11}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetApplicationScriptContentRequest) GetApplicationId() string {
@@ -894,7 +962,7 @@ type GetApplicationScriptContentInput struct {
 
 func (x *GetApplicationScriptContentInput) Reset() {
 	*x = GetApplicationScriptContentInput{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[12]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -906,7 +974,7 @@ func (x *GetApplicationScriptContentInput) String() string {
 func (*GetApplicationScriptContentInput) ProtoMessage() {}
 
 func (x *GetApplicationScriptContentInput) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[12]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -919,7 +987,7 @@ func (x *GetApplicationScriptContentInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetApplicationScriptContentInput.ProtoReflect.Descriptor instead.
 func (*GetApplicationScriptContentInput) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{12}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetApplicationScriptContentInput) GetRuntime() *ScriptRuntimeQuery {
@@ -956,7 +1024,7 @@ type ApplicationScriptContent struct {
 
 func (x *ApplicationScriptContent) Reset() {
 	*x = ApplicationScriptContent{}
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[13]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -968,7 +1036,7 @@ func (x *ApplicationScriptContent) String() string {
 func (*ApplicationScriptContent) ProtoMessage() {}
 
 func (x *ApplicationScriptContent) ProtoReflect() protoreflect.Message {
-	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[13]
+	mi := &file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -981,7 +1049,7 @@ func (x *ApplicationScriptContent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplicationScriptContent.ProtoReflect.Descriptor instead.
 func (*ApplicationScriptContent) Descriptor() ([]byte, []int) {
-	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{13}
+	return file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ApplicationScriptContent) GetApplicationId() string {
@@ -1072,7 +1140,14 @@ var File_app_center_v1_script_distribution_script_distribution_proto protoreflec
 
 const file_app_center_v1_script_distribution_script_distribution_proto_rawDesc = "" +
 	"\n" +
-	";app_center/v1/script_distribution/script_distribution.proto\x12!app_center.v1.script_distribution\x1a9app_center/v1/runtime_resolution/runtime_resolution.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb8\x01\n" +
+	";app_center/v1/script_distribution/script_distribution.proto\x12!app_center.v1.script_distribution\x1a9app_center/v1/runtime_resolution/runtime_resolution.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbf\x01\n" +
+	" GetScriptExecutionContentRequest\x12%\n" +
+	"\x0eapplication_id\x18\x01 \x01(\tR\rapplicationId\x124\n" +
+	"\x16application_version_id\x18\x02 \x01(\tR\x14applicationVersionId\x12\x1f\n" +
+	"\vresource_id\x18\x03 \x01(\tR\n" +
+	"resourceId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x04 \x01(\tR\tversionId\"\xb8\x01\n" +
 	"\x12ScriptRuntimeQuery\x12H\n" +
 	"\x04mode\x18\x01 \x01(\x0e24.app_center.v1.script_distribution.ScriptRuntimeModeR\x04mode\x12+\n" +
 	"\x12host_rpc_api_major\x18\x02 \x01(\x05R\x0fhostRpcApiMajor\x12+\n" +
@@ -1173,7 +1248,9 @@ const file_app_center_v1_script_distribution_script_distribution_proto_rawDesc =
 	"\x14ListPublishedScripts\x12>.app_center.v1.script_distribution.ListPublishedScriptsRequest\x1a6.app_center.v1.script_distribution.PublishedScriptPage\"\x13\x82\xd3\xe4\x93\x02\r\x12\v/v1/scripts\x12\xd3\x01\n" +
 	"\x19GetPublishedScriptContent\x12C.app_center.v1.script_distribution.GetPublishedScriptContentRequest\x1a0.app_center.v1.script_distribution.ScriptContent\"?\x82\xd3\xe4\x93\x029\x127/v1/scripts/{resource_id}/versions/{version_id}/content\x12\x90\x02\n" +
 	" ResolveApplicationScriptManifest\x12J.app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest\x1a<.app_center.v1.script_distribution.ApplicationScriptManifest\"b\x82\xd3\xe4\x93\x02\\:\x05query\"S/v1/applications/{application_id}/versions/{application_version_id}/scripts:resolve\x12\x9c\x02\n" +
-	"\x1bGetApplicationScriptContent\x12E.app_center.v1.script_distribution.GetApplicationScriptContentRequest\x1a;.app_center.v1.script_distribution.ApplicationScriptContent\"y\x82\xd3\xe4\x93\x02s:\x05query\"j/v1/applications/{application_id}/versions/{application_version_id}/scripts/{script_version_id}:getContentBaZ_github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_distribution;scriptdistributionb\x06proto3"
+	"\x1bGetApplicationScriptContent\x12E.app_center.v1.script_distribution.GetApplicationScriptContentRequest\x1a;.app_center.v1.script_distribution.ApplicationScriptContent\"y\x82\xd3\xe4\x93\x02s:\x05query\"j/v1/applications/{application_id}/versions/{application_version_id}/scripts/{script_version_id}:getContent2\xb8\x01\n" +
+	"\x16ScriptExecutionService\x12\x9d\x01\n" +
+	"\x19GetScriptExecutionContent\x12C.app_center.v1.script_distribution.GetScriptExecutionContentRequest\x1a;.app_center.v1.script_distribution.ApplicationScriptContentBaZ_github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_distribution;scriptdistributionb\x06proto3"
 
 var (
 	file_app_center_v1_script_distribution_script_distribution_proto_rawDescOnce sync.Once
@@ -1188,51 +1265,54 @@ func file_app_center_v1_script_distribution_script_distribution_proto_rawDescGZI
 }
 
 var file_app_center_v1_script_distribution_script_distribution_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_app_center_v1_script_distribution_script_distribution_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_app_center_v1_script_distribution_script_distribution_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_app_center_v1_script_distribution_script_distribution_proto_goTypes = []any{
 	(ScriptRuntimeMode)(0),                          // 0: app_center.v1.script_distribution.ScriptRuntimeMode
-	(*ScriptRuntimeQuery)(nil),                      // 1: app_center.v1.script_distribution.ScriptRuntimeQuery
-	(*ScriptDescriptor)(nil),                        // 2: app_center.v1.script_distribution.ScriptDescriptor
-	(*PublishedScriptHead)(nil),                     // 3: app_center.v1.script_distribution.PublishedScriptHead
-	(*PublishedScriptItem)(nil),                     // 4: app_center.v1.script_distribution.PublishedScriptItem
-	(*ListPublishedScriptsRequest)(nil),             // 5: app_center.v1.script_distribution.ListPublishedScriptsRequest
-	(*PublishedScriptPage)(nil),                     // 6: app_center.v1.script_distribution.PublishedScriptPage
-	(*GetPublishedScriptContentRequest)(nil),        // 7: app_center.v1.script_distribution.GetPublishedScriptContentRequest
-	(*ScriptContent)(nil),                           // 8: app_center.v1.script_distribution.ScriptContent
-	(*ResolveApplicationScriptManifestRequest)(nil), // 9: app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest
-	(*ResolveApplicationScriptManifestInput)(nil),   // 10: app_center.v1.script_distribution.ResolveApplicationScriptManifestInput
-	(*ApplicationScriptManifest)(nil),               // 11: app_center.v1.script_distribution.ApplicationScriptManifest
-	(*GetApplicationScriptContentRequest)(nil),      // 12: app_center.v1.script_distribution.GetApplicationScriptContentRequest
-	(*GetApplicationScriptContentInput)(nil),        // 13: app_center.v1.script_distribution.GetApplicationScriptContentInput
-	(*ApplicationScriptContent)(nil),                // 14: app_center.v1.script_distribution.ApplicationScriptContent
-	(*timestamppb.Timestamp)(nil),                   // 15: google.protobuf.Timestamp
-	(runtime_resolution.LaunchChannel)(0),           // 16: app_center.v1.runtime_resolution.LaunchChannel
+	(*GetScriptExecutionContentRequest)(nil),        // 1: app_center.v1.script_distribution.GetScriptExecutionContentRequest
+	(*ScriptRuntimeQuery)(nil),                      // 2: app_center.v1.script_distribution.ScriptRuntimeQuery
+	(*ScriptDescriptor)(nil),                        // 3: app_center.v1.script_distribution.ScriptDescriptor
+	(*PublishedScriptHead)(nil),                     // 4: app_center.v1.script_distribution.PublishedScriptHead
+	(*PublishedScriptItem)(nil),                     // 5: app_center.v1.script_distribution.PublishedScriptItem
+	(*ListPublishedScriptsRequest)(nil),             // 6: app_center.v1.script_distribution.ListPublishedScriptsRequest
+	(*PublishedScriptPage)(nil),                     // 7: app_center.v1.script_distribution.PublishedScriptPage
+	(*GetPublishedScriptContentRequest)(nil),        // 8: app_center.v1.script_distribution.GetPublishedScriptContentRequest
+	(*ScriptContent)(nil),                           // 9: app_center.v1.script_distribution.ScriptContent
+	(*ResolveApplicationScriptManifestRequest)(nil), // 10: app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest
+	(*ResolveApplicationScriptManifestInput)(nil),   // 11: app_center.v1.script_distribution.ResolveApplicationScriptManifestInput
+	(*ApplicationScriptManifest)(nil),               // 12: app_center.v1.script_distribution.ApplicationScriptManifest
+	(*GetApplicationScriptContentRequest)(nil),      // 13: app_center.v1.script_distribution.GetApplicationScriptContentRequest
+	(*GetApplicationScriptContentInput)(nil),        // 14: app_center.v1.script_distribution.GetApplicationScriptContentInput
+	(*ApplicationScriptContent)(nil),                // 15: app_center.v1.script_distribution.ApplicationScriptContent
+	(*timestamppb.Timestamp)(nil),                   // 16: google.protobuf.Timestamp
+	(runtime_resolution.LaunchChannel)(0),           // 17: app_center.v1.runtime_resolution.LaunchChannel
 }
 var file_app_center_v1_script_distribution_script_distribution_proto_depIdxs = []int32{
 	0,  // 0: app_center.v1.script_distribution.ScriptRuntimeQuery.mode:type_name -> app_center.v1.script_distribution.ScriptRuntimeMode
-	3,  // 1: app_center.v1.script_distribution.PublishedScriptItem.head:type_name -> app_center.v1.script_distribution.PublishedScriptHead
-	4,  // 2: app_center.v1.script_distribution.PublishedScriptPage.items:type_name -> app_center.v1.script_distribution.PublishedScriptItem
-	15, // 3: app_center.v1.script_distribution.PublishedScriptPage.as_of:type_name -> google.protobuf.Timestamp
-	15, // 4: app_center.v1.script_distribution.ScriptContent.as_of:type_name -> google.protobuf.Timestamp
-	10, // 5: app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest.query:type_name -> app_center.v1.script_distribution.ResolveApplicationScriptManifestInput
-	1,  // 6: app_center.v1.script_distribution.ResolveApplicationScriptManifestInput.runtime:type_name -> app_center.v1.script_distribution.ScriptRuntimeQuery
-	16, // 7: app_center.v1.script_distribution.ApplicationScriptManifest.channel:type_name -> app_center.v1.runtime_resolution.LaunchChannel
-	2,  // 8: app_center.v1.script_distribution.ApplicationScriptManifest.scripts:type_name -> app_center.v1.script_distribution.ScriptDescriptor
-	15, // 9: app_center.v1.script_distribution.ApplicationScriptManifest.as_of:type_name -> google.protobuf.Timestamp
-	13, // 10: app_center.v1.script_distribution.GetApplicationScriptContentRequest.query:type_name -> app_center.v1.script_distribution.GetApplicationScriptContentInput
-	1,  // 11: app_center.v1.script_distribution.GetApplicationScriptContentInput.runtime:type_name -> app_center.v1.script_distribution.ScriptRuntimeQuery
-	16, // 12: app_center.v1.script_distribution.ApplicationScriptContent.channel:type_name -> app_center.v1.runtime_resolution.LaunchChannel
-	15, // 13: app_center.v1.script_distribution.ApplicationScriptContent.as_of:type_name -> google.protobuf.Timestamp
-	5,  // 14: app_center.v1.script_distribution.ScriptDistributionService.ListPublishedScripts:input_type -> app_center.v1.script_distribution.ListPublishedScriptsRequest
-	7,  // 15: app_center.v1.script_distribution.ScriptDistributionService.GetPublishedScriptContent:input_type -> app_center.v1.script_distribution.GetPublishedScriptContentRequest
-	9,  // 16: app_center.v1.script_distribution.ScriptDistributionService.ResolveApplicationScriptManifest:input_type -> app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest
-	12, // 17: app_center.v1.script_distribution.ScriptDistributionService.GetApplicationScriptContent:input_type -> app_center.v1.script_distribution.GetApplicationScriptContentRequest
-	6,  // 18: app_center.v1.script_distribution.ScriptDistributionService.ListPublishedScripts:output_type -> app_center.v1.script_distribution.PublishedScriptPage
-	8,  // 19: app_center.v1.script_distribution.ScriptDistributionService.GetPublishedScriptContent:output_type -> app_center.v1.script_distribution.ScriptContent
-	11, // 20: app_center.v1.script_distribution.ScriptDistributionService.ResolveApplicationScriptManifest:output_type -> app_center.v1.script_distribution.ApplicationScriptManifest
-	14, // 21: app_center.v1.script_distribution.ScriptDistributionService.GetApplicationScriptContent:output_type -> app_center.v1.script_distribution.ApplicationScriptContent
-	18, // [18:22] is the sub-list for method output_type
-	14, // [14:18] is the sub-list for method input_type
+	4,  // 1: app_center.v1.script_distribution.PublishedScriptItem.head:type_name -> app_center.v1.script_distribution.PublishedScriptHead
+	5,  // 2: app_center.v1.script_distribution.PublishedScriptPage.items:type_name -> app_center.v1.script_distribution.PublishedScriptItem
+	16, // 3: app_center.v1.script_distribution.PublishedScriptPage.as_of:type_name -> google.protobuf.Timestamp
+	16, // 4: app_center.v1.script_distribution.ScriptContent.as_of:type_name -> google.protobuf.Timestamp
+	11, // 5: app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest.query:type_name -> app_center.v1.script_distribution.ResolveApplicationScriptManifestInput
+	2,  // 6: app_center.v1.script_distribution.ResolveApplicationScriptManifestInput.runtime:type_name -> app_center.v1.script_distribution.ScriptRuntimeQuery
+	17, // 7: app_center.v1.script_distribution.ApplicationScriptManifest.channel:type_name -> app_center.v1.runtime_resolution.LaunchChannel
+	3,  // 8: app_center.v1.script_distribution.ApplicationScriptManifest.scripts:type_name -> app_center.v1.script_distribution.ScriptDescriptor
+	16, // 9: app_center.v1.script_distribution.ApplicationScriptManifest.as_of:type_name -> google.protobuf.Timestamp
+	14, // 10: app_center.v1.script_distribution.GetApplicationScriptContentRequest.query:type_name -> app_center.v1.script_distribution.GetApplicationScriptContentInput
+	2,  // 11: app_center.v1.script_distribution.GetApplicationScriptContentInput.runtime:type_name -> app_center.v1.script_distribution.ScriptRuntimeQuery
+	17, // 12: app_center.v1.script_distribution.ApplicationScriptContent.channel:type_name -> app_center.v1.runtime_resolution.LaunchChannel
+	16, // 13: app_center.v1.script_distribution.ApplicationScriptContent.as_of:type_name -> google.protobuf.Timestamp
+	6,  // 14: app_center.v1.script_distribution.ScriptDistributionService.ListPublishedScripts:input_type -> app_center.v1.script_distribution.ListPublishedScriptsRequest
+	8,  // 15: app_center.v1.script_distribution.ScriptDistributionService.GetPublishedScriptContent:input_type -> app_center.v1.script_distribution.GetPublishedScriptContentRequest
+	10, // 16: app_center.v1.script_distribution.ScriptDistributionService.ResolveApplicationScriptManifest:input_type -> app_center.v1.script_distribution.ResolveApplicationScriptManifestRequest
+	13, // 17: app_center.v1.script_distribution.ScriptDistributionService.GetApplicationScriptContent:input_type -> app_center.v1.script_distribution.GetApplicationScriptContentRequest
+	1,  // 18: app_center.v1.script_distribution.ScriptExecutionService.GetScriptExecutionContent:input_type -> app_center.v1.script_distribution.GetScriptExecutionContentRequest
+	7,  // 19: app_center.v1.script_distribution.ScriptDistributionService.ListPublishedScripts:output_type -> app_center.v1.script_distribution.PublishedScriptPage
+	9,  // 20: app_center.v1.script_distribution.ScriptDistributionService.GetPublishedScriptContent:output_type -> app_center.v1.script_distribution.ScriptContent
+	12, // 21: app_center.v1.script_distribution.ScriptDistributionService.ResolveApplicationScriptManifest:output_type -> app_center.v1.script_distribution.ApplicationScriptManifest
+	15, // 22: app_center.v1.script_distribution.ScriptDistributionService.GetApplicationScriptContent:output_type -> app_center.v1.script_distribution.ApplicationScriptContent
+	15, // 23: app_center.v1.script_distribution.ScriptExecutionService.GetScriptExecutionContent:output_type -> app_center.v1.script_distribution.ApplicationScriptContent
+	19, // [19:24] is the sub-list for method output_type
+	14, // [14:19] is the sub-list for method input_type
 	14, // [14:14] is the sub-list for extension type_name
 	14, // [14:14] is the sub-list for extension extendee
 	0,  // [0:14] is the sub-list for field type_name
@@ -1243,16 +1323,16 @@ func file_app_center_v1_script_distribution_script_distribution_proto_init() {
 	if File_app_center_v1_script_distribution_script_distribution_proto != nil {
 		return
 	}
-	file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[4].OneofWrappers = []any{}
+	file_app_center_v1_script_distribution_script_distribution_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_center_v1_script_distribution_script_distribution_proto_rawDesc), len(file_app_center_v1_script_distribution_script_distribution_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   14,
+			NumMessages:   15,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_app_center_v1_script_distribution_script_distribution_proto_goTypes,
 		DependencyIndexes: file_app_center_v1_script_distribution_script_distribution_proto_depIdxs,

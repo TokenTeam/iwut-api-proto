@@ -242,3 +242,110 @@ var ScriptDistributionService_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "app_center/v1/script_distribution/script_distribution.proto",
 }
+
+const (
+	ScriptExecutionService_GetScriptExecutionContent_FullMethodName = "/app_center.v1.script_distribution.ScriptExecutionService/GetScriptExecutionContent"
+)
+
+// ScriptExecutionServiceClient is the client API for ScriptExecutionService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Native-only resource consumer for Auth's dedicated script execution proof.
+type ScriptExecutionServiceClient interface {
+	GetScriptExecutionContent(ctx context.Context, in *GetScriptExecutionContentRequest, opts ...grpc.CallOption) (*ApplicationScriptContent, error)
+}
+
+type scriptExecutionServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewScriptExecutionServiceClient(cc grpc.ClientConnInterface) ScriptExecutionServiceClient {
+	return &scriptExecutionServiceClient{cc}
+}
+
+func (c *scriptExecutionServiceClient) GetScriptExecutionContent(ctx context.Context, in *GetScriptExecutionContentRequest, opts ...grpc.CallOption) (*ApplicationScriptContent, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApplicationScriptContent)
+	err := c.cc.Invoke(ctx, ScriptExecutionService_GetScriptExecutionContent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// ScriptExecutionServiceServer is the server API for ScriptExecutionService service.
+// All implementations must embed UnimplementedScriptExecutionServiceServer
+// for forward compatibility.
+//
+// Native-only resource consumer for Auth's dedicated script execution proof.
+type ScriptExecutionServiceServer interface {
+	GetScriptExecutionContent(context.Context, *GetScriptExecutionContentRequest) (*ApplicationScriptContent, error)
+	mustEmbedUnimplementedScriptExecutionServiceServer()
+}
+
+// UnimplementedScriptExecutionServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedScriptExecutionServiceServer struct{}
+
+func (UnimplementedScriptExecutionServiceServer) GetScriptExecutionContent(context.Context, *GetScriptExecutionContentRequest) (*ApplicationScriptContent, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetScriptExecutionContent not implemented")
+}
+func (UnimplementedScriptExecutionServiceServer) mustEmbedUnimplementedScriptExecutionServiceServer() {
+}
+func (UnimplementedScriptExecutionServiceServer) testEmbeddedByValue() {}
+
+// UnsafeScriptExecutionServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ScriptExecutionServiceServer will
+// result in compilation errors.
+type UnsafeScriptExecutionServiceServer interface {
+	mustEmbedUnimplementedScriptExecutionServiceServer()
+}
+
+func RegisterScriptExecutionServiceServer(s grpc.ServiceRegistrar, srv ScriptExecutionServiceServer) {
+	// If the following call panics, it indicates UnimplementedScriptExecutionServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&ScriptExecutionService_ServiceDesc, srv)
+}
+
+func _ScriptExecutionService_GetScriptExecutionContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetScriptExecutionContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ScriptExecutionServiceServer).GetScriptExecutionContent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ScriptExecutionService_GetScriptExecutionContent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ScriptExecutionServiceServer).GetScriptExecutionContent(ctx, req.(*GetScriptExecutionContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// ScriptExecutionService_ServiceDesc is the grpc.ServiceDesc for ScriptExecutionService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var ScriptExecutionService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "app_center.v1.script_distribution.ScriptExecutionService",
+	HandlerType: (*ScriptExecutionServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetScriptExecutionContent",
+			Handler:    _ScriptExecutionService_GetScriptExecutionContent_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "app_center/v1/script_distribution/script_distribution.proto",
+}

@@ -32,6 +32,18 @@ service ScriptDistributionService {
   }
 }
 
+// Native-only resource consumer for Auth's dedicated script execution proof.
+service ScriptExecutionService {
+  rpc GetScriptExecutionContent(GetScriptExecutionContentRequest) returns (ApplicationScriptContent);
+}
+
+message GetScriptExecutionContentRequest {
+  string application_id = 1;
+  string application_version_id = 2;
+  string resource_id = 3;
+  string version_id = 4;
+}
+
 enum ScriptRuntimeMode {
   SCRIPT_RUNTIME_MODE_UNSPECIFIED = 0;
   SCRIPT_RUNTIME_MODE_PURE_TEST = 1;

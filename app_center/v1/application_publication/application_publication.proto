@@ -3,6 +3,7 @@ syntax = "proto3";
 package app_center.v1.application_publication;
 
 import "google/api/annotations.proto";
+import "app_center/v1/application_version/application_version.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/application_publication;applicationpublication";
@@ -163,7 +164,9 @@ message ApplicationPublicationHistoryResource {
   optional string previous_version_id = 7;
   optional string new_version_id = 8;
   optional string approved_review_id = 9;
-  optional int64 scope_catalog_revision = 10;
+  reserved 10;
+  reserved "scope_catalog_revision";
+  app_center.v1.application_version.ApplicationScopeValidation scope_validation = 17;
   optional string preflight_policy_version = 11;
   string changed_by = 12;
   google.protobuf.Timestamp changed_at = 13;

@@ -34,6 +34,9 @@ message RuntimeScriptBinding {
   int64 byte_length = 6;
   int64 source_revision = 7;
   string target_digest = 8;
+  // Optional declaration whose exact approved and published proof is intact,
+  // but which cannot execute now. Source confirmation fields are empty.
+  bool unavailable = 9;
 }
 
 message ScopeSource {

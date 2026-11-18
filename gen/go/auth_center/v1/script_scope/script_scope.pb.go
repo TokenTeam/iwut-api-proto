@@ -216,8 +216,11 @@ type RuntimeScriptBinding struct {
 	ByteLength     int64                  `protobuf:"varint,6,opt,name=byte_length,json=byteLength,proto3" json:"byte_length,omitempty"`
 	SourceRevision int64                  `protobuf:"varint,7,opt,name=source_revision,json=sourceRevision,proto3" json:"source_revision,omitempty"`
 	TargetDigest   string                 `protobuf:"bytes,8,opt,name=target_digest,json=targetDigest,proto3" json:"target_digest,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Optional declaration whose exact approved and published proof is intact,
+	// but which cannot execute now. Source confirmation fields are empty.
+	Unavailable   bool `protobuf:"varint,9,opt,name=unavailable,proto3" json:"unavailable,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RuntimeScriptBinding) Reset() {
@@ -304,6 +307,13 @@ func (x *RuntimeScriptBinding) GetTargetDigest() string {
 		return x.TargetDigest
 	}
 	return ""
+}
+
+func (x *RuntimeScriptBinding) GetUnavailable() bool {
+	if x != nil {
+		return x.Unavailable
+	}
+	return false
 }
 
 type ScopeSource struct {
@@ -517,7 +527,7 @@ const file_auth_center_v1_script_scope_script_scope_proto_rawDesc = "" +
 	"scope_name\x18\x01 \x01(\tR\tscopeName\x12K\n" +
 	"\fresource_ref\x18\x02 \x01(\v2(.auth_center.v1.script_scope.ResourceRefR\vresourceRef\x12%\n" +
 	"\x0econtent_format\x18\x03 \x01(\tR\rcontentFormat\x12\x16\n" +
-	"\x06digest\x18\x04 \x01(\tR\x06digest\"\xcf\x02\n" +
+	"\x06digest\x18\x04 \x01(\tR\x06digest\"\xf1\x02\n" +
 	"\x14RuntimeScriptBinding\x12\x1d\n" +
 	"\n" +
 	"scope_name\x18\x01 \x01(\tR\tscopeName\x12K\n" +
@@ -529,7 +539,8 @@ const file_auth_center_v1_script_scope_script_scope_proto_rawDesc = "" +
 	"\vbyte_length\x18\x06 \x01(\x03R\n" +
 	"byteLength\x12'\n" +
 	"\x0fsource_revision\x18\a \x01(\x03R\x0esourceRevision\x12#\n" +
-	"\rtarget_digest\x18\b \x01(\tR\ftargetDigest\"\x99\x02\n" +
+	"\rtarget_digest\x18\b \x01(\tR\ftargetDigest\x12 \n" +
+	"\vunavailable\x18\t \x01(\bR\vunavailable\"\x99\x02\n" +
 	"\vScopeSource\x12\x1d\n" +
 	"\n" +
 	"service_id\x18\x01 \x01(\tR\tserviceId\x12'\n" +
