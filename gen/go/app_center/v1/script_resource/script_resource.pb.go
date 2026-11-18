@@ -22,6 +22,119 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ScriptScopeSyncStatus int32
+
+const (
+	ScriptScopeSyncStatus_SCRIPT_SCOPE_SYNC_STATUS_UNSPECIFIED ScriptScopeSyncStatus = 0
+	ScriptScopeSyncStatus_SCRIPT_SCOPE_SYNC_STATUS_PENDING     ScriptScopeSyncStatus = 1
+	ScriptScopeSyncStatus_SCRIPT_SCOPE_SYNC_STATUS_CONFIRMED   ScriptScopeSyncStatus = 2
+	ScriptScopeSyncStatus_SCRIPT_SCOPE_SYNC_STATUS_BLOCKED     ScriptScopeSyncStatus = 3
+)
+
+// Enum value maps for ScriptScopeSyncStatus.
+var (
+	ScriptScopeSyncStatus_name = map[int32]string{
+		0: "SCRIPT_SCOPE_SYNC_STATUS_UNSPECIFIED",
+		1: "SCRIPT_SCOPE_SYNC_STATUS_PENDING",
+		2: "SCRIPT_SCOPE_SYNC_STATUS_CONFIRMED",
+		3: "SCRIPT_SCOPE_SYNC_STATUS_BLOCKED",
+	}
+	ScriptScopeSyncStatus_value = map[string]int32{
+		"SCRIPT_SCOPE_SYNC_STATUS_UNSPECIFIED": 0,
+		"SCRIPT_SCOPE_SYNC_STATUS_PENDING":     1,
+		"SCRIPT_SCOPE_SYNC_STATUS_CONFIRMED":   2,
+		"SCRIPT_SCOPE_SYNC_STATUS_BLOCKED":     3,
+	}
+)
+
+func (x ScriptScopeSyncStatus) Enum() *ScriptScopeSyncStatus {
+	p := new(ScriptScopeSyncStatus)
+	*p = x
+	return p
+}
+
+func (x ScriptScopeSyncStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ScriptScopeSyncStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_app_center_v1_script_resource_script_resource_proto_enumTypes[0].Descriptor()
+}
+
+func (ScriptScopeSyncStatus) Type() protoreflect.EnumType {
+	return &file_app_center_v1_script_resource_script_resource_proto_enumTypes[0]
+}
+
+func (x ScriptScopeSyncStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ScriptScopeSyncStatus.Descriptor instead.
+func (ScriptScopeSyncStatus) EnumDescriptor() ([]byte, []int) {
+	return file_app_center_v1_script_resource_script_resource_proto_rawDescGZIP(), []int{0}
+}
+
+type ScriptScopeGateReason int32
+
+const (
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_UNSPECIFIED            ScriptScopeGateReason = 0
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_READY                  ScriptScopeGateReason = 1
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_NOT_READY              ScriptScopeGateReason = 2
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_DISTRIBUTION_SUSPENDED ScriptScopeGateReason = 3
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_NOT_PUBLISHED          ScriptScopeGateReason = 4
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_PLATFORM_DISABLED      ScriptScopeGateReason = 5
+	ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_AUTHORITY_UNAVAILABLE  ScriptScopeGateReason = 6
+)
+
+// Enum value maps for ScriptScopeGateReason.
+var (
+	ScriptScopeGateReason_name = map[int32]string{
+		0: "SCRIPT_SCOPE_GATE_REASON_UNSPECIFIED",
+		1: "SCRIPT_SCOPE_GATE_REASON_READY",
+		2: "SCRIPT_SCOPE_GATE_REASON_NOT_READY",
+		3: "SCRIPT_SCOPE_GATE_REASON_DISTRIBUTION_SUSPENDED",
+		4: "SCRIPT_SCOPE_GATE_REASON_NOT_PUBLISHED",
+		5: "SCRIPT_SCOPE_GATE_REASON_PLATFORM_DISABLED",
+		6: "SCRIPT_SCOPE_GATE_REASON_AUTHORITY_UNAVAILABLE",
+	}
+	ScriptScopeGateReason_value = map[string]int32{
+		"SCRIPT_SCOPE_GATE_REASON_UNSPECIFIED":            0,
+		"SCRIPT_SCOPE_GATE_REASON_READY":                  1,
+		"SCRIPT_SCOPE_GATE_REASON_NOT_READY":              2,
+		"SCRIPT_SCOPE_GATE_REASON_DISTRIBUTION_SUSPENDED": 3,
+		"SCRIPT_SCOPE_GATE_REASON_NOT_PUBLISHED":          4,
+		"SCRIPT_SCOPE_GATE_REASON_PLATFORM_DISABLED":      5,
+		"SCRIPT_SCOPE_GATE_REASON_AUTHORITY_UNAVAILABLE":  6,
+	}
+)
+
+func (x ScriptScopeGateReason) Enum() *ScriptScopeGateReason {
+	p := new(ScriptScopeGateReason)
+	*p = x
+	return p
+}
+
+func (x ScriptScopeGateReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ScriptScopeGateReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_app_center_v1_script_resource_script_resource_proto_enumTypes[1].Descriptor()
+}
+
+func (ScriptScopeGateReason) Type() protoreflect.EnumType {
+	return &file_app_center_v1_script_resource_script_resource_proto_enumTypes[1]
+}
+
+func (x ScriptScopeGateReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ScriptScopeGateReason.Descriptor instead.
+func (ScriptScopeGateReason) EnumDescriptor() ([]byte, []int) {
+	return file_app_center_v1_script_resource_script_resource_proto_rawDescGZIP(), []int{1}
+}
+
 type CreateScriptResourceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -194,6 +307,7 @@ type ScriptResource struct {
 	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	ScopeSync     *ScriptScopeSync       `protobuf:"bytes,7,opt,name=scope_sync,json=scopeSync,proto3" json:"scope_sync,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -270,6 +384,110 @@ func (x *ScriptResource) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *ScriptResource) GetScopeSync() *ScriptScopeSync {
+	if x != nil {
+		return x.ScopeSync
+	}
+	return nil
+}
+
+// Current synchronization for the resource or exact content represented by
+// the enclosing record. Absence means no source has been created. This is
+// management evidence and does not convey user consent.
+type ScriptScopeSync struct {
+	state                   protoimpl.MessageState `protogen:"open.v1"`
+	ScopeName               string                 `protobuf:"bytes,1,opt,name=scope_name,json=scopeName,proto3" json:"scope_name,omitempty"`
+	SourceRevision          int64                  `protobuf:"varint,2,opt,name=source_revision,json=sourceRevision,proto3" json:"source_revision,omitempty"`
+	ConfirmedSourceRevision *int64                 `protobuf:"varint,3,opt,name=confirmed_source_revision,json=confirmedSourceRevision,proto3,oneof" json:"confirmed_source_revision,omitempty"`
+	SyncStatus              ScriptScopeSyncStatus  `protobuf:"varint,4,opt,name=sync_status,json=syncStatus,proto3,enum=app_center.v1.script_resource.ScriptScopeSyncStatus" json:"sync_status,omitempty"`
+	LastAttemptAt           *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=last_attempt_at,json=lastAttemptAt,proto3" json:"last_attempt_at,omitempty"`
+	FailureClass            *string                `protobuf:"bytes,6,opt,name=failure_class,json=failureClass,proto3,oneof" json:"failure_class,omitempty"`
+	// Resource projections only. READY and PLATFORM_DISABLED require a matching
+	// current Auth observation; a command ACK may leave the reason unspecified.
+	GateReason    ScriptScopeGateReason `protobuf:"varint,7,opt,name=gate_reason,json=gateReason,proto3,enum=app_center.v1.script_resource.ScriptScopeGateReason" json:"gate_reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScriptScopeSync) Reset() {
+	*x = ScriptScopeSync{}
+	mi := &file_app_center_v1_script_resource_script_resource_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScriptScopeSync) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScriptScopeSync) ProtoMessage() {}
+
+func (x *ScriptScopeSync) ProtoReflect() protoreflect.Message {
+	mi := &file_app_center_v1_script_resource_script_resource_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScriptScopeSync.ProtoReflect.Descriptor instead.
+func (*ScriptScopeSync) Descriptor() ([]byte, []int) {
+	return file_app_center_v1_script_resource_script_resource_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ScriptScopeSync) GetScopeName() string {
+	if x != nil {
+		return x.ScopeName
+	}
+	return ""
+}
+
+func (x *ScriptScopeSync) GetSourceRevision() int64 {
+	if x != nil {
+		return x.SourceRevision
+	}
+	return 0
+}
+
+func (x *ScriptScopeSync) GetConfirmedSourceRevision() int64 {
+	if x != nil && x.ConfirmedSourceRevision != nil {
+		return *x.ConfirmedSourceRevision
+	}
+	return 0
+}
+
+func (x *ScriptScopeSync) GetSyncStatus() ScriptScopeSyncStatus {
+	if x != nil {
+		return x.SyncStatus
+	}
+	return ScriptScopeSyncStatus_SCRIPT_SCOPE_SYNC_STATUS_UNSPECIFIED
+}
+
+func (x *ScriptScopeSync) GetLastAttemptAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastAttemptAt
+	}
+	return nil
+}
+
+func (x *ScriptScopeSync) GetFailureClass() string {
+	if x != nil && x.FailureClass != nil {
+		return *x.FailureClass
+	}
+	return ""
+}
+
+func (x *ScriptScopeSync) GetGateReason() ScriptScopeGateReason {
+	if x != nil {
+		return x.GateReason
+	}
+	return ScriptScopeGateReason_SCRIPT_SCOPE_GATE_REASON_UNSPECIFIED
+}
+
 var File_app_center_v1_script_resource_script_resource_proto protoreflect.FileDescriptor
 
 const file_app_center_v1_script_resource_script_resource_proto_rawDesc = "" +
@@ -284,7 +502,7 @@ const file_app_center_v1_script_resource_script_resource_proto_rawDesc = "" +
 	"$ReplaceScriptResourceMetadataCommand\x12+\n" +
 	"\x11expected_revision\x18\x01 \x01(\x03R\x10expectedRevision\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\apurpose\x18\x03 \x01(\tR\apurpose\"\xf1\x01\n" +
+	"\apurpose\x18\x03 \x01(\tR\apurpose\"\xc0\x02\n" +
 	"\x0eScriptResource\x12\x1f\n" +
 	"\vresource_id\x18\x01 \x01(\tR\n" +
 	"resourceId\x12\x12\n" +
@@ -294,7 +512,35 @@ const file_app_center_v1_script_resource_script_resource_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAtBYZWgithub.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_resource;scriptresourceb\x06proto3"
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12M\n" +
+	"\n" +
+	"scope_sync\x18\a \x01(\v2..app_center.v1.script_resource.ScriptScopeSyncR\tscopeSync\"\xe6\x03\n" +
+	"\x0fScriptScopeSync\x12\x1d\n" +
+	"\n" +
+	"scope_name\x18\x01 \x01(\tR\tscopeName\x12'\n" +
+	"\x0fsource_revision\x18\x02 \x01(\x03R\x0esourceRevision\x12?\n" +
+	"\x19confirmed_source_revision\x18\x03 \x01(\x03H\x00R\x17confirmedSourceRevision\x88\x01\x01\x12U\n" +
+	"\vsync_status\x18\x04 \x01(\x0e24.app_center.v1.script_resource.ScriptScopeSyncStatusR\n" +
+	"syncStatus\x12B\n" +
+	"\x0flast_attempt_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\rlastAttemptAt\x12(\n" +
+	"\rfailure_class\x18\x06 \x01(\tH\x01R\ffailureClass\x88\x01\x01\x12U\n" +
+	"\vgate_reason\x18\a \x01(\x0e24.app_center.v1.script_resource.ScriptScopeGateReasonR\n" +
+	"gateReasonB\x1c\n" +
+	"\x1a_confirmed_source_revisionB\x10\n" +
+	"\x0e_failure_class*\xb5\x01\n" +
+	"\x15ScriptScopeSyncStatus\x12(\n" +
+	"$SCRIPT_SCOPE_SYNC_STATUS_UNSPECIFIED\x10\x00\x12$\n" +
+	" SCRIPT_SCOPE_SYNC_STATUS_PENDING\x10\x01\x12&\n" +
+	"\"SCRIPT_SCOPE_SYNC_STATUS_CONFIRMED\x10\x02\x12$\n" +
+	" SCRIPT_SCOPE_SYNC_STATUS_BLOCKED\x10\x03*\xd2\x02\n" +
+	"\x15ScriptScopeGateReason\x12(\n" +
+	"$SCRIPT_SCOPE_GATE_REASON_UNSPECIFIED\x10\x00\x12\"\n" +
+	"\x1eSCRIPT_SCOPE_GATE_REASON_READY\x10\x01\x12&\n" +
+	"\"SCRIPT_SCOPE_GATE_REASON_NOT_READY\x10\x02\x123\n" +
+	"/SCRIPT_SCOPE_GATE_REASON_DISTRIBUTION_SUSPENDED\x10\x03\x12*\n" +
+	"&SCRIPT_SCOPE_GATE_REASON_NOT_PUBLISHED\x10\x04\x12.\n" +
+	"*SCRIPT_SCOPE_GATE_REASON_PLATFORM_DISABLED\x10\x05\x122\n" +
+	".SCRIPT_SCOPE_GATE_REASON_AUTHORITY_UNAVAILABLE\x10\x06BYZWgithub.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_resource;scriptresourceb\x06proto3"
 
 var (
 	file_app_center_v1_script_resource_script_resource_proto_rawDescOnce sync.Once
@@ -308,23 +554,31 @@ func file_app_center_v1_script_resource_script_resource_proto_rawDescGZIP() []by
 	return file_app_center_v1_script_resource_script_resource_proto_rawDescData
 }
 
-var file_app_center_v1_script_resource_script_resource_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_app_center_v1_script_resource_script_resource_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_app_center_v1_script_resource_script_resource_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_app_center_v1_script_resource_script_resource_proto_goTypes = []any{
-	(*CreateScriptResourceRequest)(nil),          // 0: app_center.v1.script_resource.CreateScriptResourceRequest
-	(*ReplaceScriptResourceMetadataRequest)(nil), // 1: app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest
-	(*ReplaceScriptResourceMetadataCommand)(nil), // 2: app_center.v1.script_resource.ReplaceScriptResourceMetadataCommand
-	(*ScriptResource)(nil),                       // 3: app_center.v1.script_resource.ScriptResource
-	(*timestamppb.Timestamp)(nil),                // 4: google.protobuf.Timestamp
+	(ScriptScopeSyncStatus)(0),                   // 0: app_center.v1.script_resource.ScriptScopeSyncStatus
+	(ScriptScopeGateReason)(0),                   // 1: app_center.v1.script_resource.ScriptScopeGateReason
+	(*CreateScriptResourceRequest)(nil),          // 2: app_center.v1.script_resource.CreateScriptResourceRequest
+	(*ReplaceScriptResourceMetadataRequest)(nil), // 3: app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest
+	(*ReplaceScriptResourceMetadataCommand)(nil), // 4: app_center.v1.script_resource.ReplaceScriptResourceMetadataCommand
+	(*ScriptResource)(nil),                       // 5: app_center.v1.script_resource.ScriptResource
+	(*ScriptScopeSync)(nil),                      // 6: app_center.v1.script_resource.ScriptScopeSync
+	(*timestamppb.Timestamp)(nil),                // 7: google.protobuf.Timestamp
 }
 var file_app_center_v1_script_resource_script_resource_proto_depIdxs = []int32{
-	2, // 0: app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest.command:type_name -> app_center.v1.script_resource.ReplaceScriptResourceMetadataCommand
-	4, // 1: app_center.v1.script_resource.ScriptResource.created_at:type_name -> google.protobuf.Timestamp
-	4, // 2: app_center.v1.script_resource.ScriptResource.updated_at:type_name -> google.protobuf.Timestamp
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	4, // 0: app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest.command:type_name -> app_center.v1.script_resource.ReplaceScriptResourceMetadataCommand
+	7, // 1: app_center.v1.script_resource.ScriptResource.created_at:type_name -> google.protobuf.Timestamp
+	7, // 2: app_center.v1.script_resource.ScriptResource.updated_at:type_name -> google.protobuf.Timestamp
+	6, // 3: app_center.v1.script_resource.ScriptResource.scope_sync:type_name -> app_center.v1.script_resource.ScriptScopeSync
+	0, // 4: app_center.v1.script_resource.ScriptScopeSync.sync_status:type_name -> app_center.v1.script_resource.ScriptScopeSyncStatus
+	7, // 5: app_center.v1.script_resource.ScriptScopeSync.last_attempt_at:type_name -> google.protobuf.Timestamp
+	1, // 6: app_center.v1.script_resource.ScriptScopeSync.gate_reason:type_name -> app_center.v1.script_resource.ScriptScopeGateReason
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_script_resource_script_resource_proto_init() }
@@ -332,18 +586,20 @@ func file_app_center_v1_script_resource_script_resource_proto_init() {
 	if File_app_center_v1_script_resource_script_resource_proto != nil {
 		return
 	}
+	file_app_center_v1_script_resource_script_resource_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_center_v1_script_resource_script_resource_proto_rawDesc), len(file_app_center_v1_script_resource_script_resource_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   4,
+			NumEnums:      2,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_app_center_v1_script_resource_script_resource_proto_goTypes,
 		DependencyIndexes: file_app_center_v1_script_resource_script_resource_proto_depIdxs,
+		EnumInfos:         file_app_center_v1_script_resource_script_resource_proto_enumTypes,
 		MessageInfos:      file_app_center_v1_script_resource_script_resource_proto_msgTypes,
 	}.Build()
 	File_app_center_v1_script_resource_script_resource_proto = out.File

@@ -7,6 +7,7 @@
 package scriptpublication
 
 import (
+	script_resource "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_resource"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -529,12 +530,14 @@ type ScriptPublicationState struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	ResourceId string                 `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
 	// Absent when no release head is selected. Historical qualifications persist.
-	Head                  *ScriptPublishedVersion        `protobuf:"bytes,2,opt,name=head,proto3" json:"head,omitempty"`
-	PublicationRevision   int64                          `protobuf:"varint,3,opt,name=publication_revision,json=publicationRevision,proto3" json:"publication_revision,omitempty"`
-	Availability          ScriptDistributionAvailability `protobuf:"varint,4,opt,name=availability,proto3,enum=app_center.v1.script_publication.ScriptDistributionAvailability" json:"availability,omitempty"`
-	AvailabilityRevision  int64                          `protobuf:"varint,5,opt,name=availability_revision,json=availabilityRevision,proto3" json:"availability_revision,omitempty"`
-	PublicationUpdatedAt  *timestamppb.Timestamp         `protobuf:"bytes,6,opt,name=publication_updated_at,json=publicationUpdatedAt,proto3" json:"publication_updated_at,omitempty"`
-	AvailabilityUpdatedAt *timestamppb.Timestamp         `protobuf:"bytes,7,opt,name=availability_updated_at,json=availabilityUpdatedAt,proto3" json:"availability_updated_at,omitempty"`
+	Head                  *ScriptPublishedVersion          `protobuf:"bytes,2,opt,name=head,proto3" json:"head,omitempty"`
+	PublicationRevision   int64                            `protobuf:"varint,3,opt,name=publication_revision,json=publicationRevision,proto3" json:"publication_revision,omitempty"`
+	Availability          ScriptDistributionAvailability   `protobuf:"varint,4,opt,name=availability,proto3,enum=app_center.v1.script_publication.ScriptDistributionAvailability" json:"availability,omitempty"`
+	AvailabilityRevision  int64                            `protobuf:"varint,5,opt,name=availability_revision,json=availabilityRevision,proto3" json:"availability_revision,omitempty"`
+	PublicationUpdatedAt  *timestamppb.Timestamp           `protobuf:"bytes,6,opt,name=publication_updated_at,json=publicationUpdatedAt,proto3" json:"publication_updated_at,omitempty"`
+	AvailabilityUpdatedAt *timestamppb.Timestamp           `protobuf:"bytes,7,opt,name=availability_updated_at,json=availabilityUpdatedAt,proto3" json:"availability_updated_at,omitempty"`
+	ScopeSync             *script_resource.ScriptScopeSync `protobuf:"bytes,8,opt,name=scope_sync,json=scopeSync,proto3" json:"scope_sync,omitempty"`
+	HeadContentScopeSync  *script_resource.ScriptScopeSync `protobuf:"bytes,9,opt,name=head_content_scope_sync,json=headContentScopeSync,proto3" json:"head_content_scope_sync,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -614,6 +617,20 @@ func (x *ScriptPublicationState) GetPublicationUpdatedAt() *timestamppb.Timestam
 func (x *ScriptPublicationState) GetAvailabilityUpdatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.AvailabilityUpdatedAt
+	}
+	return nil
+}
+
+func (x *ScriptPublicationState) GetScopeSync() *script_resource.ScriptScopeSync {
+	if x != nil {
+		return x.ScopeSync
+	}
+	return nil
+}
+
+func (x *ScriptPublicationState) GetHeadContentScopeSync() *script_resource.ScriptScopeSync {
+	if x != nil {
+		return x.HeadContentScopeSync
 	}
 	return nil
 }
@@ -775,7 +792,7 @@ var File_app_center_v1_script_publication_script_publication_proto protoreflect.
 
 const file_app_center_v1_script_publication_script_publication_proto_rawDesc = "" +
 	"\n" +
-	"9app_center/v1/script_publication/script_publication.proto\x12 app_center.v1.script_publication\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbb\x01\n" +
+	"9app_center/v1/script_publication/script_publication.proto\x12 app_center.v1.script_publication\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a3app_center/v1/script_resource/script_resource.proto\"\xbb\x01\n" +
 	"\x1bPublishScriptVersionRequest\x12 \n" +
 	"\vresource_id\x18\x01 \x01(\tR\vresource_id\x12\x1e\n" +
 	"\n" +
@@ -806,7 +823,7 @@ const file_app_center_v1_script_publication_script_publication_proto_rawDesc = "
 	"\x0econtent_format\x18\x05 \x01(\tR\rcontentFormat\x12\x16\n" +
 	"\x06digest\x18\x06 \x01(\tR\x06digest\x12\x1f\n" +
 	"\vbyte_length\x18\a \x01(\x03R\n" +
-	"byteLength\"\xfb\x03\n" +
+	"byteLength\"\xb1\x05\n" +
 	"\x16ScriptPublicationState\x12\x1f\n" +
 	"\vresource_id\x18\x01 \x01(\tR\n" +
 	"resourceId\x12L\n" +
@@ -815,7 +832,10 @@ const file_app_center_v1_script_publication_script_publication_proto_rawDesc = "
 	"\favailability\x18\x04 \x01(\x0e2@.app_center.v1.script_publication.ScriptDistributionAvailabilityR\favailability\x123\n" +
 	"\x15availability_revision\x18\x05 \x01(\x03R\x14availabilityRevision\x12P\n" +
 	"\x16publication_updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x14publicationUpdatedAt\x12R\n" +
-	"\x17availability_updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x15availabilityUpdatedAt\"\xdc\x01\n" +
+	"\x17availability_updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x15availabilityUpdatedAt\x12M\n" +
+	"\n" +
+	"scope_sync\x18\b \x01(\v2..app_center.v1.script_resource.ScriptScopeSyncR\tscopeSync\x12e\n" +
+	"\x17head_content_scope_sync\x18\t \x01(\v2..app_center.v1.script_resource.ScriptScopeSyncR\x14headContentScopeSync\"\xdc\x01\n" +
 	"\x1eScriptPublicationCommandResult\x12N\n" +
 	"\x05state\x18\x01 \x01(\v28.app_center.v1.script_publication.ScriptPublicationStateR\x05state\x12\x18\n" +
 	"\achanged\x18\x02 \x01(\bR\achanged\x12\x19\n" +
@@ -871,6 +891,7 @@ var file_app_center_v1_script_publication_script_publication_proto_goTypes = []a
 	(*ScriptPublicationCommandResult)(nil),   // 10: app_center.v1.script_publication.ScriptPublicationCommandResult
 	(*ScriptPublicationHistoryItem)(nil),     // 11: app_center.v1.script_publication.ScriptPublicationHistoryItem
 	(*timestamppb.Timestamp)(nil),            // 12: google.protobuf.Timestamp
+	(*script_resource.ScriptScopeSync)(nil),  // 13: app_center.v1.script_resource.ScriptScopeSync
 }
 var file_app_center_v1_script_publication_script_publication_proto_depIdxs = []int32{
 	4,  // 0: app_center.v1.script_publication.PublishScriptVersionRequest.command:type_name -> app_center.v1.script_publication.ScriptPublicationRevisionInput
@@ -881,24 +902,26 @@ var file_app_center_v1_script_publication_script_publication_proto_depIdxs = []i
 	0,  // 5: app_center.v1.script_publication.ScriptPublicationState.availability:type_name -> app_center.v1.script_publication.ScriptDistributionAvailability
 	12, // 6: app_center.v1.script_publication.ScriptPublicationState.publication_updated_at:type_name -> google.protobuf.Timestamp
 	12, // 7: app_center.v1.script_publication.ScriptPublicationState.availability_updated_at:type_name -> google.protobuf.Timestamp
-	9,  // 8: app_center.v1.script_publication.ScriptPublicationCommandResult.state:type_name -> app_center.v1.script_publication.ScriptPublicationState
-	12, // 9: app_center.v1.script_publication.ScriptPublicationCommandResult.event_at:type_name -> google.protobuf.Timestamp
-	1,  // 10: app_center.v1.script_publication.ScriptPublicationHistoryItem.action:type_name -> app_center.v1.script_publication.ScriptPublicationAction
-	8,  // 11: app_center.v1.script_publication.ScriptPublicationHistoryItem.version:type_name -> app_center.v1.script_publication.ScriptPublishedVersion
-	12, // 12: app_center.v1.script_publication.ScriptPublicationHistoryItem.at:type_name -> google.protobuf.Timestamp
-	2,  // 13: app_center.v1.script_publication.ScriptPublicationService.PublishScriptVersion:input_type -> app_center.v1.script_publication.PublishScriptVersionRequest
-	3,  // 14: app_center.v1.script_publication.ScriptPublicationService.ClearScriptHead:input_type -> app_center.v1.script_publication.ClearScriptHeadRequest
-	5,  // 15: app_center.v1.script_publication.ScriptPublicationService.SuspendScriptDistribution:input_type -> app_center.v1.script_publication.SuspendScriptDistributionRequest
-	6,  // 16: app_center.v1.script_publication.ScriptPublicationService.RestoreScriptDistribution:input_type -> app_center.v1.script_publication.RestoreScriptDistributionRequest
-	10, // 17: app_center.v1.script_publication.ScriptPublicationService.PublishScriptVersion:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
-	10, // 18: app_center.v1.script_publication.ScriptPublicationService.ClearScriptHead:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
-	10, // 19: app_center.v1.script_publication.ScriptPublicationService.SuspendScriptDistribution:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
-	10, // 20: app_center.v1.script_publication.ScriptPublicationService.RestoreScriptDistribution:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
-	17, // [17:21] is the sub-list for method output_type
-	13, // [13:17] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	13, // 8: app_center.v1.script_publication.ScriptPublicationState.scope_sync:type_name -> app_center.v1.script_resource.ScriptScopeSync
+	13, // 9: app_center.v1.script_publication.ScriptPublicationState.head_content_scope_sync:type_name -> app_center.v1.script_resource.ScriptScopeSync
+	9,  // 10: app_center.v1.script_publication.ScriptPublicationCommandResult.state:type_name -> app_center.v1.script_publication.ScriptPublicationState
+	12, // 11: app_center.v1.script_publication.ScriptPublicationCommandResult.event_at:type_name -> google.protobuf.Timestamp
+	1,  // 12: app_center.v1.script_publication.ScriptPublicationHistoryItem.action:type_name -> app_center.v1.script_publication.ScriptPublicationAction
+	8,  // 13: app_center.v1.script_publication.ScriptPublicationHistoryItem.version:type_name -> app_center.v1.script_publication.ScriptPublishedVersion
+	12, // 14: app_center.v1.script_publication.ScriptPublicationHistoryItem.at:type_name -> google.protobuf.Timestamp
+	2,  // 15: app_center.v1.script_publication.ScriptPublicationService.PublishScriptVersion:input_type -> app_center.v1.script_publication.PublishScriptVersionRequest
+	3,  // 16: app_center.v1.script_publication.ScriptPublicationService.ClearScriptHead:input_type -> app_center.v1.script_publication.ClearScriptHeadRequest
+	5,  // 17: app_center.v1.script_publication.ScriptPublicationService.SuspendScriptDistribution:input_type -> app_center.v1.script_publication.SuspendScriptDistributionRequest
+	6,  // 18: app_center.v1.script_publication.ScriptPublicationService.RestoreScriptDistribution:input_type -> app_center.v1.script_publication.RestoreScriptDistributionRequest
+	10, // 19: app_center.v1.script_publication.ScriptPublicationService.PublishScriptVersion:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
+	10, // 20: app_center.v1.script_publication.ScriptPublicationService.ClearScriptHead:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
+	10, // 21: app_center.v1.script_publication.ScriptPublicationService.SuspendScriptDistribution:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
+	10, // 22: app_center.v1.script_publication.ScriptPublicationService.RestoreScriptDistribution:output_type -> app_center.v1.script_publication.ScriptPublicationCommandResult
+	19, // [19:23] is the sub-list for method output_type
+	15, // [15:19] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_script_publication_script_publication_proto_init() }

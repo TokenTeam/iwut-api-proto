@@ -463,9 +463,10 @@ type ScriptVersionSummary struct {
 	CreatedAt     *timestamppb.Timestamp            `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp            `protobuf:"bytes,9,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	// Empty only while this version has never been submitted.
-	ReviewId      string `protobuf:"bytes,10,opt,name=review_id,json=reviewId,proto3" json:"review_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	ReviewId         string                           `protobuf:"bytes,10,opt,name=review_id,json=reviewId,proto3" json:"review_id,omitempty"`
+	ContentScopeSync *script_resource.ScriptScopeSync `protobuf:"bytes,11,opt,name=content_scope_sync,json=contentScopeSync,proto3" json:"content_scope_sync,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ScriptVersionSummary) Reset() {
@@ -566,6 +567,13 @@ func (x *ScriptVersionSummary) GetReviewId() string {
 		return x.ReviewId
 	}
 	return ""
+}
+
+func (x *ScriptVersionSummary) GetContentScopeSync() *script_resource.ScriptScopeSync {
+	if x != nil {
+		return x.ContentScopeSync
+	}
+	return nil
 }
 
 type GetScriptVersionResponse struct {
@@ -1293,7 +1301,7 @@ const file_app_center_v1_script_query_script_query_proto_rawDesc = "" +
 	"\vresource_id\x18\x01 \x01(\tR\vresource_id\x12\x1e\n" +
 	"\n" +
 	"version_id\x18\x02 \x01(\tR\n" +
-	"version_id\"\xb1\x03\n" +
+	"version_id\"\x8f\x04\n" +
 	"\x14ScriptVersionSummary\x12\x1f\n" +
 	"\vresource_id\x18\x01 \x01(\tR\n" +
 	"resourceId\x12\x1d\n" +
@@ -1309,7 +1317,8 @@ const file_app_center_v1_script_query_script_query_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n" +
 	"\treview_id\x18\n" +
-	" \x01(\tR\breviewId\"\xdd\x01\n" +
+	" \x01(\tR\breviewId\x12\\\n" +
+	"\x12content_scope_sync\x18\v \x01(\v2..app_center.v1.script_resource.ScriptScopeSyncR\x10contentScopeSync\"\xdd\x01\n" +
 	"\x18GetScriptVersionResponse\x12J\n" +
 	"\aversion\x18\x01 \x01(\v20.app_center.v1.script_query.ScriptVersionSummaryR\aversion\x12&\n" +
 	"\fcontent_text\x18\x02 \x01(\tH\x00R\vcontentText\x88\x01\x01\x12\x1b\n" +
@@ -1434,10 +1443,11 @@ var file_app_center_v1_script_query_script_query_proto_goTypes = []any{
 	(*script_resource.ScriptResource)(nil),                  // 19: app_center.v1.script_resource.ScriptResource
 	(script_version.ScriptVersionState)(0),                  // 20: app_center.v1.script_version.ScriptVersionState
 	(*timestamppb.Timestamp)(nil),                           // 21: google.protobuf.Timestamp
-	(*script_review.ScriptReviewDecision)(nil),              // 22: app_center.v1.script_review.ScriptReviewDecision
-	(*script_review.ScriptCascadeProgress)(nil),             // 23: app_center.v1.script_review.ScriptCascadeProgress
-	(*script_publication.ScriptPublicationHistoryItem)(nil), // 24: app_center.v1.script_publication.ScriptPublicationHistoryItem
-	(*script_publication.ScriptPublicationState)(nil),       // 25: app_center.v1.script_publication.ScriptPublicationState
+	(*script_resource.ScriptScopeSync)(nil),                 // 22: app_center.v1.script_resource.ScriptScopeSync
+	(*script_review.ScriptReviewDecision)(nil),              // 23: app_center.v1.script_review.ScriptReviewDecision
+	(*script_review.ScriptCascadeProgress)(nil),             // 24: app_center.v1.script_review.ScriptCascadeProgress
+	(*script_publication.ScriptPublicationHistoryItem)(nil), // 25: app_center.v1.script_publication.ScriptPublicationHistoryItem
+	(*script_publication.ScriptPublicationState)(nil),       // 26: app_center.v1.script_publication.ScriptPublicationState
 }
 var file_app_center_v1_script_query_script_query_proto_depIdxs = []int32{
 	19, // 0: app_center.v1.script_query.ListScriptResourcesResponse.items:type_name -> app_center.v1.script_resource.ScriptResource
@@ -1446,38 +1456,39 @@ var file_app_center_v1_script_query_script_query_proto_depIdxs = []int32{
 	20, // 3: app_center.v1.script_query.ScriptVersionSummary.state:type_name -> app_center.v1.script_version.ScriptVersionState
 	21, // 4: app_center.v1.script_query.ScriptVersionSummary.created_at:type_name -> google.protobuf.Timestamp
 	21, // 5: app_center.v1.script_query.ScriptVersionSummary.updated_at:type_name -> google.protobuf.Timestamp
-	8,  // 6: app_center.v1.script_query.GetScriptVersionResponse.version:type_name -> app_center.v1.script_query.ScriptVersionSummary
-	12, // 7: app_center.v1.script_query.ListPendingScriptReviewsResponse.items:type_name -> app_center.v1.script_query.PendingScriptReviewSummary
-	21, // 8: app_center.v1.script_query.PendingScriptReviewSummary.submitted_at:type_name -> google.protobuf.Timestamp
-	12, // 9: app_center.v1.script_query.GetScriptReviewResponse.submission:type_name -> app_center.v1.script_query.PendingScriptReviewSummary
-	0,  // 10: app_center.v1.script_query.GetScriptReviewResponse.status:type_name -> app_center.v1.script_query.ScriptReviewStatus
-	8,  // 11: app_center.v1.script_query.GetScriptReviewResponse.version:type_name -> app_center.v1.script_query.ScriptVersionSummary
-	14, // 12: app_center.v1.script_query.GetScriptReviewResponse.checks:type_name -> app_center.v1.script_query.ScriptReviewCheck
-	1,  // 13: app_center.v1.script_query.GetScriptReviewResponse.conflicts:type_name -> app_center.v1.script_query.ScriptDecisionConflict
-	22, // 14: app_center.v1.script_query.GetScriptReviewResponse.decision:type_name -> app_center.v1.script_review.ScriptReviewDecision
-	23, // 15: app_center.v1.script_query.GetScriptReviewResponse.cascade:type_name -> app_center.v1.script_review.ScriptCascadeProgress
-	24, // 16: app_center.v1.script_query.ListScriptPublicationHistoryResponse.items:type_name -> app_center.v1.script_publication.ScriptPublicationHistoryItem
-	16, // 17: app_center.v1.script_query.ScriptQueryService.GetScriptPublication:input_type -> app_center.v1.script_query.GetScriptPublicationRequest
-	17, // 18: app_center.v1.script_query.ScriptQueryService.ListScriptPublicationHistory:input_type -> app_center.v1.script_query.ListScriptPublicationHistoryRequest
-	2,  // 19: app_center.v1.script_query.ScriptQueryService.ListScriptResources:input_type -> app_center.v1.script_query.ListScriptResourcesRequest
-	4,  // 20: app_center.v1.script_query.ScriptQueryService.GetScriptResource:input_type -> app_center.v1.script_query.GetScriptResourceRequest
-	5,  // 21: app_center.v1.script_query.ScriptQueryService.ListScriptVersions:input_type -> app_center.v1.script_query.ListScriptVersionsRequest
-	7,  // 22: app_center.v1.script_query.ScriptQueryService.GetScriptVersion:input_type -> app_center.v1.script_query.GetScriptVersionRequest
-	10, // 23: app_center.v1.script_query.ScriptQueryService.ListPendingScriptReviews:input_type -> app_center.v1.script_query.ListPendingScriptReviewsRequest
-	13, // 24: app_center.v1.script_query.ScriptQueryService.GetScriptReview:input_type -> app_center.v1.script_query.GetScriptReviewRequest
-	25, // 25: app_center.v1.script_query.ScriptQueryService.GetScriptPublication:output_type -> app_center.v1.script_publication.ScriptPublicationState
-	18, // 26: app_center.v1.script_query.ScriptQueryService.ListScriptPublicationHistory:output_type -> app_center.v1.script_query.ListScriptPublicationHistoryResponse
-	3,  // 27: app_center.v1.script_query.ScriptQueryService.ListScriptResources:output_type -> app_center.v1.script_query.ListScriptResourcesResponse
-	19, // 28: app_center.v1.script_query.ScriptQueryService.GetScriptResource:output_type -> app_center.v1.script_resource.ScriptResource
-	6,  // 29: app_center.v1.script_query.ScriptQueryService.ListScriptVersions:output_type -> app_center.v1.script_query.ListScriptVersionsResponse
-	9,  // 30: app_center.v1.script_query.ScriptQueryService.GetScriptVersion:output_type -> app_center.v1.script_query.GetScriptVersionResponse
-	11, // 31: app_center.v1.script_query.ScriptQueryService.ListPendingScriptReviews:output_type -> app_center.v1.script_query.ListPendingScriptReviewsResponse
-	15, // 32: app_center.v1.script_query.ScriptQueryService.GetScriptReview:output_type -> app_center.v1.script_query.GetScriptReviewResponse
-	25, // [25:33] is the sub-list for method output_type
-	17, // [17:25] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	22, // 6: app_center.v1.script_query.ScriptVersionSummary.content_scope_sync:type_name -> app_center.v1.script_resource.ScriptScopeSync
+	8,  // 7: app_center.v1.script_query.GetScriptVersionResponse.version:type_name -> app_center.v1.script_query.ScriptVersionSummary
+	12, // 8: app_center.v1.script_query.ListPendingScriptReviewsResponse.items:type_name -> app_center.v1.script_query.PendingScriptReviewSummary
+	21, // 9: app_center.v1.script_query.PendingScriptReviewSummary.submitted_at:type_name -> google.protobuf.Timestamp
+	12, // 10: app_center.v1.script_query.GetScriptReviewResponse.submission:type_name -> app_center.v1.script_query.PendingScriptReviewSummary
+	0,  // 11: app_center.v1.script_query.GetScriptReviewResponse.status:type_name -> app_center.v1.script_query.ScriptReviewStatus
+	8,  // 12: app_center.v1.script_query.GetScriptReviewResponse.version:type_name -> app_center.v1.script_query.ScriptVersionSummary
+	14, // 13: app_center.v1.script_query.GetScriptReviewResponse.checks:type_name -> app_center.v1.script_query.ScriptReviewCheck
+	1,  // 14: app_center.v1.script_query.GetScriptReviewResponse.conflicts:type_name -> app_center.v1.script_query.ScriptDecisionConflict
+	23, // 15: app_center.v1.script_query.GetScriptReviewResponse.decision:type_name -> app_center.v1.script_review.ScriptReviewDecision
+	24, // 16: app_center.v1.script_query.GetScriptReviewResponse.cascade:type_name -> app_center.v1.script_review.ScriptCascadeProgress
+	25, // 17: app_center.v1.script_query.ListScriptPublicationHistoryResponse.items:type_name -> app_center.v1.script_publication.ScriptPublicationHistoryItem
+	16, // 18: app_center.v1.script_query.ScriptQueryService.GetScriptPublication:input_type -> app_center.v1.script_query.GetScriptPublicationRequest
+	17, // 19: app_center.v1.script_query.ScriptQueryService.ListScriptPublicationHistory:input_type -> app_center.v1.script_query.ListScriptPublicationHistoryRequest
+	2,  // 20: app_center.v1.script_query.ScriptQueryService.ListScriptResources:input_type -> app_center.v1.script_query.ListScriptResourcesRequest
+	4,  // 21: app_center.v1.script_query.ScriptQueryService.GetScriptResource:input_type -> app_center.v1.script_query.GetScriptResourceRequest
+	5,  // 22: app_center.v1.script_query.ScriptQueryService.ListScriptVersions:input_type -> app_center.v1.script_query.ListScriptVersionsRequest
+	7,  // 23: app_center.v1.script_query.ScriptQueryService.GetScriptVersion:input_type -> app_center.v1.script_query.GetScriptVersionRequest
+	10, // 24: app_center.v1.script_query.ScriptQueryService.ListPendingScriptReviews:input_type -> app_center.v1.script_query.ListPendingScriptReviewsRequest
+	13, // 25: app_center.v1.script_query.ScriptQueryService.GetScriptReview:input_type -> app_center.v1.script_query.GetScriptReviewRequest
+	26, // 26: app_center.v1.script_query.ScriptQueryService.GetScriptPublication:output_type -> app_center.v1.script_publication.ScriptPublicationState
+	18, // 27: app_center.v1.script_query.ScriptQueryService.ListScriptPublicationHistory:output_type -> app_center.v1.script_query.ListScriptPublicationHistoryResponse
+	3,  // 28: app_center.v1.script_query.ScriptQueryService.ListScriptResources:output_type -> app_center.v1.script_query.ListScriptResourcesResponse
+	19, // 29: app_center.v1.script_query.ScriptQueryService.GetScriptResource:output_type -> app_center.v1.script_resource.ScriptResource
+	6,  // 30: app_center.v1.script_query.ScriptQueryService.ListScriptVersions:output_type -> app_center.v1.script_query.ListScriptVersionsResponse
+	9,  // 31: app_center.v1.script_query.ScriptQueryService.GetScriptVersion:output_type -> app_center.v1.script_query.GetScriptVersionResponse
+	11, // 32: app_center.v1.script_query.ScriptQueryService.ListPendingScriptReviews:output_type -> app_center.v1.script_query.ListPendingScriptReviewsResponse
+	15, // 33: app_center.v1.script_query.ScriptQueryService.GetScriptReview:output_type -> app_center.v1.script_query.GetScriptReviewResponse
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_script_query_script_query_proto_init() }

@@ -2,6 +2,7 @@ syntax = "proto3";
 package app_center.v1.script_publication;
 import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
+import "app_center/v1/script_resource/script_resource.proto";
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_publication;scriptpublication";
 
 // Commands independently require app.script.publish/suspend/restore.
@@ -48,6 +49,8 @@ message ScriptPublicationState {
   int64 availability_revision = 5;
   google.protobuf.Timestamp publication_updated_at = 6;
   google.protobuf.Timestamp availability_updated_at = 7;
+  app_center.v1.script_resource.ScriptScopeSync scope_sync = 8;
+  app_center.v1.script_resource.ScriptScopeSync head_content_scope_sync = 9;
 }
 message ScriptPublicationCommandResult {
   ScriptPublicationState state = 1;

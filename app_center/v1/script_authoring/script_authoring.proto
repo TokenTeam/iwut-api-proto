@@ -80,6 +80,7 @@ message OwnScriptResource {
   google.protobuf.Timestamp updated_at = 6;
   // Absent when the resource has no versions.
   app_center.v1.script_query.ScriptVersionSummary latest_version = 7;
+  app_center.v1.script_resource.ScriptScopeSync scope_sync = 8;
 }
 
 message ListOwnScriptResourcesResponse {

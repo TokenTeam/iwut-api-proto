@@ -37,6 +37,7 @@ type OwnScriptResource struct {
 	UpdatedAt  *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	// Absent when the resource has no versions.
 	LatestVersion *script_query.ScriptVersionSummary `protobuf:"bytes,7,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
+	ScopeSync     *script_resource.ScriptScopeSync   `protobuf:"bytes,8,opt,name=scope_sync,json=scopeSync,proto3" json:"scope_sync,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -116,6 +117,13 @@ func (x *OwnScriptResource) GetUpdatedAt() *timestamppb.Timestamp {
 func (x *OwnScriptResource) GetLatestVersion() *script_query.ScriptVersionSummary {
 	if x != nil {
 		return x.LatestVersion
+	}
+	return nil
+}
+
+func (x *OwnScriptResource) GetScopeSync() *script_resource.ScriptScopeSync {
+	if x != nil {
+		return x.ScopeSync
 	}
 	return nil
 }
@@ -437,7 +445,7 @@ var File_app_center_v1_script_authoring_script_authoring_proto protoreflect.File
 
 const file_app_center_v1_script_authoring_script_authoring_proto_rawDesc = "" +
 	"\n" +
-	"5app_center/v1/script_authoring/script_authoring.proto\x12\x1eapp_center.v1.script_authoring\x1a-app_center/v1/script_query/script_query.proto\x1a3app_center/v1/script_resource/script_resource.proto\x1a/app_center/v1/script_review/script_review.proto\x1a1app_center/v1/script_version/script_version.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcd\x02\n" +
+	"5app_center/v1/script_authoring/script_authoring.proto\x12\x1eapp_center.v1.script_authoring\x1a-app_center/v1/script_query/script_query.proto\x1a3app_center/v1/script_resource/script_resource.proto\x1a/app_center/v1/script_review/script_review.proto\x1a1app_center/v1/script_version/script_version.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9c\x03\n" +
 	"\x11OwnScriptResource\x12\x1f\n" +
 	"\vresource_id\x18\x01 \x01(\tR\n" +
 	"resourceId\x12\x12\n" +
@@ -448,7 +456,9 @@ const file_app_center_v1_script_authoring_script_authoring_proto_rawDesc = "" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12W\n" +
-	"\x0elatest_version\x18\a \x01(\v20.app_center.v1.script_query.ScriptVersionSummaryR\rlatestVersion\"\x8a\x01\n" +
+	"\x0elatest_version\x18\a \x01(\v20.app_center.v1.script_query.ScriptVersionSummaryR\rlatestVersion\x12M\n" +
+	"\n" +
+	"scope_sync\x18\b \x01(\v2..app_center.v1.script_resource.ScriptScopeSyncR\tscopeSync\"\x8a\x01\n" +
 	"\x1eListOwnScriptResourcesResponse\x12G\n" +
 	"\x05items\x18\x01 \x03(\v21.app_center.v1.script_authoring.OwnScriptResourceR\x05items\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
@@ -513,59 +523,61 @@ var file_app_center_v1_script_authoring_script_authoring_proto_goTypes = []any{
 	(*OwnScriptReviewResult)(nil),                                // 4: app_center.v1.script_authoring.OwnScriptReviewResult
 	(*timestamppb.Timestamp)(nil),                                // 5: google.protobuf.Timestamp
 	(*script_query.ScriptVersionSummary)(nil),                    // 6: app_center.v1.script_query.ScriptVersionSummary
-	(script_review.ScriptReviewAction)(0),                        // 7: app_center.v1.script_review.ScriptReviewAction
-	(script_query.ScriptReviewStatus)(0),                         // 8: app_center.v1.script_query.ScriptReviewStatus
-	(*script_resource.CreateScriptResourceRequest)(nil),          // 9: app_center.v1.script_resource.CreateScriptResourceRequest
-	(*script_resource.ReplaceScriptResourceMetadataRequest)(nil), // 10: app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest
-	(*script_version.CreateScriptVersionDraftRequest)(nil),       // 11: app_center.v1.script_version.CreateScriptVersionDraftRequest
-	(*script_version.ReplaceScriptVersionDraftRequest)(nil),      // 12: app_center.v1.script_version.ReplaceScriptVersionDraftRequest
-	(*script_version.SubmitScriptVersionReviewRequest)(nil),      // 13: app_center.v1.script_version.SubmitScriptVersionReviewRequest
-	(*script_query.ListScriptResourcesRequest)(nil),              // 14: app_center.v1.script_query.ListScriptResourcesRequest
-	(*script_query.GetScriptResourceRequest)(nil),                // 15: app_center.v1.script_query.GetScriptResourceRequest
-	(*script_query.ListScriptVersionsRequest)(nil),               // 16: app_center.v1.script_query.ListScriptVersionsRequest
-	(*script_query.GetScriptVersionRequest)(nil),                 // 17: app_center.v1.script_query.GetScriptVersionRequest
-	(*script_query.GetScriptReviewRequest)(nil),                  // 18: app_center.v1.script_query.GetScriptReviewRequest
-	(*script_resource.ScriptResource)(nil),                       // 19: app_center.v1.script_resource.ScriptResource
-	(*script_version.ScriptVersion)(nil),                         // 20: app_center.v1.script_version.ScriptVersion
-	(*script_version.ScriptVersionReviewSubmission)(nil),         // 21: app_center.v1.script_version.ScriptVersionReviewSubmission
-	(*script_query.ListScriptVersionsResponse)(nil),              // 22: app_center.v1.script_query.ListScriptVersionsResponse
+	(*script_resource.ScriptScopeSync)(nil),                      // 7: app_center.v1.script_resource.ScriptScopeSync
+	(script_review.ScriptReviewAction)(0),                        // 8: app_center.v1.script_review.ScriptReviewAction
+	(script_query.ScriptReviewStatus)(0),                         // 9: app_center.v1.script_query.ScriptReviewStatus
+	(*script_resource.CreateScriptResourceRequest)(nil),          // 10: app_center.v1.script_resource.CreateScriptResourceRequest
+	(*script_resource.ReplaceScriptResourceMetadataRequest)(nil), // 11: app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest
+	(*script_version.CreateScriptVersionDraftRequest)(nil),       // 12: app_center.v1.script_version.CreateScriptVersionDraftRequest
+	(*script_version.ReplaceScriptVersionDraftRequest)(nil),      // 13: app_center.v1.script_version.ReplaceScriptVersionDraftRequest
+	(*script_version.SubmitScriptVersionReviewRequest)(nil),      // 14: app_center.v1.script_version.SubmitScriptVersionReviewRequest
+	(*script_query.ListScriptResourcesRequest)(nil),              // 15: app_center.v1.script_query.ListScriptResourcesRequest
+	(*script_query.GetScriptResourceRequest)(nil),                // 16: app_center.v1.script_query.GetScriptResourceRequest
+	(*script_query.ListScriptVersionsRequest)(nil),               // 17: app_center.v1.script_query.ListScriptVersionsRequest
+	(*script_query.GetScriptVersionRequest)(nil),                 // 18: app_center.v1.script_query.GetScriptVersionRequest
+	(*script_query.GetScriptReviewRequest)(nil),                  // 19: app_center.v1.script_query.GetScriptReviewRequest
+	(*script_resource.ScriptResource)(nil),                       // 20: app_center.v1.script_resource.ScriptResource
+	(*script_version.ScriptVersion)(nil),                         // 21: app_center.v1.script_version.ScriptVersion
+	(*script_version.ScriptVersionReviewSubmission)(nil),         // 22: app_center.v1.script_version.ScriptVersionReviewSubmission
+	(*script_query.ListScriptVersionsResponse)(nil),              // 23: app_center.v1.script_query.ListScriptVersionsResponse
 }
 var file_app_center_v1_script_authoring_script_authoring_proto_depIdxs = []int32{
 	5,  // 0: app_center.v1.script_authoring.OwnScriptResource.created_at:type_name -> google.protobuf.Timestamp
 	5,  // 1: app_center.v1.script_authoring.OwnScriptResource.updated_at:type_name -> google.protobuf.Timestamp
 	6,  // 2: app_center.v1.script_authoring.OwnScriptResource.latest_version:type_name -> app_center.v1.script_query.ScriptVersionSummary
-	0,  // 3: app_center.v1.script_authoring.ListOwnScriptResourcesResponse.items:type_name -> app_center.v1.script_authoring.OwnScriptResource
-	6,  // 4: app_center.v1.script_authoring.GetOwnScriptVersionResponse.version:type_name -> app_center.v1.script_query.ScriptVersionSummary
-	7,  // 5: app_center.v1.script_authoring.OwnScriptReviewDecision.decision:type_name -> app_center.v1.script_review.ScriptReviewAction
-	5,  // 6: app_center.v1.script_authoring.OwnScriptReviewDecision.decided_at:type_name -> google.protobuf.Timestamp
-	8,  // 7: app_center.v1.script_authoring.OwnScriptReviewResult.status:type_name -> app_center.v1.script_query.ScriptReviewStatus
-	5,  // 8: app_center.v1.script_authoring.OwnScriptReviewResult.submitted_at:type_name -> google.protobuf.Timestamp
-	3,  // 9: app_center.v1.script_authoring.OwnScriptReviewResult.decision:type_name -> app_center.v1.script_authoring.OwnScriptReviewDecision
-	9,  // 10: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptResource:input_type -> app_center.v1.script_resource.CreateScriptResourceRequest
-	10, // 11: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptResourceMetadata:input_type -> app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest
-	11, // 12: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptVersionDraft:input_type -> app_center.v1.script_version.CreateScriptVersionDraftRequest
-	12, // 13: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptVersionDraft:input_type -> app_center.v1.script_version.ReplaceScriptVersionDraftRequest
-	13, // 14: app_center.v1.script_authoring.ScriptAuthoringService.SubmitOwnScriptVersionReview:input_type -> app_center.v1.script_version.SubmitScriptVersionReviewRequest
-	14, // 15: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptResources:input_type -> app_center.v1.script_query.ListScriptResourcesRequest
-	15, // 16: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptResource:input_type -> app_center.v1.script_query.GetScriptResourceRequest
-	16, // 17: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptVersions:input_type -> app_center.v1.script_query.ListScriptVersionsRequest
-	17, // 18: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptVersion:input_type -> app_center.v1.script_query.GetScriptVersionRequest
-	18, // 19: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptReviewResult:input_type -> app_center.v1.script_query.GetScriptReviewRequest
-	19, // 20: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptResource:output_type -> app_center.v1.script_resource.ScriptResource
-	19, // 21: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptResourceMetadata:output_type -> app_center.v1.script_resource.ScriptResource
-	20, // 22: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptVersionDraft:output_type -> app_center.v1.script_version.ScriptVersion
-	20, // 23: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptVersionDraft:output_type -> app_center.v1.script_version.ScriptVersion
-	21, // 24: app_center.v1.script_authoring.ScriptAuthoringService.SubmitOwnScriptVersionReview:output_type -> app_center.v1.script_version.ScriptVersionReviewSubmission
-	1,  // 25: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptResources:output_type -> app_center.v1.script_authoring.ListOwnScriptResourcesResponse
-	0,  // 26: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptResource:output_type -> app_center.v1.script_authoring.OwnScriptResource
-	22, // 27: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptVersions:output_type -> app_center.v1.script_query.ListScriptVersionsResponse
-	2,  // 28: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptVersion:output_type -> app_center.v1.script_authoring.GetOwnScriptVersionResponse
-	4,  // 29: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptReviewResult:output_type -> app_center.v1.script_authoring.OwnScriptReviewResult
-	20, // [20:30] is the sub-list for method output_type
-	10, // [10:20] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	7,  // 3: app_center.v1.script_authoring.OwnScriptResource.scope_sync:type_name -> app_center.v1.script_resource.ScriptScopeSync
+	0,  // 4: app_center.v1.script_authoring.ListOwnScriptResourcesResponse.items:type_name -> app_center.v1.script_authoring.OwnScriptResource
+	6,  // 5: app_center.v1.script_authoring.GetOwnScriptVersionResponse.version:type_name -> app_center.v1.script_query.ScriptVersionSummary
+	8,  // 6: app_center.v1.script_authoring.OwnScriptReviewDecision.decision:type_name -> app_center.v1.script_review.ScriptReviewAction
+	5,  // 7: app_center.v1.script_authoring.OwnScriptReviewDecision.decided_at:type_name -> google.protobuf.Timestamp
+	9,  // 8: app_center.v1.script_authoring.OwnScriptReviewResult.status:type_name -> app_center.v1.script_query.ScriptReviewStatus
+	5,  // 9: app_center.v1.script_authoring.OwnScriptReviewResult.submitted_at:type_name -> google.protobuf.Timestamp
+	3,  // 10: app_center.v1.script_authoring.OwnScriptReviewResult.decision:type_name -> app_center.v1.script_authoring.OwnScriptReviewDecision
+	10, // 11: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptResource:input_type -> app_center.v1.script_resource.CreateScriptResourceRequest
+	11, // 12: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptResourceMetadata:input_type -> app_center.v1.script_resource.ReplaceScriptResourceMetadataRequest
+	12, // 13: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptVersionDraft:input_type -> app_center.v1.script_version.CreateScriptVersionDraftRequest
+	13, // 14: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptVersionDraft:input_type -> app_center.v1.script_version.ReplaceScriptVersionDraftRequest
+	14, // 15: app_center.v1.script_authoring.ScriptAuthoringService.SubmitOwnScriptVersionReview:input_type -> app_center.v1.script_version.SubmitScriptVersionReviewRequest
+	15, // 16: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptResources:input_type -> app_center.v1.script_query.ListScriptResourcesRequest
+	16, // 17: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptResource:input_type -> app_center.v1.script_query.GetScriptResourceRequest
+	17, // 18: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptVersions:input_type -> app_center.v1.script_query.ListScriptVersionsRequest
+	18, // 19: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptVersion:input_type -> app_center.v1.script_query.GetScriptVersionRequest
+	19, // 20: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptReviewResult:input_type -> app_center.v1.script_query.GetScriptReviewRequest
+	20, // 21: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptResource:output_type -> app_center.v1.script_resource.ScriptResource
+	20, // 22: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptResourceMetadata:output_type -> app_center.v1.script_resource.ScriptResource
+	21, // 23: app_center.v1.script_authoring.ScriptAuthoringService.CreateOwnScriptVersionDraft:output_type -> app_center.v1.script_version.ScriptVersion
+	21, // 24: app_center.v1.script_authoring.ScriptAuthoringService.ReplaceOwnScriptVersionDraft:output_type -> app_center.v1.script_version.ScriptVersion
+	22, // 25: app_center.v1.script_authoring.ScriptAuthoringService.SubmitOwnScriptVersionReview:output_type -> app_center.v1.script_version.ScriptVersionReviewSubmission
+	1,  // 26: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptResources:output_type -> app_center.v1.script_authoring.ListOwnScriptResourcesResponse
+	0,  // 27: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptResource:output_type -> app_center.v1.script_authoring.OwnScriptResource
+	23, // 28: app_center.v1.script_authoring.ScriptAuthoringService.ListOwnScriptVersions:output_type -> app_center.v1.script_query.ListScriptVersionsResponse
+	2,  // 29: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptVersion:output_type -> app_center.v1.script_authoring.GetOwnScriptVersionResponse
+	4,  // 30: app_center.v1.script_authoring.ScriptAuthoringService.GetOwnScriptReviewResult:output_type -> app_center.v1.script_authoring.OwnScriptReviewResult
+	21, // [21:31] is the sub-list for method output_type
+	11, // [11:21] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_app_center_v1_script_authoring_script_authoring_proto_init() }

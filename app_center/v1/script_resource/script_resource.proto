@@ -29,4 +29,37 @@ message ScriptResource {
   int64 revision = 4;
   google.protobuf.Timestamp created_at = 5;
   google.protobuf.Timestamp updated_at = 6;
+  ScriptScopeSync scope_sync = 7;
+}
+
+enum ScriptScopeSyncStatus {
+  SCRIPT_SCOPE_SYNC_STATUS_UNSPECIFIED = 0;
+  SCRIPT_SCOPE_SYNC_STATUS_PENDING = 1;
+  SCRIPT_SCOPE_SYNC_STATUS_CONFIRMED = 2;
+  SCRIPT_SCOPE_SYNC_STATUS_BLOCKED = 3;
+}
+
+enum ScriptScopeGateReason {
+  SCRIPT_SCOPE_GATE_REASON_UNSPECIFIED = 0;
+  SCRIPT_SCOPE_GATE_REASON_READY = 1;
+  SCRIPT_SCOPE_GATE_REASON_NOT_READY = 2;
+  SCRIPT_SCOPE_GATE_REASON_DISTRIBUTION_SUSPENDED = 3;
+  SCRIPT_SCOPE_GATE_REASON_NOT_PUBLISHED = 4;
+  SCRIPT_SCOPE_GATE_REASON_PLATFORM_DISABLED = 5;
+  SCRIPT_SCOPE_GATE_REASON_AUTHORITY_UNAVAILABLE = 6;
+}
+
+// Current synchronization for the resource or exact content represented by
+// the enclosing record. Absence means no source has been created. This is
+// management evidence and does not convey user consent.
+message ScriptScopeSync {
+  string scope_name = 1;
+  int64 source_revision = 2;
+  optional int64 confirmed_source_revision = 3;
+  ScriptScopeSyncStatus sync_status = 4;
+  google.protobuf.Timestamp last_attempt_at = 5;
+  optional string failure_class = 6;
+  // Resource projections only. READY and PLATFORM_DISABLED require a matching
+  // current Auth observation; a command ACK may leave the reason unspecified.
+  ScriptScopeGateReason gate_reason = 7;
 }

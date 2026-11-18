@@ -84,6 +84,7 @@ message ScriptVersionSummary {
   google.protobuf.Timestamp updated_at = 9;
   // Empty only while this version has never been submitted.
   string review_id = 10;
+  app_center.v1.script_resource.ScriptScopeSync content_scope_sync = 11;
 }
 
 message GetScriptVersionResponse {
