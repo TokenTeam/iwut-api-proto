@@ -20,17 +20,47 @@ var _ = binding.EncodeURL
 const _ = http.SupportPackageIsVersion1
 
 const OperationOAuthGrantServiceListOwnApplicationGrants = "/auth_center.v1.oauth_grant.OAuthGrantService/ListOwnApplicationGrants"
+const OperationOAuthGrantServiceListOwnScriptBindings = "/auth_center.v1.oauth_grant.OAuthGrantService/ListOwnScriptBindings"
 const OperationOAuthGrantServiceRevokeOwnApplicationGrant = "/auth_center.v1.oauth_grant.OAuthGrantService/RevokeOwnApplicationGrant"
 
 type OAuthGrantServiceHTTPServer interface {
 	ListOwnApplicationGrants(context.Context, *ListOwnApplicationGrantsRequest) (*ListOwnApplicationGrantsResponse, error)
+	// ListOwnScriptBindings Current content grants for one own application/channel grant. No App RPC
+	// dependency, token secrets or arbitrary user identity fields are accepted.
+	ListOwnScriptBindings(context.Context, *ListOwnScriptBindingsRequest) (*ListOwnScriptBindingsResponse, error)
 	RevokeOwnApplicationGrant(context.Context, *RevokeOwnApplicationGrantRequest) (*RevokeOwnApplicationGrantResponse, error)
 }
 
 func RegisterOAuthGrantServiceHTTPServer(s *http.Server, srv OAuthGrantServiceHTTPServer) {
 	r := s.Route("/")
+	r.POST("/v1/users/me/application-grants/{grant_id}:listScriptBindings", _OAuthGrantService_ListOwnScriptBindings0_HTTP_Handler(srv))
 	r.POST("/v1/users/me/application-grants:list", _OAuthGrantService_ListOwnApplicationGrants0_HTTP_Handler(srv))
 	r.POST("/v1/users/me/application-grants/{grant_id}:revoke", _OAuthGrantService_RevokeOwnApplicationGrant0_HTTP_Handler(srv))
+}
+
+func _OAuthGrantService_ListOwnScriptBindings0_HTTP_Handler(srv OAuthGrantServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOwnScriptBindingsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationOAuthGrantServiceListOwnScriptBindings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListOwnScriptBindings(ctx, req.(*ListOwnScriptBindingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListOwnScriptBindingsResponse)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _OAuthGrantService_ListOwnApplicationGrants0_HTTP_Handler(srv OAuthGrantServiceHTTPServer) func(ctx http.Context) error {
@@ -82,6 +112,9 @@ func _OAuthGrantService_RevokeOwnApplicationGrant0_HTTP_Handler(srv OAuthGrantSe
 
 type OAuthGrantServiceHTTPClient interface {
 	ListOwnApplicationGrants(ctx context.Context, req *ListOwnApplicationGrantsRequest, opts ...http.CallOption) (rsp *ListOwnApplicationGrantsResponse, err error)
+	// ListOwnScriptBindings Current content grants for one own application/channel grant. No App RPC
+	// dependency, token secrets or arbitrary user identity fields are accepted.
+	ListOwnScriptBindings(ctx context.Context, req *ListOwnScriptBindingsRequest, opts ...http.CallOption) (rsp *ListOwnScriptBindingsResponse, err error)
 	RevokeOwnApplicationGrant(ctx context.Context, req *RevokeOwnApplicationGrantRequest, opts ...http.CallOption) (rsp *RevokeOwnApplicationGrantResponse, err error)
 }
 
@@ -98,6 +131,21 @@ func (c *OAuthGrantServiceHTTPClientImpl) ListOwnApplicationGrants(ctx context.C
 	pattern := "/v1/users/me/application-grants:list"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationOAuthGrantServiceListOwnApplicationGrants))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListOwnScriptBindings Current content grants for one own application/channel grant. No App RPC
+// dependency, token secrets or arbitrary user identity fields are accepted.
+func (c *OAuthGrantServiceHTTPClientImpl) ListOwnScriptBindings(ctx context.Context, in *ListOwnScriptBindingsRequest, opts ...http.CallOption) (*ListOwnScriptBindingsResponse, error) {
+	var out ListOwnScriptBindingsResponse
+	pattern := "/v1/users/me/application-grants/{grant_id}:listScriptBindings"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationOAuthGrantServiceListOwnScriptBindings))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {

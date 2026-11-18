@@ -134,8 +134,8 @@ message ManagedScopeItem {
   auth_center.v1.script_scope.ScopeSource source = 5;
   bool requestable = 6;
   bool available = 7;
-  string contract = 8;
-  string provider_evidence = 9;
+  reserved 8, 9;
+  reserved "contract", "provider_evidence";
   bool platform_enabled = 10;
 }
 message ChangeManagedScopeRequest {

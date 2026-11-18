@@ -2,10 +2,16 @@ syntax = "proto3";
 package auth_center.v1.oauth_grant;
 option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_grant;oauthgrant";
 import "google/api/annotations.proto";
+import "auth_center/v1/script_scope/script_scope.proto";
 import "google/protobuf/timestamp.proto";
 
-// Both methods require the current USER's x-iwut-session carrier.
+// All methods require the current USER's x-iwut-session carrier.
 service OAuthGrantService {
+  // Current content grants for one own application/channel grant. No App RPC
+  // dependency, token secrets or arbitrary user identity fields are accepted.
+  rpc ListOwnScriptBindings(ListOwnScriptBindingsRequest) returns (ListOwnScriptBindingsResponse) {
+    option (google.api.http) = { post: "/v1/users/me/application-grants/{grant_id}:listScriptBindings" body: "*" };
+  }
   rpc ListOwnApplicationGrants(ListOwnApplicationGrantsRequest) returns (ListOwnApplicationGrantsResponse) {
     option (google.api.http) = { post: "/v1/users/me/application-grants:list" body: "*" };
   }
@@ -45,4 +51,15 @@ message RevokeOwnApplicationGrantRequest {
 }
 message RevokeOwnApplicationGrantResponse {
   ApplicationGrant grant = 1;
+}
+
+message ListOwnScriptBindingsRequest {
+  string grant_id = 1 [json_name = "grant_id"];
+  string cursor = 2;
+  // Omitted defaults to 20, explicit values must be 1..50.
+  optional int32 page_size = 3;
+}
+message ListOwnScriptBindingsResponse {
+  repeated auth_center.v1.script_scope.RuntimeScriptBinding bindings = 1;
+  string next_cursor = 2;
 }

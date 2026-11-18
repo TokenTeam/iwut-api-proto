@@ -5,6 +5,7 @@ import (
 
 	oauthclient "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/oauth_client"
 	oauthdelegation "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_delegation"
+	oauthgrant "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_grant"
 	scopecatalog "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog"
 	scopemanagement "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_management"
 	scriptscopesource "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope_source"
@@ -115,5 +116,39 @@ func TestExecutionRequestCarriesOnlyUntrustedTargetSelectors(t *testing.T) {
 	method := service.Methods().ByName("IssueScriptExecutionContext")
 	if method == nil || proto.HasExtension(method.Options(), annotations.E_Http) {
 		t.Fatal("execution proof must remain internal native gRPC")
+	}
+}
+
+func TestOwnScriptBindingsHistoryUsesBoundedOwnGrantRequest(t *testing.T) {
+	request := (&oauthgrant.ListOwnScriptBindingsRequest{}).ProtoReflect().Descriptor()
+	if request.Fields().Len() != 3 || !request.Fields().ByName("page_size").HasPresence() {
+		t.Fatal("history request must contain only own grant selectors and explicit page size")
+	}
+	if request.Fields().ByName("grant_id").JSONName() != "grant_id" {
+		t.Fatal("HTTP path field and JSON binding must match")
+	}
+	response := (&oauthgrant.ListOwnScriptBindingsResponse{}).ProtoReflect().Descriptor()
+	if response.Fields().Len() != 2 || !response.Fields().ByName("bindings").IsList() || response.Fields().ByName("next_cursor") == nil {
+		t.Fatal("history must be a bounded bindings page with continuation")
+	}
+	service := oauthgrant.File_auth_center_v1_oauth_grant_oauth_grant_proto.Services().ByName("OAuthGrantService")
+	method := service.Methods().ByName("ListOwnScriptBindings")
+	if method == nil || !proto.HasExtension(method.Options(), annotations.E_Http) {
+		t.Fatal("own-grant history requires a declared HTTP entry")
+	}
+	rule := proto.GetExtension(method.Options(), annotations.E_Http).(*annotations.HttpRule)
+	if rule.GetPost() != "/v1/users/me/application-grants/{grant_id}:listScriptBindings" || rule.GetBody() != "*" {
+		t.Fatal("own-grant history route changed")
+	}
+}
+
+func TestManagedReadKeepsImmutableRegistrationEvidencePrivate(t *testing.T) {
+	projection := (&scopemanagement.ManagedScopeItem{}).ProtoReflect().Descriptor()
+	if projection.Fields().ByName("contract") != nil || projection.Fields().ByName("provider_evidence") != nil {
+		t.Fatal("management read unexpectedly exposes immutable registration evidence")
+	}
+	registration := (&scopemanagement.RegisterScope{}).ProtoReflect().Descriptor()
+	if registration.Fields().ByName("contract") == nil || registration.Fields().ByName("provider_evidence") == nil {
+		t.Fatal("registration must still record its immutable evidence")
 	}
 }

@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	OAuthGrantService_ListOwnScriptBindings_FullMethodName     = "/auth_center.v1.oauth_grant.OAuthGrantService/ListOwnScriptBindings"
 	OAuthGrantService_ListOwnApplicationGrants_FullMethodName  = "/auth_center.v1.oauth_grant.OAuthGrantService/ListOwnApplicationGrants"
 	OAuthGrantService_RevokeOwnApplicationGrant_FullMethodName = "/auth_center.v1.oauth_grant.OAuthGrantService/RevokeOwnApplicationGrant"
 )
@@ -27,8 +28,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// Both methods require the current USER's x-iwut-session carrier.
+// All methods require the current USER's x-iwut-session carrier.
 type OAuthGrantServiceClient interface {
+	// Current content grants for one own application/channel grant. No App RPC
+	// dependency, token secrets or arbitrary user identity fields are accepted.
+	ListOwnScriptBindings(ctx context.Context, in *ListOwnScriptBindingsRequest, opts ...grpc.CallOption) (*ListOwnScriptBindingsResponse, error)
 	ListOwnApplicationGrants(ctx context.Context, in *ListOwnApplicationGrantsRequest, opts ...grpc.CallOption) (*ListOwnApplicationGrantsResponse, error)
 	RevokeOwnApplicationGrant(ctx context.Context, in *RevokeOwnApplicationGrantRequest, opts ...grpc.CallOption) (*RevokeOwnApplicationGrantResponse, error)
 }
@@ -39,6 +43,16 @@ type oAuthGrantServiceClient struct {
 
 func NewOAuthGrantServiceClient(cc grpc.ClientConnInterface) OAuthGrantServiceClient {
 	return &oAuthGrantServiceClient{cc}
+}
+
+func (c *oAuthGrantServiceClient) ListOwnScriptBindings(ctx context.Context, in *ListOwnScriptBindingsRequest, opts ...grpc.CallOption) (*ListOwnScriptBindingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListOwnScriptBindingsResponse)
+	err := c.cc.Invoke(ctx, OAuthGrantService_ListOwnScriptBindings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *oAuthGrantServiceClient) ListOwnApplicationGrants(ctx context.Context, in *ListOwnApplicationGrantsRequest, opts ...grpc.CallOption) (*ListOwnApplicationGrantsResponse, error) {
@@ -65,8 +79,11 @@ func (c *oAuthGrantServiceClient) RevokeOwnApplicationGrant(ctx context.Context,
 // All implementations must embed UnimplementedOAuthGrantServiceServer
 // for forward compatibility.
 //
-// Both methods require the current USER's x-iwut-session carrier.
+// All methods require the current USER's x-iwut-session carrier.
 type OAuthGrantServiceServer interface {
+	// Current content grants for one own application/channel grant. No App RPC
+	// dependency, token secrets or arbitrary user identity fields are accepted.
+	ListOwnScriptBindings(context.Context, *ListOwnScriptBindingsRequest) (*ListOwnScriptBindingsResponse, error)
 	ListOwnApplicationGrants(context.Context, *ListOwnApplicationGrantsRequest) (*ListOwnApplicationGrantsResponse, error)
 	RevokeOwnApplicationGrant(context.Context, *RevokeOwnApplicationGrantRequest) (*RevokeOwnApplicationGrantResponse, error)
 	mustEmbedUnimplementedOAuthGrantServiceServer()
@@ -79,6 +96,9 @@ type OAuthGrantServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedOAuthGrantServiceServer struct{}
 
+func (UnimplementedOAuthGrantServiceServer) ListOwnScriptBindings(context.Context, *ListOwnScriptBindingsRequest) (*ListOwnScriptBindingsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOwnScriptBindings not implemented")
+}
 func (UnimplementedOAuthGrantServiceServer) ListOwnApplicationGrants(context.Context, *ListOwnApplicationGrantsRequest) (*ListOwnApplicationGrantsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOwnApplicationGrants not implemented")
 }
@@ -104,6 +124,24 @@ func RegisterOAuthGrantServiceServer(s grpc.ServiceRegistrar, srv OAuthGrantServ
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&OAuthGrantService_ServiceDesc, srv)
+}
+
+func _OAuthGrantService_ListOwnScriptBindings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListOwnScriptBindingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OAuthGrantServiceServer).ListOwnScriptBindings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OAuthGrantService_ListOwnScriptBindings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OAuthGrantServiceServer).ListOwnScriptBindings(ctx, req.(*ListOwnScriptBindingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _OAuthGrantService_ListOwnApplicationGrants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -149,6 +187,10 @@ var OAuthGrantService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "auth_center.v1.oauth_grant.OAuthGrantService",
 	HandlerType: (*OAuthGrantServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListOwnScriptBindings",
+			Handler:    _OAuthGrantService_ListOwnScriptBindings_Handler,
+		},
 		{
 			MethodName: "ListOwnApplicationGrants",
 			Handler:    _OAuthGrantService_ListOwnApplicationGrants_Handler,
