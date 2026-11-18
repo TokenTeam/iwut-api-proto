@@ -3,8 +3,11 @@ package contracts_test
 import (
 	"testing"
 
+	appversion "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/application_version"
 	oauthclient "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/oauth_client"
+	scriptdistribution "github.com/TokenTeam/iwut-api-proto/gen/go/app_center/v1/script_distribution"
 	oauthdelegation "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_delegation"
+	oauthgrant "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_grant"
 	scopecatalog "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_catalog"
 	scopemanagement "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/scope_management"
 	scriptscopesource "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope_source"
@@ -115,5 +118,103 @@ func TestExecutionRequestCarriesOnlyUntrustedTargetSelectors(t *testing.T) {
 	method := service.Methods().ByName("IssueScriptExecutionContext")
 	if method == nil || proto.HasExtension(method.Options(), annotations.E_Http) {
 		t.Fatal("execution proof must remain internal native gRPC")
+	}
+}
+
+func TestOwnScriptBindingsHistoryUsesBoundedOwnGrantRequest(t *testing.T) {
+	request := (&oauthgrant.ListOwnScriptBindingsRequest{}).ProtoReflect().Descriptor()
+	if request.Fields().Len() != 3 || !request.Fields().ByName("page_size").HasPresence() {
+		t.Fatal("history request must contain only own grant selectors and explicit page size")
+	}
+	if request.Fields().ByName("grant_id").JSONName() != "grant_id" {
+		t.Fatal("HTTP path field and JSON binding must match")
+	}
+	response := (&oauthgrant.ListOwnScriptBindingsResponse{}).ProtoReflect().Descriptor()
+	if response.Fields().Len() != 2 || !response.Fields().ByName("bindings").IsList() || response.Fields().ByName("next_cursor") == nil {
+		t.Fatal("history must be a bounded bindings page with continuation")
+	}
+	service := oauthgrant.File_auth_center_v1_oauth_grant_oauth_grant_proto.Services().ByName("OAuthGrantService")
+	method := service.Methods().ByName("ListOwnScriptBindings")
+	if method == nil || !proto.HasExtension(method.Options(), annotations.E_Http) {
+		t.Fatal("own-grant history requires a declared HTTP entry")
+	}
+	rule := proto.GetExtension(method.Options(), annotations.E_Http).(*annotations.HttpRule)
+	if rule.GetPost() != "/v1/users/me/application-grants/{grant_id}:listScriptBindings" || rule.GetBody() != "*" {
+		t.Fatal("own-grant history route changed")
+	}
+}
+
+func TestManagedReadKeepsImmutableRegistrationEvidencePrivate(t *testing.T) {
+	projection := (&scopemanagement.ManagedScopeItem{}).ProtoReflect().Descriptor()
+	if projection.Fields().ByName("contract") != nil || projection.Fields().ByName("provider_evidence") != nil {
+		t.Fatal("management read unexpectedly exposes immutable registration evidence")
+	}
+	registration := (&scopemanagement.RegisterScope{}).ProtoReflect().Descriptor()
+	if registration.Fields().ByName("contract") == nil || registration.Fields().ByName("provider_evidence") == nil {
+		t.Fatal("registration must still record its immutable evidence")
+	}
+}
+
+func TestApplicationVersionWritesUseOnlyTypedScopeDeclarations(t *testing.T) {
+	for _, c := range []struct {
+		message proto.Message
+		number  protoreflect.FieldNumber
+		retired []protoreflect.FieldNumber
+	}{
+		{&appversion.CreateApplicationVersionRequest{}, 11, []protoreflect.FieldNumber{7, 8, 10}},
+		{&appversion.DraftApplicationVersionReplacement{}, 10, []protoreflect.FieldNumber{6, 7, 9}},
+	} {
+		descriptor := c.message.ProtoReflect().Descriptor()
+		scopes := descriptor.Fields().ByName("scopes")
+		if scopes == nil || scopes.Number() != c.number || scopes.Message().Name() != "ApplicationScopeDeclarations" {
+			t.Fatalf("%s: typed Scope declaration changed", descriptor.FullName())
+		}
+		for _, number := range c.retired {
+			if !descriptor.ReservedRanges().Has(number) {
+				t.Fatalf("%s: retired field %d is not reserved", descriptor.FullName(), number)
+			}
+		}
+		for _, name := range []protoreflect.Name{"required_scopes", "optional_scopes", "script_references"} {
+			if !descriptor.ReservedNames().Has(name) {
+				t.Fatalf("%s: retired field name %s is not reserved", descriptor.FullName(), name)
+			}
+		}
+	}
+}
+
+func TestScriptExecutionContentRemainsSeparateFromSessionDistribution(t *testing.T) {
+	services := scriptdistribution.File_app_center_v1_script_distribution_script_distribution_proto.Services()
+	execution := services.ByName("ScriptExecutionService")
+	if execution == nil || execution.Methods().Len() != 1 {
+		t.Fatal("expected a dedicated script execution service")
+	}
+	method := execution.Methods().ByName("GetScriptExecutionContent")
+	if method == nil || proto.HasExtension(method.Options(), annotations.E_Http) {
+		t.Fatal("proof-bound content read must remain internal native gRPC")
+	}
+	for _, name := range []protoreflect.Name{"ListPublishedScripts", "GetPublishedScriptContent", "ResolveApplicationScriptManifest", "GetApplicationScriptContent"} {
+		method := services.ByName("ScriptDistributionService").Methods().ByName(name)
+		if method == nil || !proto.HasExtension(method.Options(), annotations.E_Http) {
+			t.Fatalf("existing Session distribution RPC lost its route: %s", name)
+		}
+	}
+}
+
+func TestSingleItemScopeManagementRoutes(t *testing.T) {
+	service := scopemanagement.File_auth_center_v1_scope_management_scope_management_proto.Services().ByName("ScopeManagementService")
+	for methodName, path := range map[protoreflect.Name]string{
+		"GetManagedScope":          "/v1/scope-catalog/items:get",
+		"ListManagedScopes":        "/v1/scope-catalog/items:list",
+		"ChangeManagedScope":       "/v1/scope-catalog/items:change",
+		"GetManagedScopeOperation": "/v1/scope-catalog/items/operations:get",
+	} {
+		method := service.Methods().ByName(methodName)
+		if method == nil || !proto.HasExtension(method.Options(), annotations.E_Http) {
+			t.Fatalf("scope management RPC has no HTTP route: %s", methodName)
+		}
+		rule := proto.GetExtension(method.Options(), annotations.E_Http).(*annotations.HttpRule)
+		if rule.GetPost() != path || rule.GetBody() != "*" {
+			t.Fatalf("scope management route changed: %s", methodName)
+		}
 	}
 }

@@ -993,19 +993,17 @@ func (x *ListManagedScopesResponse) GetNextCursor() string {
 }
 
 type ManagedScopeItem struct {
-	state            protoimpl.MessageState    `protogen:"open.v1"`
-	Definition       *ScopeDefinition          `protobuf:"bytes,1,opt,name=definition,proto3" json:"definition,omitempty"`
-	Revision         int64                     `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
-	UpdatedAt        *timestamppb.Timestamp    `protobuf:"bytes,3,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	ResourceRef      *script_scope.ResourceRef `protobuf:"bytes,4,opt,name=resource_ref,json=resourceRef,proto3" json:"resource_ref,omitempty"`
-	Source           *script_scope.ScopeSource `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
-	Requestable      bool                      `protobuf:"varint,6,opt,name=requestable,proto3" json:"requestable,omitempty"`
-	Available        bool                      `protobuf:"varint,7,opt,name=available,proto3" json:"available,omitempty"`
-	Contract         string                    `protobuf:"bytes,8,opt,name=contract,proto3" json:"contract,omitempty"`
-	ProviderEvidence string                    `protobuf:"bytes,9,opt,name=provider_evidence,json=providerEvidence,proto3" json:"provider_evidence,omitempty"`
-	PlatformEnabled  bool                      `protobuf:"varint,10,opt,name=platform_enabled,json=platformEnabled,proto3" json:"platform_enabled,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state           protoimpl.MessageState    `protogen:"open.v1"`
+	Definition      *ScopeDefinition          `protobuf:"bytes,1,opt,name=definition,proto3" json:"definition,omitempty"`
+	Revision        int64                     `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	UpdatedAt       *timestamppb.Timestamp    `protobuf:"bytes,3,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	ResourceRef     *script_scope.ResourceRef `protobuf:"bytes,4,opt,name=resource_ref,json=resourceRef,proto3" json:"resource_ref,omitempty"`
+	Source          *script_scope.ScopeSource `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	Requestable     bool                      `protobuf:"varint,6,opt,name=requestable,proto3" json:"requestable,omitempty"`
+	Available       bool                      `protobuf:"varint,7,opt,name=available,proto3" json:"available,omitempty"`
+	PlatformEnabled bool                      `protobuf:"varint,10,opt,name=platform_enabled,json=platformEnabled,proto3" json:"platform_enabled,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ManagedScopeItem) Reset() {
@@ -1085,20 +1083,6 @@ func (x *ManagedScopeItem) GetAvailable() bool {
 		return x.Available
 	}
 	return false
-}
-
-func (x *ManagedScopeItem) GetContract() string {
-	if x != nil {
-		return x.Contract
-	}
-	return ""
-}
-
-func (x *ManagedScopeItem) GetProviderEvidence() string {
-	if x != nil {
-		return x.ProviderEvidence
-	}
-	return ""
 }
 
 func (x *ManagedScopeItem) GetPlatformEnabled() bool {
@@ -1264,7 +1248,7 @@ const file_auth_center_v1_scope_management_scope_management_proto_rawDesc = "" +
 	"\x19ListManagedScopesResponse\x12G\n" +
 	"\x05items\x18\x01 \x03(\v21.auth_center.v1.scope_management.ManagedScopeItemR\x05items\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xfe\x03\n" +
+	"nextCursor\"\xde\x03\n" +
 	"\x10ManagedScopeItem\x12P\n" +
 	"\n" +
 	"definition\x18\x01 \x01(\v20.auth_center.v1.scope_management.ScopeDefinitionR\n" +
@@ -1275,11 +1259,10 @@ const file_auth_center_v1_scope_management_scope_management_proto_rawDesc = "" +
 	"\fresource_ref\x18\x04 \x01(\v2(.auth_center.v1.script_scope.ResourceRefR\vresourceRef\x12@\n" +
 	"\x06source\x18\x05 \x01(\v2(.auth_center.v1.script_scope.ScopeSourceR\x06source\x12 \n" +
 	"\vrequestable\x18\x06 \x01(\bR\vrequestable\x12\x1c\n" +
-	"\tavailable\x18\a \x01(\bR\tavailable\x12\x1a\n" +
-	"\bcontract\x18\b \x01(\tR\bcontract\x12+\n" +
-	"\x11provider_evidence\x18\t \x01(\tR\x10providerEvidence\x12)\n" +
+	"\tavailable\x18\a \x01(\bR\tavailable\x12)\n" +
 	"\x10platform_enabled\x18\n" +
-	" \x01(\bR\x0fplatformEnabled\"\xe4\x01\n" +
+	" \x01(\bR\x0fplatformEnabledJ\x04\b\b\x10\tJ\x04\b\t\x10\n" +
+	"R\bcontractR\x11provider_evidence\"\xe4\x01\n" +
 	"\x19ChangeManagedScopeRequest\x12!\n" +
 	"\foperation_id\x18\x01 \x01(\tR\voperationId\x120\n" +
 	"\x11expected_revision\x18\x02 \x01(\x03H\x00R\x10expectedRevision\x88\x01\x01\x12\x16\n" +

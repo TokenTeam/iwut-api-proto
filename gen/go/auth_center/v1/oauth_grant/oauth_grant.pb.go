@@ -7,6 +7,7 @@
 package oauthgrant
 
 import (
+	script_scope "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/script_scope"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -396,11 +397,124 @@ func (x *RevokeOwnApplicationGrantResponse) GetGrant() *ApplicationGrant {
 	return nil
 }
 
+type ListOwnScriptBindingsRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	GrantId string                 `protobuf:"bytes,1,opt,name=grant_id,proto3" json:"grant_id,omitempty"`
+	Cursor  string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	// Omitted defaults to 20, explicit values must be 1..50.
+	PageSize      *int32 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListOwnScriptBindingsRequest) Reset() {
+	*x = ListOwnScriptBindingsRequest{}
+	mi := &file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListOwnScriptBindingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListOwnScriptBindingsRequest) ProtoMessage() {}
+
+func (x *ListOwnScriptBindingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListOwnScriptBindingsRequest.ProtoReflect.Descriptor instead.
+func (*ListOwnScriptBindingsRequest) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ListOwnScriptBindingsRequest) GetGrantId() string {
+	if x != nil {
+		return x.GrantId
+	}
+	return ""
+}
+
+func (x *ListOwnScriptBindingsRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListOwnScriptBindingsRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type ListOwnScriptBindingsResponse struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Bindings      []*script_scope.RuntimeScriptBinding `protobuf:"bytes,1,rep,name=bindings,proto3" json:"bindings,omitempty"`
+	NextCursor    string                               `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListOwnScriptBindingsResponse) Reset() {
+	*x = ListOwnScriptBindingsResponse{}
+	mi := &file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListOwnScriptBindingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListOwnScriptBindingsResponse) ProtoMessage() {}
+
+func (x *ListOwnScriptBindingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListOwnScriptBindingsResponse.ProtoReflect.Descriptor instead.
+func (*ListOwnScriptBindingsResponse) Descriptor() ([]byte, []int) {
+	return file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ListOwnScriptBindingsResponse) GetBindings() []*script_scope.RuntimeScriptBinding {
+	if x != nil {
+		return x.Bindings
+	}
+	return nil
+}
+
+func (x *ListOwnScriptBindingsResponse) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
 var File_auth_center_v1_oauth_grant_oauth_grant_proto protoreflect.FileDescriptor
 
 const file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDesc = "" +
 	"\n" +
-	",auth_center/v1/oauth_grant/oauth_grant.proto\x12\x1aauth_center.v1.oauth_grant\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe2\x02\n" +
+	",auth_center/v1/oauth_grant/oauth_grant.proto\x12\x1aauth_center.v1.oauth_grant\x1a\x1cgoogle/api/annotations.proto\x1a.auth_center/v1/script_scope/script_scope.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe2\x02\n" +
 	"\x10ApplicationGrant\x12\x19\n" +
 	"\bgrant_id\x18\x01 \x01(\tR\agrantId\x12%\n" +
 	"\x0eapplication_id\x18\x02 \x01(\tR\rapplicationId\x12\x18\n" +
@@ -427,12 +541,23 @@ const file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDesc = "" +
 	"\x06scopes\x18\x04 \x03(\tR\x06scopesB\x14\n" +
 	"\x12_expected_revision\"g\n" +
 	"!RevokeOwnApplicationGrantResponse\x12B\n" +
-	"\x05grant\x18\x01 \x01(\v2,.auth_center.v1.oauth_grant.ApplicationGrantR\x05grant*f\n" +
+	"\x05grant\x18\x01 \x01(\v2,.auth_center.v1.oauth_grant.ApplicationGrantR\x05grant\"\x82\x01\n" +
+	"\x1cListOwnScriptBindingsRequest\x12\x1a\n" +
+	"\bgrant_id\x18\x01 \x01(\tR\bgrant_id\x12\x16\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12 \n" +
+	"\tpage_size\x18\x03 \x01(\x05H\x00R\bpageSize\x88\x01\x01B\f\n" +
+	"\n" +
+	"_page_size\"\x8f\x01\n" +
+	"\x1dListOwnScriptBindingsResponse\x12M\n" +
+	"\bbindings\x18\x01 \x03(\v21.auth_center.v1.script_scope.RuntimeScriptBindingR\bbindings\x12\x1f\n" +
+	"\vnext_cursor\x18\x02 \x01(\tR\n" +
+	"nextCursor*f\n" +
 	"\x0eRevocationMode\x12\x1f\n" +
 	"\x1bREVOCATION_MODE_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13REVOCATION_MODE_ALL\x10\x01\x12\x1a\n" +
-	"\x16REVOCATION_MODE_SCOPES\x10\x022\xb5\x03\n" +
-	"\x11OAuthGrantService\x12\xc6\x01\n" +
+	"\x16REVOCATION_MODE_SCOPES\x10\x022\x8e\x05\n" +
+	"\x11OAuthGrantService\x12\xd6\x01\n" +
+	"\x15ListOwnScriptBindings\x128.auth_center.v1.oauth_grant.ListOwnScriptBindingsRequest\x1a9.auth_center.v1.oauth_grant.ListOwnScriptBindingsResponse\"H\x82\xd3\xe4\x93\x02B:\x01*\"=/v1/users/me/application-grants/{grant_id}:listScriptBindings\x12\xc6\x01\n" +
 	"\x18ListOwnApplicationGrants\x12;.auth_center.v1.oauth_grant.ListOwnApplicationGrantsRequest\x1a<.auth_center.v1.oauth_grant.ListOwnApplicationGrantsResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/v1/users/me/application-grants:list\x12\xd6\x01\n" +
 	"\x19RevokeOwnApplicationGrant\x12<.auth_center.v1.oauth_grant.RevokeOwnApplicationGrantRequest\x1a=.auth_center.v1.oauth_grant.RevokeOwnApplicationGrantResponse\"<\x82\xd3\xe4\x93\x026:\x01*\"1/v1/users/me/application-grants/{grant_id}:revokeBRZPgithub.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/oauth_grant;oauthgrantb\x06proto3"
 
@@ -449,7 +574,7 @@ func file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDescGZIP() []byte {
 }
 
 var file_auth_center_v1_oauth_grant_oauth_grant_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_auth_center_v1_oauth_grant_oauth_grant_proto_goTypes = []any{
 	(RevocationMode)(0),                       // 0: auth_center.v1.oauth_grant.RevocationMode
 	(*ApplicationGrant)(nil),                  // 1: auth_center.v1.oauth_grant.ApplicationGrant
@@ -457,23 +582,29 @@ var file_auth_center_v1_oauth_grant_oauth_grant_proto_goTypes = []any{
 	(*ListOwnApplicationGrantsResponse)(nil),  // 3: auth_center.v1.oauth_grant.ListOwnApplicationGrantsResponse
 	(*RevokeOwnApplicationGrantRequest)(nil),  // 4: auth_center.v1.oauth_grant.RevokeOwnApplicationGrantRequest
 	(*RevokeOwnApplicationGrantResponse)(nil), // 5: auth_center.v1.oauth_grant.RevokeOwnApplicationGrantResponse
-	(*timestamppb.Timestamp)(nil),             // 6: google.protobuf.Timestamp
+	(*ListOwnScriptBindingsRequest)(nil),      // 6: auth_center.v1.oauth_grant.ListOwnScriptBindingsRequest
+	(*ListOwnScriptBindingsResponse)(nil),     // 7: auth_center.v1.oauth_grant.ListOwnScriptBindingsResponse
+	(*timestamppb.Timestamp)(nil),             // 8: google.protobuf.Timestamp
+	(*script_scope.RuntimeScriptBinding)(nil), // 9: auth_center.v1.script_scope.RuntimeScriptBinding
 }
 var file_auth_center_v1_oauth_grant_oauth_grant_proto_depIdxs = []int32{
-	6, // 0: auth_center.v1.oauth_grant.ApplicationGrant.created_at:type_name -> google.protobuf.Timestamp
-	6, // 1: auth_center.v1.oauth_grant.ApplicationGrant.updated_at:type_name -> google.protobuf.Timestamp
+	8, // 0: auth_center.v1.oauth_grant.ApplicationGrant.created_at:type_name -> google.protobuf.Timestamp
+	8, // 1: auth_center.v1.oauth_grant.ApplicationGrant.updated_at:type_name -> google.protobuf.Timestamp
 	1, // 2: auth_center.v1.oauth_grant.ListOwnApplicationGrantsResponse.grants:type_name -> auth_center.v1.oauth_grant.ApplicationGrant
 	0, // 3: auth_center.v1.oauth_grant.RevokeOwnApplicationGrantRequest.mode:type_name -> auth_center.v1.oauth_grant.RevocationMode
 	1, // 4: auth_center.v1.oauth_grant.RevokeOwnApplicationGrantResponse.grant:type_name -> auth_center.v1.oauth_grant.ApplicationGrant
-	2, // 5: auth_center.v1.oauth_grant.OAuthGrantService.ListOwnApplicationGrants:input_type -> auth_center.v1.oauth_grant.ListOwnApplicationGrantsRequest
-	4, // 6: auth_center.v1.oauth_grant.OAuthGrantService.RevokeOwnApplicationGrant:input_type -> auth_center.v1.oauth_grant.RevokeOwnApplicationGrantRequest
-	3, // 7: auth_center.v1.oauth_grant.OAuthGrantService.ListOwnApplicationGrants:output_type -> auth_center.v1.oauth_grant.ListOwnApplicationGrantsResponse
-	5, // 8: auth_center.v1.oauth_grant.OAuthGrantService.RevokeOwnApplicationGrant:output_type -> auth_center.v1.oauth_grant.RevokeOwnApplicationGrantResponse
-	7, // [7:9] is the sub-list for method output_type
-	5, // [5:7] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	9, // 5: auth_center.v1.oauth_grant.ListOwnScriptBindingsResponse.bindings:type_name -> auth_center.v1.script_scope.RuntimeScriptBinding
+	6, // 6: auth_center.v1.oauth_grant.OAuthGrantService.ListOwnScriptBindings:input_type -> auth_center.v1.oauth_grant.ListOwnScriptBindingsRequest
+	2, // 7: auth_center.v1.oauth_grant.OAuthGrantService.ListOwnApplicationGrants:input_type -> auth_center.v1.oauth_grant.ListOwnApplicationGrantsRequest
+	4, // 8: auth_center.v1.oauth_grant.OAuthGrantService.RevokeOwnApplicationGrant:input_type -> auth_center.v1.oauth_grant.RevokeOwnApplicationGrantRequest
+	7, // 9: auth_center.v1.oauth_grant.OAuthGrantService.ListOwnScriptBindings:output_type -> auth_center.v1.oauth_grant.ListOwnScriptBindingsResponse
+	3, // 10: auth_center.v1.oauth_grant.OAuthGrantService.ListOwnApplicationGrants:output_type -> auth_center.v1.oauth_grant.ListOwnApplicationGrantsResponse
+	5, // 11: auth_center.v1.oauth_grant.OAuthGrantService.RevokeOwnApplicationGrant:output_type -> auth_center.v1.oauth_grant.RevokeOwnApplicationGrantResponse
+	9, // [9:12] is the sub-list for method output_type
+	6, // [6:9] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_auth_center_v1_oauth_grant_oauth_grant_proto_init() }
@@ -482,13 +613,14 @@ func file_auth_center_v1_oauth_grant_oauth_grant_proto_init() {
 		return
 	}
 	file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes[3].OneofWrappers = []any{}
+	file_auth_center_v1_oauth_grant_oauth_grant_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDesc), len(file_auth_center_v1_oauth_grant_oauth_grant_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
