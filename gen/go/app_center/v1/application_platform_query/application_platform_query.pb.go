@@ -80,8 +80,10 @@ type SearchPlatformApplicationsQuery struct {
 	ArchiveStatuses []string `protobuf:"bytes,6,rep,name=archive_statuses,json=archiveStatuses,proto3" json:"archive_statuses,omitempty"`
 	PageSize        int32    `protobuf:"varint,7,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
 	PageToken       string   `protobuf:"bytes,8,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Case-insensitive literal substring of the technical name. Empty means all.
+	NameContains  string `protobuf:"bytes,9,opt,name=name_contains,json=nameContains,proto3" json:"name_contains,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SearchPlatformApplicationsQuery) Reset() {
@@ -166,6 +168,13 @@ func (x *SearchPlatformApplicationsQuery) GetPageSize() int32 {
 func (x *SearchPlatformApplicationsQuery) GetPageToken() string {
 	if x != nil {
 		return x.PageToken
+	}
+	return ""
+}
+
+func (x *SearchPlatformApplicationsQuery) GetNameContains() string {
+	if x != nil {
+		return x.NameContains
 	}
 	return ""
 }
@@ -405,7 +414,7 @@ const file_app_center_v1_application_platform_query_application_platform_query_p
 	"\n" +
 	"Iapp_center/v1/application_platform_query/application_platform_query.proto\x12(app_center.v1.application_platform_query\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x84\x01\n" +
 	"!SearchPlatformApplicationsRequest\x12_\n" +
-	"\x05query\x18\x01 \x01(\v2I.app_center.v1.application_platform_query.SearchPlatformApplicationsQueryR\x05query\"\xe9\x02\n" +
+	"\x05query\x18\x01 \x01(\v2I.app_center.v1.application_platform_query.SearchPlatformApplicationsQueryR\x05query\"\x8e\x03\n" +
 	"\x1fSearchPlatformApplicationsQuery\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\tR\rapplicationId\x12\x1f\n" +
 	"\vname_prefix\x18\x02 \x01(\tR\n" +
@@ -416,7 +425,8 @@ const file_app_center_v1_application_platform_query_application_platform_query_p
 	"\x10archive_statuses\x18\x06 \x03(\tR\x0farchiveStatuses\x12\x1b\n" +
 	"\tpage_size\x18\a \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\b \x01(\tR\tpageToken\"N\n" +
+	"page_token\x18\b \x01(\tR\tpageToken\x12#\n" +
+	"\rname_contains\x18\t \x01(\tR\fnameContains\"N\n" +
 	"$GetPlatformApplicationSummaryRequest\x12&\n" +
 	"\x0eapplication_id\x18\x01 \x01(\tR\x0eapplication_id\"\x99\x04\n" +
 	"\x1aPlatformApplicationSummary\x12%\n" +

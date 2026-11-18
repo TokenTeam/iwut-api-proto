@@ -27,6 +27,8 @@ message SearchPlatformApplicationsQuery {
   repeated string archive_statuses = 6;
   int32 page_size = 7;
   string page_token = 8;
+  // Case-insensitive literal substring of the technical name. Empty means all.
+  string name_contains = 9;
 }
 // The path binding uses the Proto field name, including in generated HTTP clients.
 message GetPlatformApplicationSummaryRequest { string application_id = 1 [json_name = "application_id"]; }
