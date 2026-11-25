@@ -58,6 +58,7 @@ PROTO_FILES := \
 	auth_center/v1/application_operations_permission/application_operations_permission.proto \
 	auth_center/v1/script_permission/script_permission.proto \
 	auth_center/v1/managed_user_search/managed_user_search.proto \
+	auth_center/v1/managed_user_search/managed_user_lookup.proto \
 	auth_center/v1/academic_year_policy/academic_year_policy.proto \
 	auth_center/v1/script_scope/script_scope.proto \
 	auth_center/v1/script_scope_source/script_scope_source.proto \
@@ -161,6 +162,7 @@ HTTP_PROTO_FILES := \
 	auth_center/v1/application_operations_permission/application_operations_permission.proto \
 	auth_center/v1/script_permission/script_permission.proto \
 	auth_center/v1/managed_user_search/managed_user_search.proto \
+	auth_center/v1/managed_user_search/managed_user_lookup.proto \
 	auth_center/v1/academic_year_policy/academic_year_policy.proto \
 	auth_center/v1/scope_management/scope_management.proto \
 	app_center/v1/application_operations/application_operations.proto \
