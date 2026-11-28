@@ -1,0 +1,80 @@
+syntax = "proto3";
+package auth_center.v1.managed_user_search;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "auth_center/v1/developer_status/developer_status.proto";
+import "auth_center/v1/managed_user_search/managed_user_directory_search.proto";
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/managed_user_search;managedusersearch";
+
+// Returns a read-only governance table. Each page requires current full
+// platform administrator authority.
+service PersonnelGovernanceQueryService {
+  rpc ListPersonnel(ListPersonnelRequest) returns (ListPersonnelResponse) {
+    option (google.api.http) = {
+      post: "/v1/personnel-governance:query"
+      body: "*"
+    };
+  }
+}
+
+enum PersonnelGovernanceSource {
+  PERSONNEL_GOVERNANCE_SOURCE_UNSPECIFIED = 0;
+  PERSONNEL_GOVERNANCE_SOURCE_ADMIN_ROSTER = 1;
+  PERSONNEL_GOVERNANCE_SOURCE_SEARCH = 2;
+}
+
+message ListPersonnelRequest {
+  // Required. Selects either the granted administrator roster or a directory
+  // search.
+  PersonnelGovernanceSource source = 1;
+  // Omit for ADMIN_ROSTER. SEARCH requires the original query, also on
+  // continuation requests.
+  optional string query = 2;
+  // Zero defaults to 20. Other values must be 3 through 50 inclusive.
+  int32 page_size = 3;
+  // Empty starts a new result set. Continuation requires the same source,
+  // query, and effective page size.
+  string page_token = 4;
+}
+
+message PersonnelPlatformAdministratorSummary {
+  bool granted = 1;
+  bool effective = 2;
+}
+
+message PersonnelPermissionCount {
+  uint32 granted_count = 1;
+  uint32 effective_count = 2;
+}
+
+message PersonnelGovernanceItem {
+  string auth_id = 1;
+  // Null when the USER has no confirmed developer handle.
+  google.protobuf.StringValue developer_handle = 2;
+  auth_center.v1.developer_status.AccountStatus account_status = 3;
+  // Null when the USER has not applied for Developer status.
+  google.protobuf.StringValue developer_status = 4;
+  PersonnelPlatformAdministratorSummary platform_administrator = 5;
+  // Counts of application profile and version review permissions (0–2).
+  PersonnelPermissionCount application_review = 6;
+  // Counts of application search, suspend and restore permissions (0–3).
+  PersonnelPermissionCount application_operations = 7;
+  // Counts of script review, publish, suspend and restore permissions (0–4).
+  PersonnelPermissionCount script = 8;
+  // The highest-priority match for SEARCH. Absent for ADMIN_ROSTER.
+  optional ManagedUserDirectoryMatchType match_type = 9;
+}
+
+message ListPersonnelResponse {
+  // The roster is ordered by binary Auth ID. Search uses directory match
+  // priority followed by binary Auth ID. Search can return an empty page with
+  // a continuation token.
+  repeated PersonnelGovernanceItem items = 1;
+  // Empty when the selected result set is exhausted.
+  string next_page_token = 2;
+  // Server observation time for this page.
+  google.protobuf.Timestamp observed_at = 3;
+}
