@@ -1,0 +1,75 @@
+syntax = "proto3";
+package auth_center.v1.application_permission_management;
+
+import "google/api/annotations.proto";
+import "auth_center/v1/developer_status/developer_status.proto";
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/application_permission_management;applicationpermissionmanagement";
+
+// Requires an Auth-audience USER with auth.platform-admin.manage and current
+// full platform administrator authority.
+service ApplicationPermissionManagementService {
+  rpc GetApplicationPermissions(GetApplicationPermissionsRequest) returns (ApplicationPermissions) {
+    option (google.api.http) = {
+      post: "/v1/application-permissions:get"
+      body: "*"
+    };
+  }
+  rpc ManageApplicationPermission(ManageApplicationPermissionRequest) returns (ApplicationPermissionChanged) {
+    option (google.api.http) = {
+      post: "/v1/application-permissions:manage"
+      body: "*"
+    };
+  }
+}
+
+enum ApplicationPermissionAction {
+  APPLICATION_PERMISSION_ACTION_UNSPECIFIED = 0;
+  APPLICATION_PERMISSION_ACTION_GRANT = 1;
+  APPLICATION_PERMISSION_ACTION_REVOKE = 2;
+}
+
+message GetApplicationPermissionsRequest {
+  string subject_auth_id = 1;
+}
+
+message ManageApplicationPermissionRequest {
+  string subject_auth_id = 1;
+  // Exactly one of the five permission IDs listed in ApplicationPermissions.
+  string permission = 2;
+  ApplicationPermissionAction action = 3;
+  // Required and positive. Shared across permission management operations.
+  // ProtoJSON represents this revision as a decimal string.
+  optional int64 expected_permission_revision = 4;
+  // Audit reason, 1 to 1024 UTF-8 bytes after trimming.
+  string reason = 5;
+}
+
+message ApplicationPermissionState {
+  string permission = 1;
+  bool granted = 2;
+  bool effective = 3;
+  // EMAIL_REQUIRED and EMAIL_RECOVERY_UNAVAILABLE apply to operations
+  // grants. HTTP emits an empty array when no blockers apply.
+  repeated string grant_blockers = 4;
+}
+
+message ApplicationPermissions {
+  string subject_auth_id = 1;
+  auth_center.v1.developer_status.AccountStatus account_status = 2;
+  int64 permission_revision = 3;
+  // All five permissions from the same observation, in this order:
+  // app.profile.review, app.version.review, app.application.search,
+  // app.application.suspend, app.application.restore.
+  repeated ApplicationPermissionState permissions = 4;
+}
+
+message ApplicationPermissionChanged {
+  string subject_auth_id = 1;
+  auth_center.v1.developer_status.AccountStatus account_status = 2;
+  // The single permission changed by the committed command.
+  string permission = 3;
+  bool granted = 4;
+  bool effective = 5;
+  int64 permission_revision = 6;
+}

@@ -56,6 +56,7 @@ PROTO_FILES := \
 	auth_center/v1/campus_certification/campus_certification.proto \
 	auth_center/v1/application_user_storage/application_user_storage.proto \
 	auth_center/v1/application_operations_permission/application_operations_permission.proto \
+	auth_center/v1/application_permission_management/application_permission_management.proto \
 	auth_center/v1/script_permission/script_permission.proto \
 	auth_center/v1/managed_user_search/managed_user_search.proto \
 	auth_center/v1/managed_user_search/managed_user_lookup.proto \
@@ -163,6 +164,7 @@ HTTP_PROTO_FILES := \
 	auth_center/v1/campus_certification/campus_certification.proto \
 	auth_center/v1/application_user_storage/application_user_storage.proto \
 	auth_center/v1/application_operations_permission/application_operations_permission.proto \
+	auth_center/v1/application_permission_management/application_permission_management.proto \
 	auth_center/v1/script_permission/script_permission.proto \
 	auth_center/v1/managed_user_search/managed_user_search.proto \
 	auth_center/v1/managed_user_search/managed_user_lookup.proto \
@@ -243,6 +245,7 @@ GENERATED_DIRS := \
 	auth_center/v1/campus_certification \
 	auth_center/v1/application_user_storage \
 	auth_center/v1/application_operations_permission \
+	auth_center/v1/application_permission_management \
 	auth_center/v1/script_permission \
 	auth_center/v1/managed_user_search \
 	auth_center/v1/academic_year_policy \
