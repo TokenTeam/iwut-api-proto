@@ -1,0 +1,38 @@
+syntax = "proto3";
+package auth_center.v1.platform_administrator;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "auth_center/v1/platform_administrator/platform_administrator.proto";
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/platform_administrator;platformadministrator";
+
+// Lists granted administrators for the governance roster. Requires current
+// full platform administrator authority on every page.
+service PlatformAdministratorRosterService {
+  rpc ListPlatformAdministratorRoster(ListPlatformAdministratorsRequest) returns (PlatformAdministratorRosterPage) {
+    option (google.api.http) = {
+      post: "/v1/platform-administrators:roster"
+      body: "*"
+    };
+  }
+}
+
+message PlatformAdministratorRosterItem {
+  string subject_auth_id = 1;
+  AccountStatus account_status = 2;
+  // True for active administrators. Disabled administrators stay on the roster.
+  bool effective = 3;
+  // Null when the account has no confirmed developer handle.
+  google.protobuf.StringValue developer_handle = 4;
+}
+
+message PlatformAdministratorRosterPage {
+  // Granted administrators ordered by binary Auth ID.
+  repeated PlatformAdministratorRosterItem items = 1;
+  // Last returned Auth ID when there is another page. Empty at the end.
+  string next_after_auth_id = 2;
+  // Server observation time for this page.
+  google.protobuf.Timestamp observed_at = 3;
+}
