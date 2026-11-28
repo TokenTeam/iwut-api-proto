@@ -1,0 +1,65 @@
+syntax = "proto3";
+package auth_center.v1.managed_user_search;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "auth_center/v1/developer_status/developer_status.proto";
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/managed_user_search;managedusersearch";
+
+// Searches all eligible identifier types in one request. Requires current
+// full platform administrator authority on every page.
+service ManagedUserDirectoryService {
+  rpc SearchDirectory(SearchDirectoryRequest) returns (SearchDirectoryResponse) {
+    option (google.api.http) = {
+      post: "/v1/managed-users:search-directory"
+      body: "*"
+    };
+  }
+}
+
+// Match groups in priority order. A result uses its highest-priority match.
+enum ManagedUserDirectoryMatchType {
+  MANAGED_USER_DIRECTORY_MATCH_TYPE_UNSPECIFIED = 0;
+  MANAGED_USER_DIRECTORY_MATCH_TYPE_AUTH_ID_EXACT = 1;
+  MANAGED_USER_DIRECTORY_MATCH_TYPE_EMAIL_EXACT = 2;
+  MANAGED_USER_DIRECTORY_MATCH_TYPE_DEVELOPER_HANDLE_EXACT = 3;
+  MANAGED_USER_DIRECTORY_MATCH_TYPE_AUTH_ID_PREFIX = 4;
+  MANAGED_USER_DIRECTORY_MATCH_TYPE_DEVELOPER_HANDLE_CONTAINS = 5;
+}
+
+message SearchDirectoryRequest {
+  // Send the original UTF-8 input, up to 256 bytes and containing at least
+  // one non-whitespace character. The server checks each eligible match rule,
+  // including exact matching against a current verified email binding.
+  string query = 1;
+  // Zero defaults to 20. Explicit values are 3 through 50 inclusive.
+  int32 page_size = 2;
+  // Empty starts a new search. Pass through the server's opaque token (at
+  // most 4096 bytes) with the same query and effective page size.
+  string page_token = 3;
+}
+
+message ManagedUserDirectoryItem {
+  string auth_id = 1;
+  // Null if the USER has no confirmed developer handle.
+  google.protobuf.StringValue developer_handle = 2;
+  // Only ACCOUNT_STATUS_ACTIVE and ACCOUNT_STATUS_DISABLED are returned.
+  auth_center.v1.developer_status.AccountStatus account_status = 3;
+  // Null if the USER has not applied. Otherwise one of
+  // PENDING, APPROVED, REJECTED, SUSPENDED, or WITHDRAWN.
+  google.protobuf.StringValue developer_status = 4;
+  // The server always supplies a concrete match type.
+  ManagedUserDirectoryMatchType match_type = 5;
+}
+
+message SearchDirectoryResponse {
+  // Results are deduplicated by Auth ID and ordered by match group, then
+  // binary Auth ID within each group. An empty page may have a continuation.
+  repeated ManagedUserDirectoryItem items = 1;
+  // Empty when all eligible match groups have been exhausted.
+  string next_page_token = 2;
+  // Server observation time for this page.
+  google.protobuf.Timestamp as_of = 3;
+}
