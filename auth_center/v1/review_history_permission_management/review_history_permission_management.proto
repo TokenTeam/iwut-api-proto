@@ -1,0 +1,80 @@
+syntax = "proto3";
+package auth_center.v1.review_history_permission_management;
+
+import "google/api/annotations.proto";
+import "auth_center/v1/developer_status/developer_status.proto";
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/review_history_permission_management;reviewhistorypermissionmanagement";
+
+service ReviewHistoryPermissionManagementService {
+  rpc GetReviewHistoryPermissions(GetReviewHistoryPermissionsRequest) returns (ReviewHistoryPermissions) {
+    option (google.api.http) = {
+      post: "/v1/review-history-permissions:get"
+      body: "*"
+    };
+  }
+  rpc ManageReviewHistoryPermission(ManageReviewHistoryPermissionRequest) returns (ReviewHistoryPermissionChanged) {
+    option (google.api.http) = {
+      post: "/v1/review-history-permissions:manage"
+      body: "*"
+    };
+  }
+  // Any current ACTIVE USER may read their own effective workspace permissions.
+  rpc GetOwnReviewWorkspacePermissions(GetOwnReviewWorkspacePermissionsRequest) returns (OwnReviewWorkspacePermissions) {
+    option (google.api.http) = { get: "/v1/users/me/review-workspace-permissions" };
+  }
+}
+
+enum ReviewHistoryPermissionAction {
+  REVIEW_HISTORY_PERMISSION_ACTION_UNSPECIFIED = 0;
+  REVIEW_HISTORY_PERMISSION_ACTION_GRANT = 1;
+  REVIEW_HISTORY_PERMISSION_ACTION_REVOKE = 2;
+}
+
+message GetReviewHistoryPermissionsRequest {
+  string subject_auth_id = 1;
+}
+
+message ManageReviewHistoryPermissionRequest {
+  string subject_auth_id = 1;
+  // The exact permission ID app.profile.review.history.read.
+  string permission = 2;
+  ReviewHistoryPermissionAction action = 3;
+  // Required and positive. ProtoJSON uses a decimal string.
+  optional int64 expected_permission_revision = 4;
+  // Audit reason, 1 to 1024 UTF-8 bytes after trimming.
+  string reason = 5;
+}
+
+message ReviewHistoryPermissionState {
+  string permission = 1;
+  bool granted = 2;
+  bool effective = 3;
+}
+
+message ReviewHistoryPermissions {
+  string subject_auth_id = 1;
+  auth_center.v1.developer_status.AccountStatus account_status = 2;
+  int64 permission_revision = 3;
+  // Exactly one entry for app.profile.review.history.read.
+  repeated ReviewHistoryPermissionState permissions = 4;
+}
+
+message ReviewHistoryPermissionChanged {
+  string subject_auth_id = 1;
+  auth_center.v1.developer_status.AccountStatus account_status = 2;
+  string permission = 3;
+  bool granted = 4;
+  bool effective = 5;
+  int64 permission_revision = 6;
+}
+
+message GetOwnReviewWorkspacePermissionsRequest {}
+
+message OwnReviewWorkspacePermissions {
+  string subject_auth_id = 1;
+  int64 permission_revision = 2;
+  // Sorted subset of app.profile.review and app.profile.review.history.read.
+  // HTTP emits an empty array when the caller has neither permission.
+  repeated string effective_permissions = 3;
+}

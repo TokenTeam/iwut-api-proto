@@ -48,6 +48,7 @@ PROTO_FILES := \
 	app_center/v1/application_review_query/application_review_query.proto \
 	app_center/v1/application_review_query/error_reason.proto \
 	app_center/v1/application_profile_review_query/application_profile_review_query.proto \
+	app_center/v1/application_profile_review_query/application_profile_review_workspace.proto \
 	app_center/v1/application_profile_review_query/error_reason.proto \
 	auth_center/v1/credential_management/credential_management.proto \
 	auth_center/v3/email_account/email_account.proto \
@@ -57,6 +58,7 @@ PROTO_FILES := \
 	auth_center/v1/application_user_storage/application_user_storage.proto \
 	auth_center/v1/application_operations_permission/application_operations_permission.proto \
 	auth_center/v1/application_permission_management/application_permission_management.proto \
+	auth_center/v1/review_history_permission_management/review_history_permission_management.proto \
 	auth_center/v1/script_permission/script_permission.proto \
 	auth_center/v1/managed_user_search/managed_user_search.proto \
 	auth_center/v1/managed_user_search/managed_user_lookup.proto \
@@ -156,6 +158,7 @@ HTTP_PROTO_FILES := \
 	app_center/v1/application_review_query/application_review_query.proto \
 	app_center/v1/application_review_query/error_reason.proto \
 	app_center/v1/application_profile_review_query/application_profile_review_query.proto \
+	app_center/v1/application_profile_review_query/application_profile_review_workspace.proto \
 	app_center/v1/application_profile_review_query/error_reason.proto \
 	auth_center/v1/credential_management/credential_management.proto \
 	auth_center/v3/email_account/email_account.proto \
@@ -165,6 +168,7 @@ HTTP_PROTO_FILES := \
 	auth_center/v1/application_user_storage/application_user_storage.proto \
 	auth_center/v1/application_operations_permission/application_operations_permission.proto \
 	auth_center/v1/application_permission_management/application_permission_management.proto \
+	auth_center/v1/review_history_permission_management/review_history_permission_management.proto \
 	auth_center/v1/script_permission/script_permission.proto \
 	auth_center/v1/managed_user_search/managed_user_search.proto \
 	auth_center/v1/managed_user_search/managed_user_lookup.proto \
@@ -246,6 +250,7 @@ GENERATED_DIRS := \
 	auth_center/v1/application_user_storage \
 	auth_center/v1/application_operations_permission \
 	auth_center/v1/application_permission_management \
+	auth_center/v1/review_history_permission_management \
 	auth_center/v1/script_permission \
 	auth_center/v1/managed_user_search \
 	auth_center/v1/academic_year_policy \
