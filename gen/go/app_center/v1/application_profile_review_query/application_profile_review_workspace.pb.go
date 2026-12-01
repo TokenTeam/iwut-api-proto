@@ -399,12 +399,14 @@ func (x *GetApplicationProfileReviewHistoryRequest) GetSource() ProfileReviewWor
 }
 
 type ProfileReviewWorkspaceDecision struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Outcome       ProfileReviewWorkspaceOutcome `protobuf:"varint,1,opt,name=outcome,proto3,enum=app_center.v1.application_profile_review_query.ProfileReviewWorkspaceOutcome" json:"outcome,omitempty"`
-	DecidedBy     string                        `protobuf:"bytes,2,opt,name=decided_by,json=decidedBy,proto3" json:"decided_by,omitempty"`
-	DecidedAt     *timestamppb.Timestamp        `protobuf:"bytes,3,opt,name=decided_at,json=decidedAt,proto3" json:"decided_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState        `protogen:"open.v1"`
+	Outcome   ProfileReviewWorkspaceOutcome `protobuf:"varint,1,opt,name=outcome,proto3,enum=app_center.v1.application_profile_review_query.ProfileReviewWorkspaceOutcome" json:"outcome,omitempty"`
+	DecidedBy string                        `protobuf:"bytes,2,opt,name=decided_by,json=decidedBy,proto3" json:"decided_by,omitempty"`
+	DecidedAt *timestamppb.Timestamp        `protobuf:"bytes,3,opt,name=decided_at,json=decidedAt,proto3" json:"decided_at,omitempty"`
+	// The decision actor's current verified developer handle, when available.
+	DecidedByDeveloperHandle *string `protobuf:"bytes,4,opt,name=decided_by_developer_handle,json=decidedByDeveloperHandle,proto3,oneof" json:"decided_by_developer_handle,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *ProfileReviewWorkspaceDecision) Reset() {
@@ -456,6 +458,13 @@ func (x *ProfileReviewWorkspaceDecision) GetDecidedAt() *timestamppb.Timestamp {
 		return x.DecidedAt
 	}
 	return nil
+}
+
+func (x *ProfileReviewWorkspaceDecision) GetDecidedByDeveloperHandle() string {
+	if x != nil && x.DecidedByDeveloperHandle != nil {
+		return *x.DecidedByDeveloperHandle
+	}
+	return ""
 }
 
 type ApplicationProfileReviewWorkspaceItem struct {
@@ -685,8 +694,11 @@ type ApplicationProfileReviewHistoryDetail struct {
 	Review          *application_profile_review.ApplicationProfileReviewRecord `protobuf:"bytes,3,opt,name=review,proto3" json:"review,omitempty"`
 	ReviewPolicy    *ProfileReviewPolicyContext                                `protobuf:"bytes,4,opt,name=review_policy,json=reviewPolicy,proto3" json:"review_policy,omitempty"`
 	AsOf            *timestamppb.Timestamp                                     `protobuf:"bytes,5,opt,name=as_of,json=asOf,proto3" json:"as_of,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// The current verified developer handle of the actor in review.decision,
+	// when available.
+	DecidedByDeveloperHandle *string `protobuf:"bytes,6,opt,name=decided_by_developer_handle,json=decidedByDeveloperHandle,proto3,oneof" json:"decided_by_developer_handle,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *ApplicationProfileReviewHistoryDetail) Reset() {
@@ -754,6 +766,13 @@ func (x *ApplicationProfileReviewHistoryDetail) GetAsOf() *timestamppb.Timestamp
 	return nil
 }
 
+func (x *ApplicationProfileReviewHistoryDetail) GetDecidedByDeveloperHandle() string {
+	if x != nil && x.DecidedByDeveloperHandle != nil {
+		return *x.DecidedByDeveloperHandle
+	}
+	return ""
+}
+
 var File_app_center_v1_application_profile_review_query_application_profile_review_workspace_proto protoreflect.FileDescriptor
 
 const file_app_center_v1_application_profile_review_query_application_profile_review_workspace_proto_rawDesc = "" +
@@ -774,13 +793,15 @@ const file_app_center_v1_application_profile_review_query_application_profile_re
 	"\x0eapplication_id\x18\x01 \x01(\tR\x0eapplication_id\x120\n" +
 	"\x13profile_revision_id\x18\x02 \x01(\tR\x13profile_revision_id\x12,\n" +
 	"\x11profile_review_id\x18\x03 \x01(\tR\x11profile_review_id\x12d\n" +
-	"\x06source\x18\x04 \x01(\x0e2L.app_center.v1.application_profile_review_query.ProfileReviewWorkspaceSourceR\x06source\"\xe3\x01\n" +
+	"\x06source\x18\x04 \x01(\x0e2L.app_center.v1.application_profile_review_query.ProfileReviewWorkspaceSourceR\x06source\"\xc7\x02\n" +
 	"\x1eProfileReviewWorkspaceDecision\x12g\n" +
 	"\aoutcome\x18\x01 \x01(\x0e2M.app_center.v1.application_profile_review_query.ProfileReviewWorkspaceOutcomeR\aoutcome\x12\x1d\n" +
 	"\n" +
 	"decided_by\x18\x02 \x01(\tR\tdecidedBy\x129\n" +
 	"\n" +
-	"decided_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tdecidedAt\"\xe7\x05\n" +
+	"decided_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tdecidedAt\x12B\n" +
+	"\x1bdecided_by_developer_handle\x18\x04 \x01(\tH\x00R\x18decidedByDeveloperHandle\x88\x01\x01B\x1e\n" +
+	"\x1c_decided_by_developer_handle\"\xe7\x05\n" +
 	"%ApplicationProfileReviewWorkspaceItem\x12%\n" +
 	"\x0eapplication_id\x18\x01 \x01(\tR\rapplicationId\x12)\n" +
 	"\x10application_name\x18\x02 \x01(\tR\x0fapplicationName\x12.\n" +
@@ -800,13 +821,15 @@ const file_app_center_v1_application_profile_review_query_application_profile_re
 	"%ApplicationProfileReviewWorkspacePage\x12k\n" +
 	"\x05items\x18\x01 \x03(\v2U.app_center.v1.application_profile_review_query.ApplicationProfileReviewWorkspaceItemR\x05items\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12/\n" +
-	"\x05as_of\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x04asOf\"\xf2\x02\n" +
+	"\x05as_of\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x04asOf\"\xd6\x03\n" +
 	"%ApplicationProfileReviewHistoryDetail\x12)\n" +
 	"\x10application_name\x18\x01 \x01(\tR\x0fapplicationName\x12\x1a\n" +
 	"\bsequence\x18\x02 \x01(\x05R\bsequence\x12`\n" +
 	"\x06review\x18\x03 \x01(\v2H.app_center.v1.application_profile_review.ApplicationProfileReviewRecordR\x06review\x12o\n" +
 	"\rreview_policy\x18\x04 \x01(\v2J.app_center.v1.application_profile_review_query.ProfileReviewPolicyContextR\freviewPolicy\x12/\n" +
-	"\x05as_of\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x04asOf*o\n" +
+	"\x05as_of\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x04asOf\x12B\n" +
+	"\x1bdecided_by_developer_handle\x18\x06 \x01(\tH\x00R\x18decidedByDeveloperHandle\x88\x01\x01B\x1e\n" +
+	"\x1c_decided_by_developer_handle*o\n" +
 	"\x1cProfileReviewWorkspaceSource\x12/\n" +
 	"+PROFILE_REVIEW_WORKSPACE_SOURCE_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aPENDING\x10\x01\x12\b\n" +
@@ -892,10 +915,12 @@ func file_app_center_v1_application_profile_review_query_application_profile_rev
 		(*ListApplicationProfileReviewWorkspaceQuery_NameContains)(nil),
 		(*ListApplicationProfileReviewWorkspaceQuery_ApplicationId)(nil),
 	}
+	file_app_center_v1_application_profile_review_query_application_profile_review_workspace_proto_msgTypes[3].OneofWrappers = []any{}
 	file_app_center_v1_application_profile_review_query_application_profile_review_workspace_proto_msgTypes[4].OneofWrappers = []any{
 		(*ApplicationProfileReviewWorkspaceItem_Pending)(nil),
 		(*ApplicationProfileReviewWorkspaceItem_Decided)(nil),
 	}
+	file_app_center_v1_application_profile_review_query_application_profile_review_workspace_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

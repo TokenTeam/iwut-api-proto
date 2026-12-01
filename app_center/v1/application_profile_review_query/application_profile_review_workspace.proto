@@ -70,6 +70,8 @@ message ProfileReviewWorkspaceDecision {
   ProfileReviewWorkspaceOutcome outcome = 1;
   string decided_by = 2;
   google.protobuf.Timestamp decided_at = 3;
+  // The decision actor's current verified developer handle, when available.
+  optional string decided_by_developer_handle = 4;
 }
 
 message ApplicationProfileReviewWorkspaceItem {
@@ -104,4 +106,7 @@ message ApplicationProfileReviewHistoryDetail {
   app_center.v1.application_profile_review.ApplicationProfileReviewRecord review = 3;
   ProfileReviewPolicyContext review_policy = 4;
   google.protobuf.Timestamp as_of = 5;
+  // The current verified developer handle of the actor in review.decision,
+  // when available.
+  optional string decided_by_developer_handle = 6;
 }

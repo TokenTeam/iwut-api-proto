@@ -1,0 +1,27 @@
+syntax = "proto3";
+package auth_center.v1.profile_review_actor_handle;
+
+option go_package = "github.com/TokenTeam/iwut-api-proto/gen/go/auth_center/v1/profile_review_actor_handle;profilereviewactorhandle";
+
+// Native gRPC only. Requires the App Center service identity with the exact
+// auth.profile-review-actor-handle.read permission.
+service ProfileReviewActorHandleDirectory {
+  rpc BatchGetProfileReviewActorHandles(BatchGetProfileReviewActorHandlesRequest)
+      returns (BatchGetProfileReviewActorHandlesResponse);
+}
+
+message BatchGetProfileReviewActorHandlesRequest {
+  // One to 100 distinct decision actor Auth IDs, in first-seen order.
+  repeated string auth_ids = 1;
+}
+
+message BatchGetProfileReviewActorHandlesResponse {
+  // One entry per input Auth ID, in request order.
+  repeated ProfileReviewActorHandle entries = 1;
+}
+
+message ProfileReviewActorHandle {
+  string auth_id = 1;
+  // Present only for a verified canonical non-empty handle.
+  optional string developer_handle = 2;
+}
